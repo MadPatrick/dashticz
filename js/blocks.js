@@ -1656,6 +1656,8 @@ function getNowPlayingIdx(block) {
   if (block.nowplayingidx === false) return undefined;
   if (block.nowplayingidx) return block.nowplayingidx;
   var names = String(device.LevelNames || '');
+  if (Domoticz.info && Domoticz.info.levelNamesEncoded && names)
+    names = b64_to_utf8(names);
   if (
     names !== 'Off|Pause|Play|Stop' ||
     !/ Control$/.test(device.Name || '') ||
