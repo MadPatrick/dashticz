@@ -1,7 +1,7 @@
 /* eslint-disable no-debugger */
 /*global getBlockTypesBlock, language, settings DashticzDeviceRules*/
 /*global Dashticz, DashticzLayoutEditor, DT_function, Domoticz, Debug */
-/*global moment, number_format */
+/*global moment, number_format, DT_lms_api */
 /*from bundle.js*/
 /*global isDefined*/
 /*from main.js*/
@@ -1712,6 +1712,50 @@ function nowPlayingHtml(idx) {
  * playing), return its name as hidden, disabled placeholder option, so the
  * dropdown doesn't show the first real level as if it were active.
  */
+/**
+ * Album cover from Lyrion for a selector block with block.nowplayingcover:
+ * the key of an existing lms block, or an object {server, port, player,
+ * username, password}. Returns the <img> column that replaces the icon, or ''
+ * while no cover is known. The cover is fetched through the LMS bridge and
+ * the block is redrawn when it arrives.
+ * @param {object} block
+ * @param {number|undefined} nowPlayingIdx
+ * @returns {string}
+ */
+function nowPlayingCoverHtml(block, nowPlayingIdx) {
+  var cfg = block.nowplayingcover;
+  if (typeof cfg === 'string') cfg = blocks[cfg];
+  if (!cfg || !cfg.server || !cfg.player || typeof DT_lms_api === 'undefined')
+    return '';
+  var device = nowPlayingIdx && Domoticz.getAllDevices(nowPlayingIdx);
+  var playing = block.device && block.device.Status !== 'Off';
+  var key = playing && device ? String(device.Data || '') : '';
+  var state = block._nowPlayingCover;
+  if (!state || state.key !== key) {
+    state = { key: key, dataUrl: '' };
+    Object.defineProperty(block, '_nowPlayingCover', {
+      value: state,
+      writable: true,
+      configurable: true,
+      enumerable: false,
+    });
+    if (key)
+      DT_lms_api.cover(cfg, cfg.player, '', '')
+        .then(function (dataUrl) {
+          if (block._nowPlayingCover !== state || !dataUrl) return;
+          state.dataUrl = dataUrl;
+          deviceUpdateHandler(block);
+        })
+        .catch(function () {});
+  }
+  if (!state.dataUrl) return '';
+  return (
+    '<div class="col-xs-4 col-icon"><img class="selector-cover" alt="" src="' +
+    state.dataUrl.replace(/"/g, '') +
+    '"></div>'
+  );
+}
+
 function selectorPlaceholderOption(device, nameValues) {
   if (
     parseFloat(device['Level']) === 0 &&
@@ -1754,7 +1798,9 @@ function getSelectorSwitch(block) {
       });
     }
 
-    if (device['Status'] === 'Off')
+    var coverHtml = nowPlayingCoverHtml(block, nowPlayingIdx);
+    if (coverHtml) html += coverHtml;
+    else if (device['Status'] === 'Off')
       html += iconORimage(
         block,
         'far fa-lightbulb',
