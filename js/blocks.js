@@ -1789,8 +1789,13 @@ function getNowPlayingLines(block) {
 }
 
 function getPlainText(html) {
-  return String(html)
-    .replace(/<[^>]*>/g, '')
+  var text = String(html);
+  var previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, '');
+  } while (text !== previous);
+  return text
     .replace(/&#(x?)([0-9a-f]+);/gi, function (match, hex, code) {
       var point = parseInt(code, hex ? 16 : 10);
       return point <= 0x10ffff ? String.fromCodePoint(point) : match;
