@@ -1,4 +1,4 @@
 {
-    "version": "4.2089",
+    "version": "4.2090",
     "last_changes": "Update chartjs-plugin-zoom to 3.0.2"
 }
