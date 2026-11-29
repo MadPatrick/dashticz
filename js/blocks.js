@@ -1680,9 +1680,9 @@ function getNowPlayingIdx(block) {
 }
 
 /**
- * Plain text lines of a Domoticz text device (which may contain HTML).
+ * Artist and title of a Domoticz text device (which may contain HTML).
  * @param {number|string} idx
- * @returns {string} escaped HTML, one div per line
+ * @returns {string} escaped HTML with "artist - title"
  */
 function nowPlayingHtml(idx) {
   var device = Domoticz.getAllDevices(idx);
@@ -1691,16 +1691,20 @@ function nowPlayingHtml(idx) {
     String(device.Data).replace(/<br\s*\/?>/gi, '\n'),
     'text/html'
   ).body.textContent;
-  var html = '';
-  text.split('\n').forEach(function (line) {
-    line = line.trim();
-    if (line)
-      html +=
-        '<div class="selector-nowplaying-line">' +
+  // Lines: station, artist, title. Show only "artist - title" on one line.
+  var lines = text
+    .split('\n')
+    .map(function (line) {
+      return line.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
+    })
+    .filter(Boolean);
+  if (lines.length >= 3) lines.shift();
+  var line = lines.join(' - ');
+  return line
+    ? '<div class="selector-nowplaying">' +
         $('<div>').text(line).html() +
-        '</div>';
-  });
-  return html ? '<div class="selector-nowplaying">' + html + '</div>' : '';
+        '</div>'
+    : '';
 }
 
 /**
