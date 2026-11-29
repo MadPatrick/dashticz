@@ -1145,7 +1145,7 @@ function _widgetBlockProps($widget)
             break;
         case 'postnl':
             $props['type'] = 'postnl';
-            $props['title'] = 'PostNL';
+            $props['title'] = 'Parcel tracking';
             break;
         case 'hpilo':
             $props['type'] = 'hpilo';
