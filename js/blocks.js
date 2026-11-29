@@ -1959,7 +1959,6 @@ function getSelectorSwitch(block) {
         }
       }
       html += '</select>';
-      html += nowPlaying;
       html += '</div>';
       block.$mountPoint
         .find('.mh')
