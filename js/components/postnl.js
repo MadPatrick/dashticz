@@ -1,6 +1,6 @@
 /* global Dashticz DT_function settings language moment Debug */
 //# sourceURL=js/components/postnl.js
-/* Parcel tracking widget (block type 'postnl', alias 'parcels'; the name
+/* Parcel Tracker widget (block type 'postnl', alias 'parcels'; the name
  * PostNL is kept for existing configs and settings): shows incoming and sent PostNL shipments (Track & Trace),
  * fetched through vendor/dashticz/postnl/index.php - a same-origin PHP
  * bridge that performs PostNL's own (unofficial, reverse-engineered) login
@@ -249,7 +249,7 @@ var DT_postnl = (function () {
         .html(
           '<div class="postnl-rows postnl-error">' +
             (misc.postnl_not_configured ||
-              'Configure your PostNL, DHL and/or DPD account in Settings -> Widgets -> Parcel tracking.') +
+              'Configure your PostNL, DHL and/or DPD account in Settings -> Widgets -> Parcel Tracker.') +
             '</div>'
         );
       return;

@@ -1,4 +1,4 @@
 {
     "version": "4.2088",
-    "last_changes": "The PostNL widget is now called Parcel tracking (PostNL, DHL and DPD). Existing configs keep working; the block type parcels works as an alias of postnl."
+    "last_changes": "The PostNL widget is now called Parcel Tracker (PostNL, DHL and DPD). Existing configs keep working; the block type parcels works as an alias of postnl."
 }

@@ -6,7 +6,7 @@ v4.2088 (29-11-2026)
 
 * **Changed**
 
-- The PostNL widget is now called Parcel tracking, like the Domoticz plugin domoticz_parcels: it shows your PostNL, DHL and DPD parcels. The block type ``postnl`` and all settings keep working unchanged; ``parcels`` also works as a block type. The setting popup is now Settings -> Widgets -> Parcel tracking.
+- The PostNL widget is now called Parcel Tracker, like the Domoticz plugin domoticz_parcels: it shows your PostNL, DHL and DPD parcels. The block type ``postnl`` and all settings keep working unchanged; ``parcels`` also works as a block type. The setting popup is now Settings -> Widgets -> Parcel Tracker.
 
 v4.2087 (29-11-2026)
 ----------------------

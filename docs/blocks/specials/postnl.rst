@@ -1,9 +1,9 @@
 .. _postnl :
 
-Parcel tracking
-===============
+Parcel Tracker
+==============
 
-The Parcel tracking widget (block type ``postnl``, formerly the PostNL widget; ``parcels`` works as an alias) shows your incoming and sent PostNL, DHL and/or DPD shipments
+The Parcel Tracker widget (block type ``postnl``, formerly the PostNL widget; ``parcels`` works as an alias) shows your incoming and sent PostNL, DHL and/or DPD shipments
 (Track & Trace) in one list, soonest first. Each line starts with a icon: a green truck for an incoming package, a blue paper plane for a sent
 package, and a grey open box for a delivered package. Nothing is shown when
 there are no shipments.
@@ -51,7 +51,7 @@ delivery attempt "Delayed".
 UPS is not supported: UPS has no consumer account feed that can be read
 without an interactive browser login.
 
-Add the widget via the Screen Editor: "Add items" -> Widgets -> Parcel tracking, and
+Add the widget via the Screen Editor: "Add items" -> Widgets -> Parcel Tracker, and
 fill in the settings with the cog icon.
 
 Settings
@@ -102,5 +102,5 @@ Example
     config['dpd_password'] = 'secret';
     blocks['widget_postnl'] = {
       type: 'postnl',
-      title: 'Parcel tracking'
+      title: 'Parcel Tracker'
     }
