@@ -1641,10 +1641,92 @@ function getBlockTitle(block) {
   );
 }
 
+/**
+ * Idx of a text device with the "now playing" info for a selector block.
+ * Configure it with block.nowplayingidx. The Lyrion Music Server plugin
+ * control selector (levels Off|Pause|Play|Stop, name ending with "Control")
+ * is detected automatically: its sibling "Track" device is used.
+ * @param {object} block
+ * @returns {number|undefined}
+ */
+// eslint-disable-next-line no-unused-vars
+function getNowPlayingIdx(block) {
+  var device = block && block.device;
+  if (!device || device.SwitchType !== 'Selector') return undefined;
+  if (block.nowplayingidx === false) return undefined;
+  if (block.nowplayingidx) return block.nowplayingidx;
+  var names = String(device.LevelNames || '');
+  if (
+    names !== 'Off|Pause|Play|Stop' ||
+    !/ Control$/.test(device.Name || '') ||
+    typeof device.HardwareID === 'undefined'
+  )
+    return undefined;
+  var wanted = device.Name.replace(/Control$/, 'Track');
+  var all = Domoticz.getAllDevices();
+  for (var key in all) {
+    var d = all[key];
+    if (
+      d &&
+      d.HardwareID === device.HardwareID &&
+      d.Name === wanted &&
+      d.SubType === 'Text'
+    )
+      return d.idx;
+  }
+  return undefined;
+}
+
+/**
+ * Plain text lines of a Domoticz text device (which may contain HTML).
+ * @param {number|string} idx
+ * @returns {string} escaped HTML, one div per line
+ */
+function nowPlayingHtml(idx) {
+  var device = Domoticz.getAllDevices(idx);
+  if (!device || !device.Data) return '';
+  var text = new DOMParser().parseFromString(
+    String(device.Data).replace(/<br\s*\/?>/gi, '\n'),
+    'text/html'
+  ).body.textContent;
+  var html = '';
+  text.split('\n').forEach(function (line) {
+    line = line.trim();
+    if (line)
+      html +=
+        '<div class="selector-nowplaying-line">' +
+        $('<div>').text(line).html() +
+        '</div>';
+  });
+  return html ? '<div class="selector-nowplaying">' + html + '</div>' : '';
+}
+
+/**
+ * When the current level is the hidden off level (e.g. no favorite is
+ * playing), return its name as hidden, disabled placeholder option, so the
+ * dropdown doesn't show the first real level as if it were active.
+ */
+function selectorPlaceholderOption(device, nameValues) {
+  if (
+    parseFloat(device['Level']) === 0 &&
+    device['LevelOffHidden'] === true &&
+    nameValues.length &&
+    nameValues[0].value === 0
+  )
+    return (
+      '<option value="0" selected disabled hidden>' +
+      nameValues[0].name +
+      '</option>'
+    );
+  return '';
+}
+
 function getSelectorSwitch(block) {
   var device = block.device;
   var html = '';
   var nameValues;
+  var nowPlayingIdx = getNowPlayingIdx(block);
+  var nowPlaying = nowPlayingIdx ? nowPlayingHtml(nowPlayingIdx) : '';
   if (
     typeof device['LevelActions'] !== 'undefined' &&
     device['LevelNames'] !== ''
@@ -1695,6 +1777,7 @@ function getSelectorSwitch(block) {
       // device's own hidden/off level already stays out via LevelOffHidden
       // below) - an extra generic placeholder above them just read as a
       // second, redundant "please choose" row alongside it.
+      html += selectorPlaceholderOption(device, nameValues);
       for (var idx in nameValues) {
         var nv = nameValues[idx];
         if (
@@ -1716,6 +1799,7 @@ function getSelectorSwitch(block) {
         }
       }
       html += '</select>';
+      html += nowPlaying;
       html += '</div>';
       block.$mountPoint
         .find('.mh')
@@ -1796,6 +1880,7 @@ function getSelectorSwitch(block) {
         }
       }
       html += '</div>';
+      html += nowPlaying;
       html += '</div>';
       block.$mountPoint
         .find('.mh')
