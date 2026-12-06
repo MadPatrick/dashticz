@@ -1,12 +1,19 @@
 Release Notes
 =============
 
-v4.2110 (06-12-2026)
+v4.2111 (06-12-2026)
 ----------------------
 
 * **Code**
 
 Dependencies: updated cross-spawn, terser, minimatch, hammerjs, swiper, eslint, globals, Babel and Playwright to their latest patch/minor versions.
+
+v4.2110 (06-12-2026)
+----------------------
+
+* **Enhancements**
+
+Mower widget: the battery bar is now on the battery line, between the caption and the percentage.
 
 v4.2109 (06-12-2026)
 ----------------------
