@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2107 (06-12-2026)
+----------------------
+
+* **Enhancements**
+
+Toon widget: the tile icon is active while the thermostat (status device) is on and dimmed when it is off.
+
 v4.2106 (06-12-2026)
 ----------------------
 

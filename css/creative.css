@@ -10948,3 +10948,12 @@ input[id$='-carstatus-fontsize'] {
   bottom: 0;
   right: 0;
 }
+
+/* Toon widget: the tile icon is dimmed when the thermostat is off */
+.toon-block .col-icon.toon-icon-off .icon {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.toon-block .col-icon.toon-icon-on .icon {
+  opacity: 1;
+}

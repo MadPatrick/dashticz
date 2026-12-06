@@ -1,4 +1,4 @@
 {
-    "version": "4.2106",
+    "version": "4.2107",
     "last_changes": "Toon widget: the icons in front of the info rows have the size of the text instead of the 30px of the general icon rule."
 }
