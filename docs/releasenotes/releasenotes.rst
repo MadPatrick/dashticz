@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2108 (06-12-2026)
+----------------------
+
+* **Enhancements**
+
+Toon widget: the setpoint and the - and + buttons are 5px smaller.
+
 v4.2107 (06-12-2026)
 ----------------------
 

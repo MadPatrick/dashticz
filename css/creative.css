@@ -9780,14 +9780,14 @@ canvas {
 .toon-sp-value {
   min-width: 3em;
   text-align: center;
-  font-size: 2.6em;
+  font-size: calc(2.6em - 5px);
   font-weight: 600;
   line-height: 1;
 }
 
 .toon-setpoint .toon-btn {
   padding: 4px 18px;
-  font-size: 1.5em;
+  font-size: calc(1.5em - 5px);
 }
 
 .toon-btn {
