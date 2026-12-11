@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2115": "Tooling: the Claude workflow only starts for the owner, members and collaborators; the CI checks dist/ for new files and has job timeouts; the session-start hook no longer writes a Co-Authored-By rule and matches AGENTS.md; update.sh and updatebeta.sh keep CONFIG.js valid when it has no trailing newline, and update.sh pulls with --ff-only; the Docker image has a health check, stops when PHP-FPM or nginx stops and builds the timezone file safely; Makefile and package.json cleanups.",
     "4.2111": "Dependencies: updated cross-spawn, terser, minimatch, hammerjs, swiper, eslint, globals, Babel and Playwright to their latest patch/minor versions.",
     "4.2110": "Mower widget: the battery bar is now on the battery line, between the caption and the percentage.",
     "4.2109": "Mower widget: the battery bar now sits between the state text and the location/battery lines, and the buttons are moved up a little.",
