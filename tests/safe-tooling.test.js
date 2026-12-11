@@ -27,5 +27,5 @@ test('the calendar bridge has its own time limit', () => {
 
 test('PHP static analysis runs in CI without failing the build', () => {
   const ci = read('.github/workflows/ci.yml');
-  assert.match(ci, /phpstan:[\s\S]*?continue-on-error: true/);
+  assert.match(ci, /phpstan analyse[^\n]*\n\s+continue-on-error: true/);
 });

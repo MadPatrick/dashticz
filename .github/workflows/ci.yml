@@ -93,8 +93,7 @@ jobs:
     name: PHP static analysis (informational)
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Reports problems in the PHP code; it does not fail the build.
-    continue-on-error: true
+    # Reports problems in the PHP code; the job itself always passes.
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -103,6 +102,7 @@ jobs:
           coverage: none
           tools: phpstan
       - run: phpstan analyse --level=0 --no-progress js vendor/dashticz --exclude-path=vendor/dashticz/ical/vendor
+        continue-on-error: true
 
   docs:
     name: Docs
