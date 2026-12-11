@@ -2298,3 +2298,31 @@ test('session lock is released after the CSRF token is read', () => {
   const source = read('vendor/dashticz/security.php');
   assert.equal((source.match(/session_write_close\(\)/g) || []).length, 2);
 });
+
+test('settings writer rejects non-string and non-finite values', () => {
+  const source = read('js/savesettings.php');
+  assert.match(source, /!is_string\(\$serializedValue\)/);
+  assert.match(source, /is_float\(\$value\) && !is_finite\(\$value\)/);
+  const writer = read('js/configwriter.php');
+  assert.match(writer, /\$expression === false/);
+  assert.match(writer, /\$encodedValue === false/);
+});
+
+test('URL parameters can not change credentials, host settings or theme paths', () => {
+  const main = read('js/main.js');
+  assert.match(
+    main,
+    /URL_PARAM_BLOCKED_SETTINGS = \[[\s\S]*'domoticz_ip'[\s\S]*'pass_word'[\s\S]*'dashticz_php_path'/
+  );
+  assert.match(main, /\^\[A-Za-z0-9_-\]\+\$/);
+  assert.match(
+    main,
+    /function resolveBackgroundImagePath[\s\S]*padStart\(2, '0'\)/
+  );
+});
+
+test('error messages with markup are rebuilt from an allowlist of tags', () => {
+  const main = read('js/main.js');
+  assert.match(main, /function appendErrorHtml/);
+  assert.doesNotMatch(main, /\$\('#error'\)\.html\(/);
+});
