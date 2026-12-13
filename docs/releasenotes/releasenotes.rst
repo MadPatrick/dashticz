@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2120 (13-12-2026)
+----------------------
+
+* **Code**
+
+Tooling: Dependabot no longer opens npm version-update pull requests (they need a rebuilt dist/bundle.js); security updates are unaffected.
+
 v4.2119 (13-12-2026)
 ----------------------
 

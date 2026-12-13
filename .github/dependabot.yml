@@ -4,7 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    # Version-update PRs are disabled: they need a rebuilt dist/bundle.js, so
+    # they are updated by hand. Security updates are not affected by this limit.
+    open-pull-requests-limit: 0
     groups:
       npm-minor-patch:
         update-types:
