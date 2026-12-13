@@ -10337,6 +10337,8 @@ canvas {
   flex: 0 0 auto;
   width: 14em;
   margin-left: auto;
+  /* The status line level with the description in the weather part. */
+  padding-top: 1.8em;
 }
 
 .weatherinfo-status {
@@ -10352,7 +10354,7 @@ canvas {
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  height: 2.4em;
+  height: 1.6em;
 }
 
 .weatherinfo-bar {
