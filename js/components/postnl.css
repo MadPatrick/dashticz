@@ -44,15 +44,15 @@
   text-overflow: ellipsis;
 }
 
-.postnl-block .postnl-carrier {
+.postnl-block .postnl-carrier-cell {
   opacity: 0.6;
 }
 
-.postnl-block .postnl-carrier:empty {
+.postnl-block .postnl-carrier-cell:empty {
   padding-left: 0;
 }
 
-.postnl-block .postnl-status {
+.postnl-block .postnl-status-cell {
   opacity: 0.75;
 }
 
@@ -98,7 +98,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto auto;
   }
 
-  .postnl-block .postnl-status {
+  .postnl-block .postnl-status-cell {
     display: none;
   }
 }
@@ -108,7 +108,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
-  .postnl-block .postnl-carrier {
+  .postnl-block .postnl-carrier-cell {
     display: none;
   }
 }

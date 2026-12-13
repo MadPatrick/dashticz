@@ -64,8 +64,13 @@ var DT_postnl = (function () {
   }
 
   // Optional per-part colors (Settings -> Widgets -> PostNL); empty = theme default.
+  // The carrier and the status fall back to the text color.
   function colorStyle(key) {
-    var c = settings['postnl_' + key + '_color'];
+    var c =
+      settings['postnl_' + key + '_color'] ||
+      (key === 'carrier' || key === 'status'
+        ? settings['postnl_text_color']
+        : '');
     return c && /^#[0-9a-f]{3,8}$/i.test(String(c))
       ? ' style="color:' + c + ' !important"'
       : '';
@@ -97,7 +102,7 @@ var DT_postnl = (function () {
     );
     var carrier =
       showCarrier && entry.carrier
-        ? part('text', DT_function.escapeHtml(entry.carrier))
+        ? part('carrier', DT_function.escapeHtml(entry.carrier))
         : '';
     var label = DT_function.escapeHtml(statusLabel(entry.status));
     var date = '';
@@ -115,11 +120,11 @@ var DT_postnl = (function () {
       '<span class="postnl-row-text">' +
       part('text', who) +
       '</span>' +
-      '<span class="postnl-carrier">' +
+      '<span class="postnl-carrier-cell">' +
       carrier +
       '</span>' +
-      '<span class="postnl-status">' +
-      part('text', label) +
+      '<span class="postnl-status-cell">' +
+      part('status', label) +
       '</span>' +
       '<span class="postnl-when-cell">' +
       (date || time

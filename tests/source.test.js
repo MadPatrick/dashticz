@@ -8912,9 +8912,9 @@ test('Parcel Tracker renders one line per parcel with a cell per column', () => 
   assert.equal((html.match(/<div class="postnl-row/g) || []).length, 2);
   assert.match(
     html,
-    /postnl-row-text"><span class="postnl-text"[^>]*>efarma\.nl<\/span><\/span><span class="postnl-carrier"><span[^>]*>PostNL</
+    /postnl-row-text"><span class="postnl-text"[^>]*>efarma\.nl<\/span><\/span><span class="postnl-carrier-cell"><span[^>]*>PostNL</
   );
-  assert.match(html, /postnl-status"><span[^>]*>Onderweg</);
+  assert.match(html, /postnl-status-cell"><span[^>]*>Onderweg</);
   assert.match(
     html,
     /postnl-when-cell"><span class="postnl-when"><span class="postnl-date"[^>]*>14\/12<\/span> <span class="postnl-time"[^>]*>10:30-13:00</
