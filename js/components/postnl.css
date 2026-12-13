@@ -60,9 +60,31 @@
   justify-content: flex-end;
 }
 
+.postnl-block .postnl-row {
+  --postnl-tone: #ffb300;
+}
+
+.postnl-block .postnl-row-out {
+  --postnl-tone: #6ea8ff;
+}
+
+.postnl-block .postnl-row-delivered {
+  --postnl-tone: #3ddc97;
+}
+
 .postnl-block .postnl-date-cell {
   justify-content: flex-end;
-  opacity: 0.8;
+}
+
+/* The date in a frame, in the tone of the status: amber on its way, green
+   delivered, blue sent. */
+.postnl-block .postnl-date-cell > span {
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--postnl-tone) 70%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--postnl-tone) 16%, transparent);
+  color: var(--postnl-tone);
+  font-weight: 600;
 }
 
 .postnl-block .postnl-error {

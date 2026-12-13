@@ -191,7 +191,8 @@ var DT_postnl = (function () {
     return entries
       .map(function (item) {
         return (
-          '<div class="postnl-row' +
+          '<div class="postnl-row postnl-row-' +
+          item.role +
           (item.entry.status === 'Delivered' ? ' postnl-row-delivered' : '') +
           '">' +
           '<span class="postnl-icon postnl-icon-' +
