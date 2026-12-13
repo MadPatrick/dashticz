@@ -487,11 +487,11 @@ var DT_weatherinfo = (function () {
       (parsed.maxRaw ? '' : ' weatherinfo-rain-dry') +
       '">' +
       status +
-      '<div class="weatherinfo-bars">' +
-      bars +
-      '</div><div class="weatherinfo-axis"><span>' +
+      '<div class="weatherinfo-timeline"><span>' +
       esc(DT_function.t('weatherinfo_now', language === 'en' ? 'now' : 'nu')) +
-      '</span><span>' +
+      '</span><div class="weatherinfo-bars">' +
+      bars +
+      '</div><span>' +
       esc(last) +
       '</span></div></div>'
     );

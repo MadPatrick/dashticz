@@ -9120,14 +9120,18 @@ test('Weather Info card layout shows rain bars, or the droplet when dry', () => 
   );
   assert.equal((wet.match(/<i class="weatherinfo-bar/g) || []).length, 5);
   assert.match(wet, /weatherinfo-bar-wet/);
-  assert.match(wet, /weatherinfo-axis"><span>now<\/span><span>15:20/);
+  assert.match(
+    wet,
+    /weatherinfo-timeline"><span>now<\/span><div class="weatherinfo-bars">.*<\/span><\/div><\/div>/
+  );
+  assert.match(wet, /<span>15:20<\/span>/);
   const dry = wi.cardHtml({ weather, rain: [[0, '15:00']] }, block);
   assert.match(dry, /weatherinfo-dry/);
   assert.match(dry, /weatherinfo-drop/);
   assert.match(dry, /Dry for now/);
   assert.doesNotMatch(dry, /weatherinfo-bar-wet/);
   assert.match(dry, /weatherinfo-rain-dry/);
-  assert.match(dry, /weatherinfo-axis/);
+  assert.match(dry, /weatherinfo-timeline/);
   assert.equal(wi.cardHtml({}, block), '');
   assert.equal(wi.barHeight(0), 5);
   assert.equal(wi.barHeight(255), 100);

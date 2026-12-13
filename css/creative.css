@@ -10338,7 +10338,7 @@ canvas {
   width: 14em;
   margin-left: auto;
   /* The status line level with the description in the weather part. */
-  padding-top: 1.8em;
+  padding-top: 0.75em;
 }
 
 .weatherinfo-status {
@@ -10371,12 +10371,24 @@ canvas {
   opacity: 0.9;
 }
 
-.weatherinfo-axis {
+.weatherinfo-timeline {
   display: flex;
-  justify-content: space-between;
-  margin-top: 0.2em;
-  font-size: 0.7em;
+  align-items: flex-end;
+  gap: 0.5em;
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+.weatherinfo-timeline > span {
+  flex: none;
   opacity: 0.6;
+}
+
+.weatherinfo-timeline .weatherinfo-bars {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* The bars area is in em of the larger tile font. */
+  height: 2em;
 }
 
 .weatherinfo-dry {
