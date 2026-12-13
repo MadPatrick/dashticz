@@ -9114,7 +9114,10 @@ test('Weather Info card layout shows rain bars, or the droplet when dry', () => 
     block
   );
   assert.match(wet, /weatherinfo-temp">8\.4°/);
-  assert.match(wet, /Partly cloudy · SW3|Half bewolkt · SW3/);
+  assert.match(
+    wet,
+    /weatherinfo-sub"><div>Partly cloudy<\/div><div>SW3<\/div>/
+  );
   assert.equal((wet.match(/<i class="weatherinfo-bar/g) || []).length, 5);
   assert.match(wet, /weatherinfo-bar-wet/);
   assert.match(wet, /weatherinfo-axis"><span>now<\/span><span>15:20/);

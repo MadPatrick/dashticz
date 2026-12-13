@@ -509,12 +509,6 @@ var DT_weatherinfo = (function () {
     if (weather) {
       var rain = res.rain ? parseRain(res.rain) : null;
       var rainMm = rain ? rain.mmNow : 0;
-      var sub = [
-        description(weather, language, rainMm),
-        windText(weather, language),
-      ]
-        .filter(Boolean)
-        .join(' · ');
       main =
         '<div class="weatherinfo-main">' +
         partHtml('logo', res, block) +
@@ -524,9 +518,11 @@ var DT_weatherinfo = (function () {
             esc(fmt(weather.temperature, language) + '°') +
             '</div>'
           : '') +
-        '<div class="weatherinfo-sub">' +
-        esc(sub) +
-        '</div></div></div>';
+        '<div class="weatherinfo-sub"><div>' +
+        esc(description(weather, language, rainMm)) +
+        '</div><div>' +
+        esc(windText(weather, language)) +
+        '</div></div></div></div>';
     }
     var rainHtml = rainCardHtml(res, block);
     return main || rainHtml
