@@ -10218,6 +10218,7 @@ canvas {
 }
 
 .weatherinfo-rows {
+  align-self: stretch;
   padding: 4px 0;
   text-align: center;
 }
@@ -10294,11 +10295,10 @@ canvas {
    next two hours as bars on the right; a droplet and the status when dry. */
 .weatherinfo-card {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.6em 1.6em;
-  padding: 4px 8px;
+  justify-content: space-between;
+  gap: 0.6em 1.2em;
+  padding: 4px 12px;
   text-align: left;
 }
 
@@ -10333,12 +10333,16 @@ canvas {
 }
 
 .weatherinfo-rain {
-  flex: 1 1 8em;
-  min-width: 8em;
-  max-width: 16em;
+  /* The same width with and without rain, aligned to the right of the tile. */
+  flex: 0 0 auto;
+  width: 14em;
+  margin-left: auto;
 }
 
 .weatherinfo-status {
+  /* Always one line. */
+  white-space: nowrap;
+  text-align: right;
   margin-bottom: 0.4em;
   font-size: 0.85em;
   opacity: 0.85;
@@ -10354,19 +10358,10 @@ canvas {
 .weatherinfo-bar {
   flex: 1 1 0;
   min-width: 2px;
+  min-height: 2px;
   border-radius: 2px 2px 0 0;
   background: currentColor;
   opacity: 0.25;
-}
-
-/* Dry: the same timeline, as a flat row of segments under the status. */
-.weatherinfo-rain-dry .weatherinfo-bars {
-  height: 0.5em;
-}
-
-.weatherinfo-rain-dry .weatherinfo-bar {
-  height: 100% !important;
-  border-radius: 2px;
 }
 
 .weatherinfo-bar-wet {
@@ -10385,6 +10380,7 @@ canvas {
 .weatherinfo-dry {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5em;
   margin-bottom: 0.4em;
 }
