@@ -44,7 +44,7 @@
   text-overflow: ellipsis;
 }
 
-.postnl-block .postnl-carrier-cell {
+.postnl-block .postnl-carrier-cell > span:not([style]) {
   opacity: 0.6;
 }
 
@@ -52,7 +52,7 @@
   padding-left: 0;
 }
 
-.postnl-block .postnl-status-cell {
+.postnl-block .postnl-status-cell > span:not([style]) {
   opacity: 0.75;
 }
 
