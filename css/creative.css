@@ -10333,20 +10333,20 @@ canvas {
 }
 
 .weatherinfo-rain {
-  /* The same width with and without rain, aligned to the right of the tile. */
+  /* Two lines like the description and the wind in the weather part: the
+     status level with the description, the timeline level with the wind.
+     The same width with and without rain, aligned to the right of the tile. */
   flex: 0 0 auto;
-  width: 14em;
+  width: 17em;
   margin-left: auto;
-  /* The status line level with the description in the weather part. */
-  padding-top: 0.75em;
+  font-size: 0.85em;
+  line-height: 1.3;
 }
 
 .weatherinfo-status {
   /* Always one line. */
   white-space: nowrap;
   text-align: right;
-  margin-bottom: 0.4em;
-  font-size: 0.85em;
   opacity: 0.85;
 }
 
@@ -10373,10 +10373,9 @@ canvas {
 
 .weatherinfo-timeline {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 0.5em;
-  font-size: 0.75em;
-  line-height: 1;
+  line-height: 1.3;
 }
 
 .weatherinfo-timeline > span {
@@ -10387,8 +10386,7 @@ canvas {
 .weatherinfo-timeline .weatherinfo-bars {
   flex: 1 1 auto;
   min-width: 0;
-  /* The bars area is in em of the larger tile font. */
-  height: 2em;
+  height: 1.1em;
 }
 
 .weatherinfo-dry {
@@ -10396,7 +10394,6 @@ canvas {
   align-items: center;
   justify-content: flex-end;
   gap: 0.5em;
-  margin-bottom: 0.4em;
 }
 
 .weatherinfo-dry .weatherinfo-status {
