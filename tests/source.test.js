@@ -8912,7 +8912,7 @@ test('Parcel Tracker renders one line per parcel with a cell per column', () => 
   assert.equal((html.match(/<div class="postnl-row/g) || []).length, 2);
   assert.match(
     html,
-    /postnl-row-text"><span class="postnl-text"[^>]*>efarma\.nl <span class="postnl-carrier">PostNL<\/span>/
+    /postnl-row-text"><span class="postnl-text"[^>]*>efarma\.nl<\/span><\/span><span class="postnl-carrier"><span[^>]*>PostNL</
   );
   assert.match(html, /postnl-status"><span[^>]*>Onderweg</);
   assert.match(html, /postnl-time-cell"><span[^>]*>10:30-13:00</);
@@ -8928,7 +8928,7 @@ test('Parcel Tracker renders one line per parcel with a cell per column', () => 
   );
   assert.match(
     css,
-    /grid-template-columns: auto minmax\(0, 1fr\) auto auto auto/
+    /grid-template-columns: auto minmax\(0, 1fr\) auto auto auto auto/
   );
 });
 

@@ -5,7 +5,7 @@
    have no fixed height: any number of parcels fits, the tile scrolls. */
 .postnl-block .postnl-rows:not(.postnl-error) {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
   align-items: stretch;
   align-self: stretch;
   column-gap: 0;
@@ -45,8 +45,11 @@
 }
 
 .postnl-block .postnl-carrier {
-  font-weight: 400;
   opacity: 0.6;
+}
+
+.postnl-block .postnl-carrier:empty {
+  padding-left: 0;
 }
 
 .postnl-block .postnl-status {
@@ -66,17 +69,28 @@
   text-align: center;
 }
 
-/* A narrow tile drops the status column, the sender keeps its room. */
+/* A narrow tile drops the status column, a very narrow one the carrier too,
+   so the sender keeps its room. */
 .postnl-block .dt_state {
   container-type: inline-size;
 }
 
 @container (max-width: 420px) {
   .postnl-block .postnl-rows:not(.postnl-error) {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   }
 
   .postnl-block .postnl-status {
+    display: none;
+  }
+}
+
+@container (max-width: 360px) {
+  .postnl-block .postnl-rows:not(.postnl-error) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .postnl-block .postnl-carrier {
     display: none;
   }
 }

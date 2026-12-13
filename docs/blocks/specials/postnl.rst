@@ -8,9 +8,9 @@ The Parcel Tracker widget (block type ``postnl``, formerly the PostNL widget; ``
 package, and a grey open box for a delivered package. Nothing is shown when
 there are no shipments.
 
-Each parcel is one line, with a column for the sender (and the carrier), the status,
+Each parcel is one line, with a column for the sender, the carrier (when you use more than one), the status,
 the time (window) and the date, so the lines stand in line whatever their number. On a
-narrow tile the status column is left out.
+narrow tile the status column is left out, on a very narrow tile the carrier too.
 
 PostNL has no public API. The widget logs in to your PostNL account server-side
 (``vendor/dashticz/postnl/index.php``), using the same unofficial login flow as
