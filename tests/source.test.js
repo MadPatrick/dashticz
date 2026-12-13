@@ -8858,6 +8858,80 @@ function loadWeatherinfoModule(extra) {
   return context.DT_weatherinfo;
 }
 
+function loadPostnlModule() {
+  const context = {
+    language: { misc: { postnl_status_intransit: 'Onderweg' } },
+    settings: { postnl_iconstyle: 'emoji' },
+    Dashticz: { register: () => {} },
+    $: { extend: (...objects) => Object.assign({}, ...objects) },
+    moment: (value) => {
+      const date = new Date(value);
+      const two = (n) => String(n).padStart(2, '0');
+      return {
+        format: (fmt) =>
+          fmt === 'DD/MM'
+            ? two(date.getDate()) + '/' + two(date.getMonth() + 1)
+            : two(date.getHours()) + ':' + two(date.getMinutes()),
+        valueOf: () => date.getTime(),
+      };
+    },
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    fs.readFileSync(path.join(root, 'js/dt_function.js'), 'utf8'),
+    context
+  );
+  vm.runInContext(
+    fs.readFileSync(path.join(root, 'js/components/postnl.js'), 'utf8'),
+    context
+  );
+  return context.DT_postnl;
+}
+
+test('Parcel Tracker renders one line per parcel with a cell per column', () => {
+  const postnl = loadPostnlModule();
+  const html = postnl.listHtml(
+    [
+      {
+        carrier: 'PostNL',
+        res: {
+          incoming: [
+            {
+              who: 'efarma.nl',
+              status: 'InTransit',
+              from: new Date(2026, 11, 14, 10, 30).toISOString(),
+              to: new Date(2026, 11, 14, 13, 0).toISOString(),
+            },
+          ],
+          sent: [{ who: 'Vinted', status: 'Open' }],
+        },
+      },
+    ],
+    true
+  );
+  assert.equal((html.match(/<div class="postnl-row/g) || []).length, 2);
+  assert.match(
+    html,
+    /postnl-row-text"><span class="postnl-text"[^>]*>efarma\.nl <span class="postnl-carrier">PostNL<\/span>/
+  );
+  assert.match(html, /postnl-status"><span[^>]*>Onderweg</);
+  assert.match(html, /postnl-time-cell"><span[^>]*>10:30-13:00</);
+  assert.match(html, /postnl-date-cell"><span[^>]*>14\/12</);
+  // A line without a time or date keeps its (empty) cells for the grid.
+  assert.match(
+    html,
+    /postnl-time-cell"><\/span><span class="postnl-date-cell"><\/span>/
+  );
+  const css = fs.readFileSync(
+    path.join(root, 'js/components/postnl.css'),
+    'utf8'
+  );
+  assert.match(
+    css,
+    /grid-template-columns: auto minmax\(0, 1fr\) auto auto auto/
+  );
+});
+
 test('Weather Info rain status follows the domoticz_weatherinfo plugin', () => {
   const wi = loadWeatherinfoModule();
   assert.equal(wi.canHandle({ wimode: 'forecast' }), true);
