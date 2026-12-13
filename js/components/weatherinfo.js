@@ -466,12 +466,7 @@ var DT_weatherinfo = (function () {
       rainStatus(parsed, language) +
       '</div>';
     if (!parsed.maxRaw) {
-      return (
-        '<div class="weatherinfo-rain weatherinfo-dry">' +
-        DROPLET +
-        status +
-        '</div>'
-      );
+      status = '<div class="weatherinfo-dry">' + DROPLET + status + '</div>';
     }
     var rows = res.rain.slice(0, BAR_COUNT_MAX);
     var bars = rows

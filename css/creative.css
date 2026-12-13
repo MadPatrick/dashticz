@@ -10376,6 +10376,7 @@ canvas {
   display: flex;
   align-items: center;
   gap: 0.5em;
+  margin-bottom: 0.4em;
 }
 
 .weatherinfo-dry .weatherinfo-status {
