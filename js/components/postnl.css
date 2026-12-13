@@ -5,7 +5,7 @@
    have no fixed height: any number of parcels fits, the tile scrolls. */
 .postnl-block .postnl-rows:not(.postnl-error) {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   align-items: stretch;
   align-self: stretch;
   column-gap: 0;
@@ -56,10 +56,6 @@
   opacity: 0.75;
 }
 
-.postnl-block .postnl-time-cell {
-  justify-content: flex-end;
-}
-
 .postnl-block .postnl-row {
   --postnl-tone: #ffb300;
 }
@@ -72,13 +68,13 @@
   --postnl-tone: #3ddc97;
 }
 
-.postnl-block .postnl-date-cell {
+.postnl-block .postnl-when-cell {
   justify-content: flex-end;
 }
 
-/* The date in a frame, in the tone of the status: amber on its way, green
-   delivered, blue sent. */
-.postnl-block .postnl-date-cell > span {
+/* Date and time in one frame, in the tone of the status: amber on its way,
+   green delivered, blue sent. */
+.postnl-block .postnl-when {
   padding: 1px 8px;
   border: 1px solid color-mix(in srgb, var(--postnl-tone) 70%, transparent);
   border-radius: 6px;
@@ -99,7 +95,7 @@
 
 @container (max-width: 420px) {
   .postnl-block .postnl-rows:not(.postnl-error) {
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
   }
 
   .postnl-block .postnl-status {
@@ -109,7 +105,7 @@
 
 @container (max-width: 360px) {
   .postnl-block .postnl-rows:not(.postnl-error) {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .postnl-block .postnl-carrier {

@@ -8915,20 +8915,19 @@ test('Parcel Tracker renders one line per parcel with a cell per column', () => 
     /postnl-row-text"><span class="postnl-text"[^>]*>efarma\.nl<\/span><\/span><span class="postnl-carrier"><span[^>]*>PostNL</
   );
   assert.match(html, /postnl-status"><span[^>]*>Onderweg</);
-  assert.match(html, /postnl-time-cell"><span[^>]*>10:30-13:00</);
-  assert.match(html, /postnl-date-cell"><span[^>]*>14\/12</);
-  // A line without a time or date keeps its (empty) cells for the grid.
   assert.match(
     html,
-    /postnl-time-cell"><\/span><span class="postnl-date-cell"><\/span>/
+    /postnl-when-cell"><span class="postnl-when"><span class="postnl-date"[^>]*>14\/12<\/span> <span class="postnl-time"[^>]*>10:30-13:00</
   );
+  // A line without a time or date keeps its (empty) cell for the grid.
+  assert.match(html, /postnl-when-cell"><\/span><\/div>/);
   const css = fs.readFileSync(
     path.join(root, 'js/components/postnl.css'),
     'utf8'
   );
   assert.match(
     css,
-    /grid-template-columns: auto minmax\(0, 1fr\) auto auto auto auto/
+    /grid-template-columns: auto minmax\(0, 1fr\) auto auto auto;/
   );
 });
 

@@ -88,7 +88,7 @@ var DT_postnl = (function () {
     return misc['postnl_status_' + String(status).toLowerCase()] || status;
   }
 
-  // The cells of one line: sender, carrier, status, time and date.
+  // The cells of one line: sender, carrier, status and the date with the time.
   // The list is a grid, so each kind of cell stands in its own column.
   function lineCells(entry, showCarrier) {
     var misc = (typeof language !== 'undefined' && language.misc) || {};
@@ -121,11 +121,14 @@ var DT_postnl = (function () {
       '<span class="postnl-status">' +
       part('text', label) +
       '</span>' +
-      '<span class="postnl-time-cell">' +
-      (time ? part('time', time) : '') +
-      '</span>' +
-      '<span class="postnl-date-cell">' +
-      (date ? part('date', date) : '') +
+      '<span class="postnl-when-cell">' +
+      (date || time
+        ? '<span class="postnl-when">' +
+          (date ? part('date', date) : '') +
+          (date && time ? ' ' : '') +
+          (time ? part('time', time) : '') +
+          '</span>'
+        : '') +
       '</span>'
     );
   }

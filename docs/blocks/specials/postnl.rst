@@ -9,7 +9,7 @@ package, and a grey open box for a delivered package. Nothing is shown when
 there are no shipments.
 
 Each parcel is one line, with a column for the sender, the carrier (when you use more than one), the status,
-the time (window) and the date, so the lines stand in line whatever their number. On a
+and the date with the time (window) in one frame, so the lines stand in line whatever their number. On a
 narrow tile the status column is left out, on a very narrow tile the carrier too.
 
 PostNL has no public API. The widget logs in to your PostNL account server-side
