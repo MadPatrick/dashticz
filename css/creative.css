@@ -10359,6 +10359,16 @@ canvas {
   opacity: 0.25;
 }
 
+/* Dry: the same timeline, as a flat row of segments under the status. */
+.weatherinfo-rain-dry .weatherinfo-bars {
+  height: 0.5em;
+}
+
+.weatherinfo-rain-dry .weatherinfo-bar {
+  height: 100% !important;
+  border-radius: 2px;
+}
+
 .weatherinfo-bar-wet {
   background: #4fc3f7;
   opacity: 0.9;

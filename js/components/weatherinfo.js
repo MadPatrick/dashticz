@@ -483,7 +483,9 @@ var DT_weatherinfo = (function () {
       .join('');
     var last = rows[rows.length - 1][1] || '';
     return (
-      '<div class="weatherinfo-rain">' +
+      '<div class="weatherinfo-rain' +
+      (parsed.maxRaw ? '' : ' weatherinfo-rain-dry') +
+      '">' +
       status +
       '<div class="weatherinfo-bars">' +
       bars +
