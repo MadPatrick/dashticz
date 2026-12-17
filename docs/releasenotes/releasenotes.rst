@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2123 (17-12-2026)
+----------------------
+
+* **Enhancements**
+
+Weather Info card: the weather (icon, temperature, description and wind) is on top and the rain forecast sits below it on the left, with the bars above the status text; when it stays dry only the droplet and the status text are shown at the bottom left.
+
 v4.2122 (13-12-2026)
 ----------------------
 

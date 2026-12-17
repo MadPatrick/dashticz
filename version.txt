@@ -1,4 +1,4 @@
 {
-    "version": "4.2122",
-    "last_changes": "Weather Info: when no rain is expected the card shows only the droplet and the status text, without the timeline."
+    "version": "4.2123",
+    "last_changes": "Weather Info card: the weather (icon, temperature, description and wind) is on top and the rain forecast sits below it on the left, with the bars above the status text; when it stays dry only the droplet and the status text are shown at the bottom left."
 }
