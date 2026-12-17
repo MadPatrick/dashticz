@@ -6,7 +6,7 @@ v4.2123 (17-12-2026)
 
 * **Enhancements**
 
-Weather Info card: the weather (icon, temperature, description and wind) is on top and the rain forecast sits below it on the left, with the bars above the status text; when it stays dry only the droplet and the status text are shown at the bottom left.
+Weather Info card: the rain forecast sits right next to the description and the wind, with the bars on the first line and the status text on the second line, level with the wind; when it stays dry only the droplet and the status text are shown there.
 
 v4.2122 (13-12-2026)
 ----------------------
