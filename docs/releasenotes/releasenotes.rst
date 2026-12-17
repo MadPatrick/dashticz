@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2126 (17-12-2026)
+----------------------
+
+* **Enhancements**
+
+Weather Info card: the text keeps its normal size and only shrinks when the content does not fit in the tile.
+
 v4.2125 (17-12-2026)
 ----------------------
 

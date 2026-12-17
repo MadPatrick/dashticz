@@ -10305,7 +10305,7 @@ canvas {
   gap: 0.4em 1.2em;
   /* Everything stays on one row and shrinks with the width of the tile
      (the .dt_state is the size container) instead of being clipped. */
-  font-size: min(1em, 2.2cqw);
+  font-size: min(1em, calc((100cqw - 24px) / 33));
   padding: 4px 12px;
   text-align: left;
 }

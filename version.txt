@@ -1,4 +1,4 @@
 {
-    "version": "4.2125",
-    "last_changes": "Weather Info card: the content stays on one row and shrinks with the width of the tile, so everything stays visible."
+    "version": "4.2126",
+    "last_changes": "Weather Info card: the text keeps its normal size and only shrinks when the content does not fit in the tile."
 }
