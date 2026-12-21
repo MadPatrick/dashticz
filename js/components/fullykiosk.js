@@ -421,8 +421,8 @@ var DT_fullykiosk = (function () {
         mark = nextSwitchPercentage(charger, me.targets);
         markLabel = esc(
           charger === 'On'
-            ? DT_function.t('fullykiosk_next_stop', 'Charge until')
-            : DT_function.t('fullykiosk_next_start', 'Charge from')
+            ? DT_function.t('fullykiosk_next_stop', 'Until')
+            : DT_function.t('fullykiosk_next_start', 'From')
         );
       }
       var ringInfo = '';

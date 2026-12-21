@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2134 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Fully Kiosk (Tablet) widget: the next switch text is shortened to from xx % and until xx % (vanaf / tot in Dutch).
+
 v4.2133 (21-12-2026)
 ----------------------
 

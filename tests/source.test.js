@@ -8414,7 +8414,7 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   context.DT_fullykiosk.render(me);
   assert.match(html, /fullykiosk-battery/);
   assert.match(html, /49 %/);
-  assert.match(html, /Charge from.*27 %/);
+  assert.match(html, /From.*27 %/);
   // Every row has the control column and the data column.
   const rows = html.match(/class="fullykiosk-row /g) || [];
   // The ring, next switch and charger state are one group; no charger button.
@@ -8435,13 +8435,13 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   assert.match(html, /fullykiosk-brightness-value">14 %/);
   assert.match(html, /fullykiosk-ring"/);
   assert.match(html, /fullykiosk-ring-charger">Charging: Off/);
-  assert.match(html, /fullykiosk-ring-next">Charge from 27 %/);
+  assert.match(html, /fullykiosk-ring-next">From 27 %/);
   // The ring is green up to the level; a tick marks the next switch.
   assert.match(html, /fullykiosk-ring-fill"[^>]*stroke-dasharray="/);
   assert.match(html, /49%<\/text>/);
   assert.match(html, /fullykiosk-ring-tick"[^>]*rotate\(97\.2 /);
   assert.doesNotMatch(html, /data-action="charger"/);
-  assert.match(html, /Charge from/);
+  assert.match(html, /From/);
   // The brightness is a dimmer slider, without minus and plus buttons.
   assert.match(html, /type="range" class="fullykiosk-brightness-input"/);
   assert.doesNotMatch(html, /data-step|fa-minus|fa-plus/);
