@@ -1,12 +1,19 @@
 Release Notes
 =============
 
-v4.2135 (21-12-2026)
+v4.2136 (21-12-2026)
 ----------------------
 
 * **Enhancements**
 
 Cluster widget: the switch of each row is shown as framed text (On/Off, green when on) like the Toon and Tablet tiles, with a little more room between the rows.
+
+v4.2134 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Fully Kiosk (Tablet) widget: the next switch text is shortened to from xx % and until xx % (vanaf / tot in Dutch). The Battery caption is removed so the rest of the tile moves up.
 
 v4.2133 (21-12-2026)
 ----------------------

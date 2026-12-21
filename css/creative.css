@@ -9406,10 +9406,6 @@ canvas {
   line-height: 1.2;
 }
 
-.fullykiosk-ring-title {
-  font-size: 1.2em;
-}
-
 .fullykiosk-ring-line {
   display: flex;
   flex-wrap: wrap;
