@@ -394,10 +394,11 @@ var DT_toon = (function () {
     return (
       '<div class="toon-pair toon-' +
       key +
-      '"><span class="toon-caption">' +
+      '">' +
       (ICONS[key]
         ? '<i class="fas ' + ICONS[key] + ' toon-icon" aria-hidden="true"></i>'
         : '') +
+      '<span class="toon-caption">' +
       esc(label(key, fallback)) +
       '</span><span class="toon-value">' +
       esc(value) +

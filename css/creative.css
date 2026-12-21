@@ -9850,24 +9850,47 @@ canvas {
 }
 
 .toon-info .toon-pair {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-content: center;
   flex: 1 1 28%;
   min-width: 0;
   padding: 0 12px;
   line-height: 1.15;
 }
 
-.toon-info .toon-pair + .toon-pair {
+/* The floor temperature sits on the right, aligned to the right edge. */
+.toon-info .toon-pair.toon-floor {
+  order: 1;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  padding-right: 0;
   border-left: 1px solid var(--main-border, #2f384d);
+  text-align: right;
 }
 
-.toon-info .toon-pair:first-child {
+.toon-info .toon-pair.toon-floor:only-child {
+  border-left: 0;
+}
+
+.toon-info .toon-pair:not(.toon-floor):first-of-type {
   padding-left: 0;
 }
 
+.toon-info .toon-pair .toon-icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: auto;
+  margin: 0 !important;
+  font-size: 1.5em;
+}
+
 .toon-info .toon-pair .toon-value {
+  grid-column: 2;
+  grid-row: 1;
   font-size: 1.2em;
   font-weight: 700;
   overflow: hidden;
@@ -9876,6 +9899,8 @@ canvas {
 }
 
 .toon-info .toon-pair .toon-caption {
+  grid-column: 2;
+  grid-row: 2;
   font-size: 0.72em;
   white-space: nowrap;
   overflow: hidden;
