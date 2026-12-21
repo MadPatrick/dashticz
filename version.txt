@@ -1,4 +1,4 @@
 {
-    "version": "4.2129",
-    "last_changes": "Toon/Thermostat widget: the floor temperature icon is aligned to the right edge of its cell, with the value and the text to the left of it."
+    "version": "4.2131",
+    "last_changes": "Toon/Thermostat widget: the tile icon is shown active by default and is no longer dimmed when the thermostat is idle (setting toondim: true brings the dimming back)."
 }
