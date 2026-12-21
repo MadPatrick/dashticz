@@ -9689,7 +9689,7 @@ canvas {
 .toon-block .dt_state {
   position: absolute;
   inset: 0;
-  padding: 48px 10px 8px;
+  padding: 48px 10px 6px;
   overflow: auto;
   font-size: calc(1em + 3pt);
 }
@@ -9717,7 +9717,16 @@ canvas {
 .toon-widget {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+/* The information blocks come first, then the setpoint row. */
+.toon-info {
+  order: -2;
+}
+
+.toon-main {
+  order: -1;
 }
 
 .toon-main {
@@ -9747,7 +9756,8 @@ canvas {
 }
 
 .toon-setpoint {
-  align-items: flex-end;
+  align-items: stretch;
+  width: 100%;
 }
 
 .toon-temp-value {
@@ -9771,29 +9781,39 @@ canvas {
   font-size: 0.85em;
 }
 
+/* The setpoint row: a large rounded - button, the setpoint in a bar, and a +
+   button. */
 .toon-sp-row {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
 }
 
 .toon-sp-value {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 3em;
-  text-align: center;
-  font-size: calc(2.6em - 5px);
-  font-weight: 600;
+  border: 1px solid var(--main-border, #2f384d);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: calc(2em - 3px);
+  font-weight: 700;
   line-height: 1;
 }
 
 .toon-setpoint .toon-btn {
-  padding: 4px 18px;
+  flex: 0 0 22%;
+  padding: 6px 0;
   font-size: calc(1.5em - 5px);
+  font-weight: 700;
 }
 
 .toon-btn {
   padding: 2px 12px;
   border: 1px solid var(--main-border, #5b6678);
-  border-radius: 8px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.08);
   color: inherit;
   cursor: pointer;
@@ -9804,18 +9824,56 @@ canvas {
   border-color: #2ecc71;
 }
 
-.toon-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
+/* Other rows with a caption and a value (level, foot). */
 .toon-pair {
   display: flex;
   justify-content: space-between;
 }
 
+/* The information blocks next to each other (wrapping on a narrow tile): the
+   value large, the caption below it, separated by a line. */
+.toon-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px 0;
+}
+
+.toon-info .toon-pair {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  flex: 1 1 28%;
+  min-width: 0;
+  padding: 0 12px;
+  line-height: 1.15;
+}
+
+.toon-info .toon-pair + .toon-pair {
+  border-left: 1px solid var(--main-border, #2f384d);
+}
+
+.toon-info .toon-pair:first-child {
+  padding-left: 0;
+}
+
+.toon-info .toon-pair .toon-value {
+  font-size: 1.2em;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toon-info .toon-pair .toon-caption {
+  font-size: 0.72em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .toon-bar {
+  flex: 0 0 100%;
   height: 6px;
   border-radius: 3px;
   background: var(--main-bg-dark, rgba(255, 255, 255, 0.2));
