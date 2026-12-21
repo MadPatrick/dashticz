@@ -1,12 +1,33 @@
 Release Notes
 =============
 
-v4.2141 (21-12-2026)
+v4.2145 (21-12-2026)
 ----------------------
 
 * **Enhancements**
 
 Husqvarna widget: the buttons stand at the bottom of the tile and the spare height is shared around the information row, so there is no empty space below the buttons.
+
+v4.2144 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Parcel Tracker widget: the carrier and the status are shown in a rounded frame, like the date, with the carrier frame in a muted colour and the status frame in the colour of the status.
+
+v4.2143 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Fully Kiosk (Tablet) widget: the extra options now stand directly under the charger state, beside the battery ring, in the order of the options that are switched on, and wrap when the line is full.
+
+v4.2142 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Selector Switch (Compact option, Modern Dark theme): the level buttons share the full width of the block and show the name of the level next to the icon when the block is wide enough.
 
 v4.2139 (21-12-2026)
 ----------------------

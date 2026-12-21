@@ -1,4 +1,4 @@
 {
-    "version": "4.2141",
+    "version": "4.2145",
     "last_changes": "Husqvarna widget: the buttons stand at the bottom of the tile and the spare height is shared around the information row, so there is no empty space below the buttons."
 }
