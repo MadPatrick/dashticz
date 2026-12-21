@@ -425,21 +425,21 @@ var DT_fullykiosk = (function () {
             : DT_function.t('fullykiosk_next_start', 'Charge from')
         );
       }
-      var info = '';
+      var ringInfo = '';
       if (showBattery)
-        info +=
+        ringInfo +=
           '<span class="fullykiosk-ring-title fullykiosk-battery">' +
           esc(DT_function.t('fullykiosk_battery', 'Battery')) +
           '</span>';
       if (mark !== null)
-        info +=
+        ringInfo +=
           '<span class="fullykiosk-ring-next">' +
           markLabel +
           ' ' +
           esc(mark + ' %') +
           '</span>';
       if (switchIdx(block) && charger)
-        info +=
+        ringInfo +=
           '<span class="fullykiosk-ring-charger' +
           (charger === 'On' ? ' on' : '') +
           '">' +
@@ -455,13 +455,20 @@ var DT_fullykiosk = (function () {
         '<div class="fullykiosk-row fullykiosk-group fullykiosk-ring-group">' +
         (showBattery ? ringHtml(level, mark, markLabel) : '') +
         '<div class="fullykiosk-ring-info">' +
-        info +
+        ringInfo +
         '</div></div>';
     }
+    var chips = '';
+    var slider = '';
     EXTRA_ROWS.forEach(function (row) {
       if (!isOn(block['fullyshow' + row.key], false)) return;
-      html += extraRowHtml(row, info);
+      if (row.key === 'brightness') slider = brightnessHtml(row, info);
+      else chips += chipHtml(row, info);
     });
+    if (chips)
+      html +=
+        '<div class="fullykiosk-row fullykiosk-chips">' + chips + '</div>';
+    html += slider;
     if (me.error) {
       DT_function.widgetLog('Fully Kiosk', me.error, 'error');
       html += '<div class="fullykiosk-error">' + esc(me.error) + '</div>';
@@ -507,7 +514,10 @@ var DT_fullykiosk = (function () {
     });
   }
 
-  function extraRowHtml(row, info) {
+  // The extra rows as compact rounded buttons next to each other (like the
+  // buttons of the Toon tile): a toggle shows its state (filled when on), the
+  // plugged in state cannot be clicked. The brightness is a slim slider row.
+  function chipHtml(row, info) {
     var label = esc(
       DT_function.t(
         'fullykiosk_' + (row.key === 'charging' ? 'charging_row' : row.key),
@@ -515,65 +525,54 @@ var DT_fullykiosk = (function () {
       )
     );
     var offline = !info;
-    if (row.key === 'brightness') {
-      // A dimmer slider (0-100) in the data column, sent when released.
-      var level = info ? info.brightness : 0;
-      return rowHtml(
-        'fullykiosk-extra fullykiosk-brightness-row',
-        '',
-        row.icon,
-        label,
-        '<input type="range" class="fullykiosk-brightness-input" name="fullykiosk-brightness" min="0" max="100" step="1" value="' +
-          level +
-          '"' +
-          (info ? '' : ' disabled') +
-          ' aria-label="' +
-          label +
-          '"><span class="fullykiosk-brightness-value">' +
-          esc(level + ' %') +
-          '</span>'
-      );
-    }
+    var action = 'toggle';
+    var on;
+    var extra = ' data-command="' + row.key + '"';
     if (row.key === 'loadurl') {
-      return rowHtml(
-        'fullykiosk-extra',
-        buttonHtml('loadurl', row.icon, label, undefined, offline),
-        '',
-        label,
-        ''
-      );
+      action = 'loadurl';
+      extra = '';
+    } else if (row.readonly) {
+      action = 'readonly';
+      on = !!(info && info.plugged);
+      extra = ' tabindex="-1" aria-disabled="true"';
+    } else {
+      on = !!(info && info[row.field]);
     }
-    if (row.readonly) {
-      // Shows the state like the other power buttons, but cannot be clicked.
-      var plugged = !!(info && info.plugged);
-      return rowHtml(
-        'fullykiosk-extra fullykiosk-plugged',
-        buttonHtml(
-          'readonly',
-          'fa-power-off',
-          label,
-          plugged,
-          false,
-          ' tabindex="-1" aria-disabled="true"'
-        ),
-        row.icon,
-        label,
-        ''
-      );
-    }
-    return rowHtml(
-      'fullykiosk-extra',
-      buttonHtml(
-        'toggle',
-        'fa-power-off',
-        label,
-        !!(info && info[row.field]),
-        offline,
-        ' data-command="' + row.key + '"'
-      ),
-      row.icon,
-      label,
-      ''
+    return (
+      '<button type="button" class="fullykiosk-btn fullykiosk-chip' +
+      (on === true ? ' on' : '') +
+      '" data-action="' +
+      action +
+      '"' +
+      extra +
+      (on === undefined ? '' : ' role="switch" aria-checked="' + on + '"') +
+      (offline && action !== 'readonly' ? ' disabled' : '') +
+      '><em class="fas fa-small ' +
+      row.icon +
+      '" aria-hidden="true"></em><span>' +
+      label +
+      '</span></button>'
+    );
+  }
+
+  function brightnessHtml(row, info) {
+    var label = esc(DT_function.t('fullykiosk_brightness', row.label));
+    var level = info ? info.brightness : 0;
+    return (
+      '<div class="fullykiosk-row fullykiosk-brightness-row" title="' +
+      label +
+      '"><i class="fas ' +
+      row.icon +
+      ' fullykiosk-icon" aria-hidden="true"></i>' +
+      '<input type="range" class="fullykiosk-brightness-input" name="fullykiosk-brightness" min="0" max="100" step="1" value="' +
+      level +
+      '"' +
+      (info ? '' : ' disabled') +
+      ' aria-label="' +
+      label +
+      '"><span class="fullykiosk-brightness-value">' +
+      esc(level + ' %') +
+      '</span></div>'
     );
   }
 

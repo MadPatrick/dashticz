@@ -8418,10 +8418,21 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   // Every row has the control column and the data column.
   const rows = html.match(/class="fullykiosk-row /g) || [];
   // The ring, next switch and charger state are one group; no charger button.
-  assert.equal(rows.length, 5);
+  // The group, the row with the buttons and the brightness row.
+  assert.equal(rows.length, 3);
   assert.match(html, /fullykiosk-group/);
-  assert.equal((html.match(/class="fullykiosk-control"/g) || []).length, 4);
-  assert.equal((html.match(/class="fullykiosk-data[ "]/g) || []).length, 4);
+  // Screen, plugged in (read only) and load URL are compact buttons.
+  assert.equal(
+    (html.match(/class="fullykiosk-btn fullykiosk-chip/g) || []).length,
+    3
+  );
+  assert.match(html, /fullykiosk-chip"[^>]*data-action="readonly"/);
+  // The screen is on, so its button is filled; the brightness shows 14 %.
+  assert.match(
+    html,
+    /fullykiosk-chip on" data-action="toggle" data-command="screen"/
+  );
+  assert.match(html, /fullykiosk-brightness-value">14 %/);
   assert.match(html, /fullykiosk-ring"/);
   assert.match(html, /fullykiosk-ring-charger">Charging: Off/);
   assert.match(html, /fullykiosk-ring-next">Charge from 27 %/);
