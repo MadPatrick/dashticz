@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2141 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Husqvarna widget: the buttons stand at the bottom of the tile and the spare height is shared around the information row, so there is no empty space below the buttons.
+
 v4.2139 (21-12-2026)
 ----------------------
 
