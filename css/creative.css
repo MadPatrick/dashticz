@@ -2277,7 +2277,7 @@ h6.de-section-title .fas {
 .de-device-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   max-height: 288px;
   overflow-y: auto;
   padding-right: 4px;
@@ -5043,7 +5043,7 @@ img.icon {
 .cluster-rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   padding: 4px 0;
 }
 
@@ -5160,12 +5160,12 @@ img.icon {
 .cluster-row-switch {
   flex: 0 0 auto;
   min-width: 5em;
-  padding: 2px 18px;
+  padding: 6px 18px;
   border: 1px solid var(--main-border, #5b6678);
   border-radius: 16px;
   background: transparent;
   color: var(--text-muted);
-  font-size: calc(0.95em * var(--cluster-switch-scale, 1));
+  font-size: calc(1em * var(--cluster-switch-scale, 1));
   line-height: 1.3;
   text-align: center;
   cursor: pointer;

@@ -6,7 +6,7 @@ v4.2138 (21-12-2026)
 
 * **Enhancements**
 
-Cluster widget: the On/Off buttons are a little less tall, so the rows fit in the tile without a scrollbar.
+Cluster widget: the On/Off buttons keep their larger size, but there is less space between the rows, so the rows fit in the tile without a scrollbar.
 
 v4.2137 (21-12-2026)
 ----------------------
