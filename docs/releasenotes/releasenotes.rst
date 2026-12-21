@@ -8,6 +8,13 @@ v4.2131 (21-12-2026)
 
 Toon/Thermostat widget: the tile icon is shown active by default and is no longer dimmed when the thermostat is idle (setting toondim: true brings the dimming back).
 
+v4.2130 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Toon/Thermostat widget: the program text (for example No program scheduled) is shown in a rounded frame like the buttons.
+
 v4.2129 (21-12-2026)
 ----------------------
 
