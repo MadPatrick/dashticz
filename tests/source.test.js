@@ -8412,7 +8412,7 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
     targets: { start: 27, stop: 85 },
   };
   context.DT_fullykiosk.render(me);
-  assert.match(html, /fullykiosk-battery/);
+  assert.match(html, /fullykiosk-ring-track/);
   assert.match(html, /49 %/);
   assert.match(html, /From.*27 %/);
   // Every row has the control column and the data column.
@@ -8451,7 +8451,7 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   // The battery row can be switched off.
   me.block.fullyshowbattery = false;
   context.DT_fullykiosk.render(me);
-  assert.doesNotMatch(html, /fullykiosk-battery/);
+  assert.doesNotMatch(html, /fullykiosk-ring-track/);
   // Without the battery the next switch and charger state remain, no ring.
   assert.match(html, /fullykiosk-ring-next/);
   assert.doesNotMatch(html, /fullykiosk-ring"/);

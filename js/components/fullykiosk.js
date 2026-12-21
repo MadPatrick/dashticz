@@ -426,11 +426,6 @@ var DT_fullykiosk = (function () {
         );
       }
       var ringInfo = '';
-      if (showBattery)
-        ringInfo +=
-          '<span class="fullykiosk-ring-title fullykiosk-battery">' +
-          esc(DT_function.t('fullykiosk_battery', 'Battery')) +
-          '</span>';
       // The charger state and the next switch percentage on one line.
       var line = '';
       if (switchIdx(block) && charger)
