@@ -9861,22 +9861,18 @@ canvas {
   line-height: 1.15;
 }
 
-/* The floor temperature sits on the right, aligned to the right edge. */
-.toon-info .toon-pair.toon-floor {
-  order: 1;
-  grid-template-columns: auto auto;
-  justify-content: end;
-  padding-right: 0;
+.toon-info .toon-pair + .toon-pair {
   border-left: 1px solid var(--main-border, #2f384d);
-  text-align: right;
 }
 
-.toon-info .toon-pair.toon-floor:only-child {
-  border-left: 0;
-}
-
-.toon-info .toon-pair:not(.toon-floor):first-of-type {
+.toon-info .toon-pair:first-child {
   padding-left: 0;
+}
+
+/* The floor temperature: the icon on the left, the text and the value aligned
+   to the right edge of the cell. */
+.toon-info .toon-pair.toon-floor {
+  text-align: right;
 }
 
 .toon-info .toon-pair .toon-icon {

@@ -107,11 +107,11 @@ var DT_toon = (function () {
   // A small icon in front of the caption of a row.
   var ICONS = {
     humidity: 'fa-droplet',
-    floor: 'fa-temperature-low',
+    floor: 'fa-water',
     state: 'fa-fire',
     climate: 'fa-sliders',
     usage: 'fa-bolt',
-    status: 'fa-circle-info',
+    status: 'fa-fire-flame-simple',
     exhaust: 'fa-temperature-arrow-up',
     fuel: 'fa-cubes',
     pressure: 'fa-gauge',
