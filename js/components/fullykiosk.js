@@ -123,6 +123,19 @@ var DT_fullykiosk = (function () {
     );
   }
 
+  // One block of the statistics row: a large value and its caption below it.
+  function statHtml(value, caption, extraClass) {
+    return (
+      '<span class="fullykiosk-stat ' +
+      extraClass +
+      '"><span class="fullykiosk-stat-value">' +
+      value +
+      '</span><span class="fullykiosk-stat-label">' +
+      caption +
+      '</span></span>'
+    );
+  }
+
   // One row of two columns: the button(s) and the data.
   function rowHtml(classes, control, icon, label, value) {
     return (
@@ -375,12 +388,20 @@ var DT_fullykiosk = (function () {
     var html = '<div class="fullykiosk-rows">';
     var showBattery = isOn(block.fullyshowbattery, true);
     if (showBattery || switchIdx(block)) {
-      // The battery level with the bar between the text and the percentage,
-      // then the percentage at which the charger is switched next. The
-      // charger itself is switched by clicking the tile.
-      var nextHtml = '';
+      // The battery level, the percentage at which the charger is switched
+      // next and the state of the charger as three blocks next to each other
+      // (a large value with its caption below it), and the battery bar with
+      // the marker below them. The charger itself is switched by clicking
+      // the tile.
       var mark = null;
       var markLabel = '';
+      var stats = '';
+      if (showBattery)
+        stats += statHtml(
+          level === null ? '-' : esc(level + ' %'),
+          esc(DT_function.t('fullykiosk_battery', 'Battery')),
+          'fullykiosk-battery'
+        );
       if (switchIdx(block) && auto && charger) {
         mark = nextSwitchPercentage(charger, me.targets);
         markLabel = esc(
@@ -388,21 +409,24 @@ var DT_fullykiosk = (function () {
             ? DT_function.t('fullykiosk_next_stop', 'Charge until')
             : DT_function.t('fullykiosk_next_start', 'Charge from')
         );
-        nextHtml = dataHtml('fa-arrows-up-down', markLabel, esc(mark + ' %'));
+        stats += statHtml(esc(mark + ' %'), markLabel, 'fullykiosk-next');
       }
-      var batteryHtml = showBattery
-        ? dataHtml(
-            batteryIcon(level),
-            esc(DT_function.t('fullykiosk_battery', 'Battery')),
-            level === null ? '-' : esc(level + ' %'),
-            'fullykiosk-battery',
-            barHtml(level, mark, markLabel)
-          )
-        : '';
+      if (switchIdx(block) && charger)
+        stats += statHtml(
+          esc(
+            charger === 'On'
+              ? DT_function.t('fullykiosk_on', 'On')
+              : DT_function.t('fullykiosk_off', 'Off')
+          ),
+          esc(DT_function.t('fullykiosk_charging', 'Charging')),
+          'fullykiosk-charger' + (charger === 'On' ? ' on' : '')
+        );
       html +=
         '<div class="fullykiosk-row fullykiosk-group">' +
-        batteryHtml +
-        nextHtml +
+        '<div class="fullykiosk-stats">' +
+        stats +
+        '</div>' +
+        (showBattery ? barHtml(level, mark, markLabel) : '') +
         '</div>';
     }
     EXTRA_ROWS.forEach(function (row) {

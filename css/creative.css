@@ -9419,6 +9419,60 @@ canvas {
   height: 3.4em;
 }
 
+/* The statistics of the charger group: blocks next to each other, a large
+   value with its caption below it, separated by a line. */
+.fullykiosk-stats {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.fullykiosk-group > .fullykiosk-bar {
+  flex: none;
+  width: 100%;
+}
+
+.fullykiosk-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 12px;
+  line-height: 1.2;
+}
+
+.fullykiosk-stat:first-child {
+  padding-left: 0;
+}
+
+.fullykiosk-stat + .fullykiosk-stat {
+  border-left: 1px solid var(--main-border, #2f384d);
+}
+
+.fullykiosk-stat-value {
+  overflow: hidden;
+  font-size: 1.6em;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fullykiosk-stat-label {
+  overflow: hidden;
+  font-size: 0.8em;
+  opacity: 0.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fullykiosk-stat.fullykiosk-charger .fullykiosk-stat-value {
+  color: var(--text-muted);
+}
+
+.fullykiosk-stat.fullykiosk-charger.on .fullykiosk-stat-value {
+  color: #2ecc71;
+}
+
 /* The battery bar (as .mower-bar): 100% wide, green up to the battery level
    and grey from there to 100%. The dot marks the percentage at which the
    charger is switched next. */

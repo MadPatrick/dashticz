@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2132 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Fully Kiosk (Tablet) widget: the battery level, the percentage at which the charger is switched next and the charger state are shown as three blocks next to each other with a large value and the caption below it, with the battery bar below them.
+
 v4.2131 (21-12-2026)
 ----------------------
 
