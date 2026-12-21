@@ -407,6 +407,7 @@
    name) and has its slider at the bottom of the block, under the state. */
 .transbg .col-data .state-pill {
   display: inline-block;
+  margin-top: 6px;
   padding: 1px 12px;
   border: 1px solid currentColor;
   border-radius: 14px;
