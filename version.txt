@@ -1,4 +1,4 @@
 {
-    "version": "4.2139",
-    "last_changes": "Cluster widget (temperature mode): the temperature is shown in a coloured frame next to the name, without the bar, with a thin line between the rows."
+    "version": "4.2140",
+    "last_changes": "Parcel Tracker widget: the carrier and the status are shown in a rounded frame, like the date, with the carrier frame in a muted colour and the status frame in the colour of the status."
 }
