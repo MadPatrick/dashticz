@@ -9718,6 +9718,7 @@ canvas {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 100%;
 }
 
 /* The information blocks come first, then the setpoint row. */
@@ -9725,8 +9726,17 @@ canvas {
   order: -2;
 }
 
-.toon-main {
+/* The setpoint row grows with the tile, so the space below the buttons is
+   used instead of left empty. */
+.toon-widget .toon-main {
   order: -1;
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.toon-setpoint .toon-sp-row {
+  flex: 1 1 auto;
+  max-height: 72px;
 }
 
 .toon-main {
