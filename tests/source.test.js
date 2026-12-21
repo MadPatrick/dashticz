@@ -8417,17 +8417,18 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   assert.match(html, /Charge from.*27 %/);
   // Every row has the control column and the data column.
   const rows = html.match(/class="fullykiosk-row /g) || [];
-  // The battery, next switch and charger state are one group of statistic
-  // blocks; no charger button.
+  // The ring, next switch and charger state are one group; no charger button.
   assert.equal(rows.length, 5);
   assert.match(html, /fullykiosk-group/);
   assert.equal((html.match(/class="fullykiosk-control"/g) || []).length, 4);
   assert.equal((html.match(/class="fullykiosk-data[ "]/g) || []).length, 4);
-  assert.equal((html.match(/class="fullykiosk-stat /g) || []).length, 3);
-  assert.match(html, /fullykiosk-charger"[^>]*>.*Off.*Charging/);
-  // The battery bar is green up to the level; a dot marks the next switch.
-  assert.match(html, /fullykiosk-bar-fill" style="width:49%/);
-  assert.match(html, /fullykiosk-bar-dot" style="left:27%/);
+  assert.match(html, /fullykiosk-ring"/);
+  assert.match(html, /fullykiosk-ring-charger">Charging: Off/);
+  assert.match(html, /fullykiosk-ring-next">Charge from 27 %/);
+  // The ring is green up to the level; a tick marks the next switch.
+  assert.match(html, /fullykiosk-ring-fill"[^>]*stroke-dasharray="/);
+  assert.match(html, /49%<\/text>/);
+  assert.match(html, /fullykiosk-ring-tick"[^>]*rotate\(97\.2 /);
   assert.doesNotMatch(html, /data-action="charger"/);
   assert.match(html, /Charge from/);
   // The brightness is a dimmer slider, without minus and plus buttons.
@@ -8440,9 +8441,9 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   me.block.fullyshowbattery = false;
   context.DT_fullykiosk.render(me);
   assert.doesNotMatch(html, /fullykiosk-battery/);
-  // Without the battery the next switch and charger blocks remain, no bar.
-  assert.equal((html.match(/class="fullykiosk-stat /g) || []).length, 2);
-  assert.doesNotMatch(html, /fullykiosk-bar"/);
+  // Without the battery the next switch and charger state remain, no ring.
+  assert.match(html, /fullykiosk-ring-next/);
+  assert.doesNotMatch(html, /fullykiosk-ring"/);
 });
 
 function renderCarstatus(devices, block, now) {

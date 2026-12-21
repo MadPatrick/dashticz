@@ -6,7 +6,7 @@ v4.2132 (21-12-2026)
 
 * **Enhancements**
 
-Fully Kiosk (Tablet) widget: the battery level, the percentage at which the charger is switched next and the charger state are shown as three blocks next to each other with a large value and the caption below it, with the battery bar below them.
+Fully Kiosk (Tablet) widget: the battery is shown as a ring with the caption, the percentage at which the charger is switched next and the charger state beside it; the extra rows you switch on stay below it and make the tile grow.
 
 v4.2131 (21-12-2026)
 ----------------------

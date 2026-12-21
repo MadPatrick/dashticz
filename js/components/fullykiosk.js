@@ -123,19 +123,6 @@ var DT_fullykiosk = (function () {
     );
   }
 
-  // One block of the statistics row: a large value and its caption below it.
-  function statHtml(value, caption, extraClass) {
-    return (
-      '<span class="fullykiosk-stat ' +
-      extraClass +
-      '"><span class="fullykiosk-stat-value">' +
-      value +
-      '</span><span class="fullykiosk-stat-label">' +
-      caption +
-      '</span></span>'
-    );
-  }
-
   // One row of two columns: the button(s) and the data.
   function rowHtml(classes, control, icon, label, value) {
     return (
@@ -369,6 +356,43 @@ var DT_fullykiosk = (function () {
     );
   }
 
+  // The battery as a ring (layout 'ring'): the arc is green up to the battery
+  // level, the percentage stands in the middle and a tick marks the
+  // percentage at which the charger is switched next.
+  function ringHtml(level, mark, markLabel) {
+    var r = 34;
+    var circumference = 2 * Math.PI * r;
+    var pct =
+      level === null ? 0 : Math.max(0, Math.min(100, Math.round(level)));
+    var tick = '';
+    if (mark !== null) {
+      var at = Math.max(0, Math.min(100, Math.round(mark)));
+      tick =
+        '<line class="fullykiosk-ring-tick" x1="42" y1="2" x2="42" y2="14" transform="rotate(' +
+        at * 3.6 +
+        ' 42 42)"><title>' +
+        markLabel +
+        '</title></line>';
+    }
+    return (
+      '<svg class="fullykiosk-ring" viewBox="0 0 84 84" aria-hidden="true">' +
+      '<circle class="fullykiosk-ring-track" cx="42" cy="42" r="' +
+      r +
+      '"></circle>' +
+      '<circle class="fullykiosk-ring-fill" cx="42" cy="42" r="' +
+      r +
+      '" stroke-dasharray="' +
+      ((circumference * pct) / 100).toFixed(1) +
+      ' ' +
+      circumference.toFixed(1) +
+      '" transform="rotate(-90 42 42)"></circle>' +
+      tick +
+      '<text class="fullykiosk-ring-text" x="42" y="48" text-anchor="middle">' +
+      (level === null ? '-' : pct + '%') +
+      '</text></svg>'
+    );
+  }
+
   function render(me) {
     var block = me.block;
     var fontSize = parseInt(block.fullyfontsize, 10);
@@ -388,20 +412,11 @@ var DT_fullykiosk = (function () {
     var html = '<div class="fullykiosk-rows">';
     var showBattery = isOn(block.fullyshowbattery, true);
     if (showBattery || switchIdx(block)) {
-      // The battery level, the percentage at which the charger is switched
-      // next and the state of the charger as three blocks next to each other
-      // (a large value with its caption below it), and the battery bar with
-      // the marker below them. The charger itself is switched by clicking
-      // the tile.
+      // The battery as a ring on the left; beside it the caption, the
+      // percentage at which the charger is switched next and the state of
+      // the charger. The charger itself is switched by clicking the tile.
       var mark = null;
       var markLabel = '';
-      var stats = '';
-      if (showBattery)
-        stats += statHtml(
-          level === null ? '-' : esc(level + ' %'),
-          esc(DT_function.t('fullykiosk_battery', 'Battery')),
-          'fullykiosk-battery'
-        );
       if (switchIdx(block) && auto && charger) {
         mark = nextSwitchPercentage(charger, me.targets);
         markLabel = esc(
@@ -409,25 +424,39 @@ var DT_fullykiosk = (function () {
             ? DT_function.t('fullykiosk_next_stop', 'Charge until')
             : DT_function.t('fullykiosk_next_start', 'Charge from')
         );
-        stats += statHtml(esc(mark + ' %'), markLabel, 'fullykiosk-next');
       }
+      var info = '';
+      if (showBattery)
+        info +=
+          '<span class="fullykiosk-ring-title fullykiosk-battery">' +
+          esc(DT_function.t('fullykiosk_battery', 'Battery')) +
+          '</span>';
+      if (mark !== null)
+        info +=
+          '<span class="fullykiosk-ring-next">' +
+          markLabel +
+          ' ' +
+          esc(mark + ' %') +
+          '</span>';
       if (switchIdx(block) && charger)
-        stats += statHtml(
+        info +=
+          '<span class="fullykiosk-ring-charger' +
+          (charger === 'On' ? ' on' : '') +
+          '">' +
+          esc(DT_function.t('fullykiosk_charging', 'Charging')) +
+          ': ' +
           esc(
             charger === 'On'
               ? DT_function.t('fullykiosk_on', 'On')
               : DT_function.t('fullykiosk_off', 'Off')
-          ),
-          esc(DT_function.t('fullykiosk_charging', 'Charging')),
-          'fullykiosk-charger' + (charger === 'On' ? ' on' : '')
-        );
+          ) +
+          '</span>';
       html +=
-        '<div class="fullykiosk-row fullykiosk-group">' +
-        '<div class="fullykiosk-stats">' +
-        stats +
-        '</div>' +
-        (showBattery ? barHtml(level, mark, markLabel) : '') +
-        '</div>';
+        '<div class="fullykiosk-row fullykiosk-group fullykiosk-ring-group">' +
+        (showBattery ? ringHtml(level, mark, markLabel) : '') +
+        '<div class="fullykiosk-ring-info">' +
+        info +
+        '</div></div>';
     }
     EXTRA_ROWS.forEach(function (row) {
       if (!isOn(block['fullyshow' + row.key], false)) return;
