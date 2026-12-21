@@ -482,7 +482,8 @@ var DT_fullykiosk = (function () {
       })
       .on('input', function () {
         $(this)
-          .next('.fullykiosk-brightness-value')
+          .css('--fully-level', $(this).val() + '%')
+          .prev('.fullykiosk-brightness-value')
           .text($(this).val() + ' %');
       })
       .on('change', function () {
@@ -547,11 +548,9 @@ var DT_fullykiosk = (function () {
       extra +
       (on === undefined ? '' : ' role="switch" aria-checked="' + on + '"') +
       (offline && action !== 'readonly' ? ' disabled' : '') +
-      '><em class="fas fa-small ' +
-      row.icon +
-      '" aria-hidden="true"></em><span>' +
+      '>' +
       label +
-      '</span></button>'
+      '</button>'
     );
   }
 
@@ -561,18 +560,17 @@ var DT_fullykiosk = (function () {
     return (
       '<div class="fullykiosk-row fullykiosk-brightness-row" title="' +
       label +
-      '"><i class="fas ' +
-      row.icon +
-      ' fullykiosk-icon" aria-hidden="true"></i>' +
-      '<input type="range" class="fullykiosk-brightness-input" name="fullykiosk-brightness" min="0" max="100" step="1" value="' +
+      '"><span class="fullykiosk-brightness-value">' +
+      esc(level + ' %') +
+      '</span><input type="range" class="fullykiosk-brightness-input" name="fullykiosk-brightness" min="0" max="100" step="1" value="' +
       level +
-      '"' +
+      '" style="--fully-level:' +
+      level +
+      '%"' +
       (info ? '' : ' disabled') +
       ' aria-label="' +
       label +
-      '"><span class="fullykiosk-brightness-value">' +
-      esc(level + ' %') +
-      '</span></div>'
+      '"></div>'
     );
   }
 

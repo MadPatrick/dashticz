@@ -9522,39 +9522,33 @@ canvas {
   background: #fff;
 }
 
-/* The extra rows: compact rounded buttons next to each other, like the
-   buttons of the Toon tile; filled green when on. */
+/* The extra options: framed text like the charger state beside the ring, a
+   green frame and text when on. */
 .fullykiosk-chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
   gap: 6px;
 }
 
 .fullykiosk-block .fullykiosk-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   width: auto;
   height: auto;
-  padding: 2px 12px;
+  padding: 1px 10px;
+  overflow: hidden;
   border: 1px solid var(--main-border, #5b6678);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
   color: inherit;
   font-size: 0.9em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
-}
-
-.fullykiosk-block .fullykiosk-chip .fas {
-  width: auto;
-  margin: 0;
-  font-size: 1em;
 }
 
 .fullykiosk-block .fullykiosk-chip.on {
   border-color: #2ecc71;
-  background: #059956;
-  color: #fff;
+  color: #2ecc71;
 }
 
 .fullykiosk-block .fullykiosk-chip[data-action='readonly'] {
@@ -9566,21 +9560,59 @@ canvas {
   cursor: default;
 }
 
-/* The brightness: icon, slim slider and value on one line. */
+/* The brightness: the value and a bar like the battery bar, green up to the
+   level; the thumb is a thin white line. */
 .fullykiosk-brightness-row {
   gap: 8px;
-}
-
-.fullykiosk-brightness-input {
-  flex: 1 1 auto;
-  min-width: 4em;
-  accent-color: var(--button-active);
 }
 
 .fullykiosk-brightness-value {
   flex: none;
   min-width: 3em;
-  text-align: right;
+  font-weight: bold;
+}
+
+.fullykiosk-brightness-input {
+  flex: 1 1 auto;
+  min-width: 4em;
+  height: 6px;
+  margin: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, #c0fce1 0%, #7fdcb0 55%, #059956 100%) 0 0 /
+      var(--fully-level, 0%) 100% no-repeat,
+    var(--main-bg-dark, rgba(255, 255, 255, 0.2));
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fullykiosk-brightness-input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+}
+
+.fullykiosk-brightness-input::-moz-range-track {
+  height: 6px;
+  background: transparent;
+}
+
+.fullykiosk-brightness-input::-webkit-slider-thumb {
+  width: 3px;
+  height: 14px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 1px;
+  background: #fff;
+  -webkit-appearance: none;
+}
+
+.fullykiosk-brightness-input::-moz-range-thumb {
+  width: 3px;
+  height: 14px;
+  border: 0;
+  border-radius: 1px;
+  background: #fff;
 }
 
 /* A power button that is off has a grey icon. */
