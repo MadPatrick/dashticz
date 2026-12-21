@@ -9423,7 +9423,10 @@ canvas {
    value with its caption below it, separated by a line. */
 .fullykiosk-stats {
   display: flex;
+  overflow: hidden;
+  flex-wrap: wrap;
   align-items: stretch;
+  gap: 6px 0;
   width: 100%;
 }
 
@@ -9434,7 +9437,7 @@ canvas {
 
 .fullykiosk-stat {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 4.5em;
   flex-direction: column;
   min-width: 0;
   padding: 0 12px;
@@ -9445,8 +9448,10 @@ canvas {
   padding-left: 0;
 }
 
+/* The separator is a shadow, clipped by the container when a block wraps to
+   the start of a new line. */
 .fullykiosk-stat + .fullykiosk-stat {
-  border-left: 1px solid var(--main-border, #2f384d);
+  box-shadow: -1px 0 0 var(--main-border, #2f384d);
 }
 
 .fullykiosk-stat-value {

@@ -8417,16 +8417,18 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   assert.match(html, /Charge from.*27 %/);
   // Every row has the control column and the data column.
   const rows = html.match(/class="fullykiosk-row /g) || [];
-  // The battery and next switch rows are one group; no charger button.
+  // The battery, next switch and charger state are one group of statistic
+  // blocks; no charger button.
   assert.equal(rows.length, 5);
   assert.match(html, /fullykiosk-group/);
   assert.equal((html.match(/class="fullykiosk-control"/g) || []).length, 4);
-  assert.equal((html.match(/class="fullykiosk-data[ "]/g) || []).length, 6);
+  assert.equal((html.match(/class="fullykiosk-data[ "]/g) || []).length, 4);
+  assert.equal((html.match(/class="fullykiosk-stat /g) || []).length, 3);
+  assert.match(html, /fullykiosk-charger"[^>]*>.*Off.*Charging/);
   // The battery bar is green up to the level; a dot marks the next switch.
   assert.match(html, /fullykiosk-bar-fill" style="width:49%/);
   assert.match(html, /fullykiosk-bar-dot" style="left:27%/);
   assert.doesNotMatch(html, /data-action="charger"/);
-  assert.doesNotMatch(html, />Charging</);
   assert.match(html, /Charge from/);
   // The brightness is a dimmer slider, without minus and plus buttons.
   assert.match(html, /type="range" class="fullykiosk-brightness-input"/);
@@ -8438,6 +8440,9 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   me.block.fullyshowbattery = false;
   context.DT_fullykiosk.render(me);
   assert.doesNotMatch(html, /fullykiosk-battery/);
+  // Without the battery the next switch and charger blocks remain, no bar.
+  assert.equal((html.match(/class="fullykiosk-stat /g) || []).length, 2);
+  assert.doesNotMatch(html, /fullykiosk-bar"/);
 });
 
 function renderCarstatus(devices, block, now) {
