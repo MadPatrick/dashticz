@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2135 (21-12-2026)
+----------------------
+
+* **Enhancements**
+
+Cluster widget: the switch of each row is shown as framed text (On/Off, green when on) like the Toon and Tablet tiles, with a little more room between the rows.
+
 v4.2133 (21-12-2026)
 ----------------------
 
