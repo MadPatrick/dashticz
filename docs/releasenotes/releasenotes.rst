@@ -1,6 +1,22 @@
 Release Notes
 =============
 
+v4.2153 (24-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Graph: ``gradients`` works again with Chart.js 4, and the ``interval`` option is applied.
+  * Dial: ``DT_dial.make`` is available again, so an on/off dial or an Evohome dial redraws directly after a command.
+  * Sonarr: the list keeps refreshing, also after a failed request.
+  * Garbage and XMLTV TV guide: a failed refresh keeps the old data on screen instead of showing Loading.
+  * iCal bridge: a calendar that is not valid UTF-8 no longer gives an empty reply.
+  * Battery level icon, Evohome hot water hold and the public transport destination filter.
+
+* **Code**
+
+  * LMS and Garbage config helpers watch the DOM instead of polling every 500 ms.
+
 v4.2152 (24-12-2026)
 ----------------------
 

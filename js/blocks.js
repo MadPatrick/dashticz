@@ -384,6 +384,7 @@ function addAutomationIndicator($div, block) {
 /*add the battery level indicator*/
 function addBatteryLevel($div, block) {
   var device = block.device;
+  if (!device) return;
   var $data = $div; //$div.find('.col-data');
   var batteryLevel = device.BatteryLevel;
   if (
@@ -400,7 +401,7 @@ function addBatteryLevel($div, block) {
     '</div></i>';
   if (!container.length) {
     $data.append(html);
-  } else container.replace(html);
+  } else container.replaceWith(html);
 }
 
 function batteryLevelIcon(level) {

@@ -1,4 +1,4 @@
 {
-    "version": "4.2152",
-    "last_changes": "Dependencies: update postcss-selector-parser to 7.2.1 (dev dependency, lock file only)."
+    "version": "4.2153",
+    "last_changes": "Review fixes: graph gradients work again with Chart.js 4, the graph interval option works, DT_dial.make is available again so dials redraw right after a command, Sonarr keeps refreshing, Garbage and TV guide keep their old data after a failed refresh, the iCal bridge no longer returns an empty reply for non-UTF-8 calendars, the LMS and Garbage config helpers no longer poll every 500 ms, and small fixes for the battery level icon, the Evohome hot water hold and the public transport destination filter."
 }
