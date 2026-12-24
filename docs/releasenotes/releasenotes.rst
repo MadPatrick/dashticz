@@ -1,6 +1,23 @@
 Release Notes
 =============
 
+v4.2154 (24-12-2026)
+----------------------
+
+* **Fixes**
+
+  * A second block for the same device now also triggers its on/off actions (sound, message, popup, slide).
+  * Switch commands are no longer refused while the websocket reconnects.
+  * A failed OAuth token refresh is retried after a minute.
+  * FlipClock: the timer is stopped when the block is removed.
+  * Fullscreen icon: one click handler, however often the icon is built.
+
+* **Code**
+
+  * Device Rules: the editor wrapper no longer retries every 5 seconds forever.
+  * Weather: blocks with the same location and provider share one request.
+  * Fewer DOM queries per device update.
+
 v4.2153 (24-12-2026)
 ----------------------
 

@@ -57,3 +57,20 @@ test('small fixes: battery level replace, evohome hold release', () => {
     /Domoticz\.release\(idx\); \/\/release the hold/
   );
 });
+
+test('second round: per-block trigger state, HTTP while reconnecting, token retry', () => {
+  assert.match(
+    read('js/blocks.js'),
+    /\(block\.mountPoint \|\| ''\) \+ '_' \+ block\.idx/
+  );
+  const api = read('js/domoticz-api.js');
+  assert.match(api, /reconnecting && selectWS/);
+  assert.match(api, /setTimeout\(refreshToken, 60 \* 1000\)/);
+});
+
+test('second round: timers and listeners are cleaned up', () => {
+  assert.match(read('js/components/flipclock.js'), /me\.flipClock\.stop\(\)/);
+  assert.match(read('js/fullscreen.js'), /off\('click\.dtFullScreenIcon'\)/);
+  assert.match(read('js/devicerules.js'), /if \(attempt >= 20\) return;/);
+  assert.match(read('js/components/weather.js'), /function sharedJSON/);
+});
