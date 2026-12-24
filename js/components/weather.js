@@ -1,6 +1,7 @@
 /* global Dashticz DT_function settings choose Debug number_format _TEMP_SYMBOL moment templateEngine _CORS_PATH language infoMessage toBeaufort*/
 //# sourceURL=js/components/weather.js
 var DT_weather = (function () {
+  var sharedRequests = {}; //weather requests that are shared between blocks
   var _DEBUG = false; //set to true to show different weather icons
   var windTable = [
     'N',
@@ -354,7 +355,6 @@ var DT_weather = (function () {
       });
   }
 
-  var sharedRequests = {};
   /**
    * Blocks with the same location and provider share one request: the result of a URL is
    * reused for 30 seconds. A failed request is not kept.

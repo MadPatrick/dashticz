@@ -1,4 +1,4 @@
 {
-    "version": "4.2154",
-    "last_changes": "More review fixes: a second block on the same device now also triggers its on/off actions, switch commands are no longer refused while the websocket reconnects, a failed OAuth token refresh is retried, the FlipClock timer is stopped when its block is removed, the fullscreen icon binds one click handler, the Device Rules editor wrapper no longer retries forever, and blocks that show the same weather location share one request."
+    "version": "4.2155",
+    "last_changes": "Fix for the shared weather request: weather blocks work again (the shared request cache was declared after the component returned)."
 }

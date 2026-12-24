@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2155 (24-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Weather: blocks work again after the shared request change in 4.2154.
+
 v4.2154 (24-12-2026)
 ----------------------
 
