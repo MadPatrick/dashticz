@@ -8439,7 +8439,7 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   );
   assert.match(html, /fullykiosk-brightness-value">14 %/);
   assert.match(html, /fullykiosk-ring"/);
-  assert.match(html, /fullykiosk-ring-charger">Charging: Off/);
+  assert.match(html, /fullykiosk-ring-charger" title="Charging">Off/);
   assert.match(html, /fullykiosk-ring-next">From 27 %/);
   // The ring is green up to the level; a tick marks the next switch.
   assert.match(html, /fullykiosk-ring-fill"[^>]*stroke-dasharray="/);

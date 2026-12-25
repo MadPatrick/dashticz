@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2159": "Tablet widget: new layout. The title stays at the top right with the charger state as a small On/Off pill under it, the next switch percentage is on the left and the option buttons (motion sensor, start URL, ...) are in two equal columns.",
     "4.2158": "LMS widget: the pause button is removed from layout 2.",
     "4.2157": "LMS widget: the chosen layout is now saved, the Player controls switch also hides the buttons of layout 2, layout 2 is lower when the block shows its title, and the previous and next buttons are removed.",
     "4.2156": "LMS widget: new Layout 2 with an ON/OFF pill, play, pause, stop and volume buttons, a now playing line and a favorites selector. The layout is chosen per block in Device Config (default: layout 1, unchanged).",

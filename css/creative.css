@@ -9411,8 +9411,37 @@ canvas {
 .fullykiosk-ring-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px 10px;
+  min-width: 0;
+}
+
+/* Title (top right) with the charger state pill under it, as the state pill
+   of a switch. The standard title row is hidden: the title is drawn here. */
+.fullykiosk-block .dt_content {
+  display: none;
+}
+
+.fullykiosk-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.fullykiosk-headright {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.fullykiosk-block .fullykiosk-title {
+  margin: 0;
+  text-align: right;
 }
 
 .fullykiosk-ring-next {
@@ -9421,14 +9450,16 @@ canvas {
 }
 
 .fullykiosk-ring-charger {
-  padding: 1px 10px;
-  border: 1px solid var(--main-border, #5b6678);
-  border-radius: 12px;
-  font-size: 0.9em;
+  padding: 1px 12px;
+  border: 1px solid currentColor;
+  border-radius: 14px;
+  color: var(--status-off, #8fa0bd);
+  font-size: 0.8em;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 
 .fullykiosk-ring-charger.on {
-  border-color: var(--status-on);
   color: var(--status-on);
 }
 
@@ -9474,6 +9505,8 @@ canvas {
 /* Beside the ring the chips follow the charger state directly, in the order
    of the options that are switched on; they wrap when the line is full. */
 .fullykiosk-chips-beside {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 }
 

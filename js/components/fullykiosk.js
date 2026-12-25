@@ -397,6 +397,16 @@ var DT_fullykiosk = (function () {
     );
   }
 
+  // The title of the tile is drawn inside the state area, at the top right
+  // with the charger state pill under it (the standard title row is hidden
+  // by css for this widget).
+  function titleHtml(block) {
+    if (block.hide_title || !block.title) return '';
+    return (
+      '<div class="dt_title fullykiosk-title">' + esc(block.title) + '</div>'
+    );
+  }
+
   function render(me) {
     var block = me.block;
     var fontSize = parseInt(block.fullyfontsize, 10);
@@ -438,30 +448,38 @@ var DT_fullykiosk = (function () {
         );
       }
       var ringInfo = '';
-      // The charger state and the next switch percentage on one line.
-      var line = '';
+      // Left: the percentage at which the charger is switched next. Right,
+      // under the title: the charger state as a small framed pill (On/Off),
+      // like the state of a switch.
+      var next = '';
+      if (mark !== null)
+        next =
+          '<span class="fullykiosk-ring-next">' +
+          markLabel +
+          ' ' +
+          esc(mark + ' %') +
+          '</span>';
+      var pill = '';
       if (switchIdx(block) && charger)
-        line +=
+        pill =
           '<span class="fullykiosk-ring-charger' +
           (charger === 'On' ? ' on' : '') +
-          '">' +
+          '" title="' +
           esc(DT_function.t('fullykiosk_charging', 'Charging')) +
-          ': ' +
+          '">' +
           esc(
             charger === 'On'
               ? DT_function.t('fullykiosk_on', 'On')
               : DT_function.t('fullykiosk_off', 'Off')
           ) +
           '</span>';
-      if (mark !== null)
-        line +=
-          '<span class="fullykiosk-ring-next">' +
-          markLabel +
-          ' ' +
-          esc(mark + ' %') +
-          '</span>';
-      if (line)
-        ringInfo += '<div class="fullykiosk-ring-line">' + line + '</div>';
+      ringInfo +=
+        '<div class="fullykiosk-head"><div class="fullykiosk-ring-line">' +
+        next +
+        '</div><div class="fullykiosk-headright">' +
+        titleHtml(block) +
+        pill +
+        '</div></div>';
       html +=
         '<div class="fullykiosk-row fullykiosk-group fullykiosk-ring-group">' +
         (showBattery ? ringHtml(level, mark, markLabel) : '') +
@@ -476,6 +494,11 @@ var DT_fullykiosk = (function () {
     }
     // A group with the ring has the chips beside the ring, right under the
     // charger state; without the ring they come in a row of their own.
+    if (!grouped)
+      html +=
+        '<div class="fullykiosk-head"><div class="fullykiosk-headright">' +
+        titleHtml(block) +
+        '</div></div>';
     if (chips && !grouped)
       html +=
         '<div class="fullykiosk-row fullykiosk-chips">' + chips + '</div>';
