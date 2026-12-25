@@ -141,7 +141,7 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
   if (process.env.LMS_SHOT)
     await tile.screenshot({ path: process.env.LMS_SHOT });
 
-  await tile.locator('.lms-l2-pause').click();
+  await expect(tile.locator('.lms-l2-btn')).toHaveCount(4);
   await tile.locator('.lms-l2-stop').click();
   await tile.locator('.lms-l2-volup').click();
   await tile.locator('.lms-l2-fav').selectOption('0');
@@ -149,7 +149,6 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
   await expect(tile.locator('.lms-l2-play')).toBeDisabled();
   await expect(tile.locator('.lms-l2-power')).toBeEnabled();
   expect(commands).toEqual([
-    ['pause', 1],
     ['stop'],
     ['mixer', 'volume', '+2'],
     ['favorites', 'playlist', 'play', 'item_id:0'],

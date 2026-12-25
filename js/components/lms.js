@@ -540,10 +540,6 @@ var DT_lms_scheduler = {
       case 'play':
         _sendCommand(me, ['play']);
         break;
-      case 'pause':
-        // Explicit pause; pressing it again while paused resumes playback.
-        _sendCommand(me, meta.state === 'pause' ? ['play'] : ['pause', 1]);
-        break;
       case 'volup':
         _sendCommand(me, ['mixer', 'volume', '+' + VOLUME_STEP]);
         break;
@@ -592,7 +588,7 @@ var DT_lms_scheduler = {
     });
   }
 
-  // ---- Layout 2: power switch, play / pause / stop and a favorites selector.
+  // ---- Layout 2: power switch, play / stop, volume and a favorites selector.
   // Built once per block, after that only classes/text are updated so an open
   // favorites dropdown is not rebuilt while it is being used.
 
@@ -626,7 +622,6 @@ var DT_lms_scheduler = {
       '</div>' +
       '<div class="lms-l2-btns">' +
       _l2Button('play', 'fa-play', 'lms_play', 'Play') +
-      _l2Button('pause', 'fa-pause', 'lms_pause', 'Pause') +
       _l2Button('stop', 'fa-stop', 'lms_stop', 'Stop') +
       _l2Button('voldown', 'fa-volume-down', 'lms_vol_down', 'Volume down') +
       _l2Button('volup', 'fa-volume-up', 'lms_vol_up', 'Volume up') +
@@ -735,7 +730,6 @@ var DT_lms_scheduler = {
       .prop('disabled', !usable);
     $inner.find('.lms-l2-btn').prop('disabled', !usable || !meta.power);
     $inner.find('.lms-l2-play').toggleClass('on', meta.state === 'play');
-    $inner.find('.lms-l2-pause').toggleClass('on', meta.state === 'pause');
     $inner.find('.lms-l2-stop').toggleClass('on', meta.state === 'stop');
     $inner.find('.lms-l2-fav').prop('disabled', !usable || !meta.power);
 

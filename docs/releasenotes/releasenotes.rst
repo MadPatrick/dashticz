@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2158 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS: the pause button is removed from layout 2.
+
 v4.2157 (25-12-2026)
 ----------------------
 

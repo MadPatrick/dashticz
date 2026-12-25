@@ -1,4 +1,4 @@
 {
-    "version": "4.2157",
-    "last_changes": "LMS widget: the chosen layout is now saved, the Player controls switch also hides the buttons of layout 2, layout 2 is lower when the block shows its title, and the previous and next buttons are removed."
+    "version": "4.2158",
+    "last_changes": "LMS widget: the pause button is removed from layout 2."
 }

@@ -69,7 +69,7 @@ username                  Only needed when LMS authentication is enabled
 password                  Only needed when LMS authentication is enabled
 player                    LMS player id (MAC-style, not the display name)
 refresh                   Poll interval in seconds (2-3600, default: ``5``)
-layout                    ``1`` (default): the now playing layout. ``2``: ON/OFF pill, play/pause/stop and volume buttons, now playing line and a favorites selector
+layout                    ``1`` (default): the now playing layout. ``2``: ON/OFF pill, play, stop and volume buttons, now playing line and a favorites selector
 hide_when_off             ``true``: show nothing (no icon, no "Player off" text) while the player is off, instead of the usual "Player off" message. Default ``false``
 title                     ``'<string>'``: Custom title for the block
 width                     The block width
