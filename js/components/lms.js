@@ -469,22 +469,10 @@ var DT_lms_scheduler = {
       fallback: 'Power',
     },
     {
-      action: 'prev',
-      icon: 'fa-step-backward',
-      labelKey: 'lms_prev',
-      fallback: 'Previous',
-    },
-    {
       action: 'playpause',
       icon: 'fa-play',
       labelKey: 'lms_playpause',
       fallback: 'Play/Pause',
-    },
-    {
-      action: 'next',
-      icon: 'fa-step-forward',
-      labelKey: 'lms_next',
-      fallback: 'Next',
     },
     {
       action: 'voldown',
@@ -555,12 +543,6 @@ var DT_lms_scheduler = {
       case 'pause':
         // Explicit pause; pressing it again while paused resumes playback.
         _sendCommand(me, meta.state === 'pause' ? ['play'] : ['pause', 1]);
-        break;
-      case 'next':
-        _sendCommand(me, ['playlist', 'index', '+1']);
-        break;
-      case 'prev':
-        _sendCommand(me, ['playlist', 'index', '-1']);
         break;
       case 'volup':
         _sendCommand(me, ['mixer', 'volume', '+' + VOLUME_STEP]);
@@ -721,7 +703,12 @@ var DT_lms_scheduler = {
     if (hideWhenOff) return;
 
     var usable = meta.known && meta.state !== 'disconnected';
-    $inner.find('.lms-l2-name').text(meta.playerName || me.block.title || '');
+    $inner.find('.lms-l2-name').text(
+      // The block title already names the player; saves a line of height.
+      me.$mountPoint.find('.dt_title').text().trim()
+        ? ''
+        : meta.playerName || me.block.title || ''
+    );
     var now = '';
     if (!meta.known) {
       now = _lmsText('lms_player_unavailable', 'Player unavailable');

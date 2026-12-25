@@ -44,7 +44,8 @@
 
 /* Device Config -> Player controls. Controls stay enabled by default for
    backwards compatibility; lmsconfig.js adds this class only when disabled. */
-.lms-block.lms-player-controls-hidden .lms-controls {
+.lms-block.lms-player-controls-hidden .lms-controls,
+.lms-block.lms-player-controls-hidden .lms-l2-btns {
   display: none !important;
 }
 
@@ -150,7 +151,7 @@
 
 .lms-l2-now {
   font-size: var(--lms-artist-font-size, calc(var(--font-small) * 0.8));
-  color: var(--lms-artist-color, var(--text-inactive, #aab));
+  color: var(--lms-artist-color, var(--text-normal, #fff));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

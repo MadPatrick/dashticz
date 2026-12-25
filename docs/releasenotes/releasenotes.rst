@@ -1,6 +1,19 @@
 Release Notes
 =============
 
+v4.2157 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS: the previous and next buttons are removed.
+  * LMS: Player controls (Device Config) also hides the play, pause, stop and volume buttons of layout 2.
+  * LMS: layout 2 leaves out the player name when the block shows its title, so the block can be lower.
+
+* **Fixes**
+
+  * LMS: the layout chosen in Device Config is saved.
+
 v4.2156 (25-12-2026)
 ----------------------
 

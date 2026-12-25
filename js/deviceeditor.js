@@ -5159,7 +5159,7 @@ var DashticzDeviceEditor = (function () {
       prefix +
       '-lms-layout">' +
       _esc(t.lms_layout) +
-      '</label><select class="form-select form-select-sm" id="' +
+      '</label><select class="form-select" id="' +
       prefix +
       '-lms-layout"><option value="1"' +
       (Number(values.layout) === 2 ? '' : ' selected') +
