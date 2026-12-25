@@ -559,6 +559,10 @@ foreach ($data['devices'] as $entry) {
                         || (float) $customFields['hcfontsize'] > 60)) {
                     dashticz_json_error(400, 'Enter a font size between 8 and 60 for the Home Connect block.');
                 }
+                if (isset($customFields['hcvalign'])
+                    && !in_array($customFields['hcvalign'], ['top', 'middle', 'bottom'], true)) {
+                    dashticz_json_error(400, 'Choose top, middle or bottom for the Home Connect block alignment.');
+                }
             } elseif ($kind === 'mower') {
                 // mowermode is otherwise just another custom field, but
                 // js/components/mower.js dispatches on it, so it is required.

@@ -9571,7 +9571,7 @@ var DashticzDeviceEditor = (function () {
     idPart: 'homeconnect',
     labelPrefix: 'homeconnect_block_',
     fieldClass: 'de-homeconnect-field',
-    saveOrder: 'hardware ip port fontsize',
+    saveOrder: 'hardware ip port fontsize valign',
     settings: [
       // The exact name of the Domoticz hardware of the plugin (empty: automatic).
       { key: 'hardware', type: 'text', def: '', max: 100 },
@@ -9579,6 +9579,19 @@ var DashticzDeviceEditor = (function () {
       { key: 'ip', type: 'text', def: '', max: 100 },
       { key: 'port', type: 'number', def: null, range: [1, 65535, 1] },
       { key: 'fontsize', type: 'number', def: null, range: [8, 60, 1] },
+      // Vertical alignment of the rows in the tile.
+      {
+        key: 'valign',
+        type: 'select',
+        def: 'top',
+        options: function (t) {
+          return [
+            ['top', t.homeconnect_block_valign_top],
+            ['middle', t.homeconnect_block_valign_middle],
+            ['bottom', t.homeconnect_block_valign_bottom],
+          ];
+        },
+      },
     ],
   };
   var HOMECONNECT_FIELDS = _settingFieldNames(HOMECONNECT_SECTION, 'hcmode');
@@ -9623,7 +9636,8 @@ var DashticzDeviceEditor = (function () {
       field('ip') +
       field('port') +
       '</div>' +
-      _sectionFontsizeHtml(HOMECONNECT_SECTION, prefix, v.fontsize)
+      _sectionFontsizeHtml(HOMECONNECT_SECTION, prefix, v.fontsize) +
+      field('valign')
     );
   }
 

@@ -11431,6 +11431,18 @@ input[id$='-carstatus-fontsize'] {
    with its icon and name, and the progress, the ready time or a warning. */
 .homeconnect-block .dt_state {
   overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* hcvalign: top (default), middle or bottom. */
+.homeconnect-valign-middle {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.homeconnect-valign-bottom {
+  margin-top: auto;
 }
 
 .homeconnect-content {

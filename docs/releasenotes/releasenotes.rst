@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2183 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Home Connect widget: new setting Vertical alignment (top, middle or bottom) in Device Config, to place the rows in the tile.
+
 v4.2182 (25-12-2026)
 ----------------------
 
