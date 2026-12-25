@@ -9913,17 +9913,18 @@ canvas {
   height: 100%;
 }
 
-/* The information blocks come first, then the setpoint row. */
+/* The information row is centered vertically in the space above the setpoint
+   row (auto margins share the free space of a tall tile). */
 .toon-info {
   order: -2;
+  margin: auto 0;
 }
 
-/* The setpoint row (-, setpoint, +) is centered vertically in the free space
-   of the tile, below the information row. */
+/* The setpoint row (-, setpoint, +) stands at the bottom of the tile. */
 .toon-widget .toon-main {
   order: 99;
   flex: 0 0 auto;
-  margin: auto 0;
+  margin: 0;
   align-items: stretch;
 }
 

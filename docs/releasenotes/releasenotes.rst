@@ -1,6 +1,20 @@
 Release Notes
 =============
 
+v4.2169 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget layout 2: the buttons and the favorites dropdown stand at the bottom of the tile and the now playing line is centered vertically above them.
+
+v4.2168 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Thermostat widget: the - / + and setpoint row stands at the bottom of the tile and the information row is centered vertically above it.
+
 v4.2167 (25-12-2026)
 ----------------------
 

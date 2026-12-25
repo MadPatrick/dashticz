@@ -1,4 +1,4 @@
 {
-    "version": "4.2167",
-    "last_changes": "Thermostat widget: the - / + and setpoint row is centered vertically in the tile."
+    "version": "4.2169",
+    "last_changes": "LMS widget layout 2: the buttons and the favorites dropdown stand at the bottom of the tile and the now playing line is centered vertically above them."
 }
