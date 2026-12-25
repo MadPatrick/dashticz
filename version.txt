@@ -1,4 +1,4 @@
 {
-    "version": "4.2162",
-    "last_changes": "The divider line inside the thermostat and Husqvarna tiles is lighter. Its colour is now the CSS variable --divider-color, which can be used by all tiles and widgets."
+    "version": "4.2163",
+    "last_changes": "LMS widget layout 2: the favorites dropdown shows the favorite that is playing."
 }

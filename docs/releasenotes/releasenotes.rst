@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2163 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget layout 2: the favorites dropdown shows the favorite that is playing.
+
 v4.2162 (25-12-2026)
 ----------------------
 

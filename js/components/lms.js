@@ -65,7 +65,7 @@ var DT_lms_api = {
   },
 };
 
-var STATUS_TAGS = 'tags:aclKN'; // (a)artist, (l)album, (c)coverid, (K)artwork_url, (N)remote_title
+var STATUS_TAGS = 'tags:aclKNu'; // (a)artist, (l)album, (c)coverid, (K)artwork_url, (N)remote_title, (u)url
 
 // Shared request scheduler. It owns no timer: Dashticz continues to call each
 // block's refresh() at block.refresh seconds. The short cache only coalesces
@@ -288,6 +288,7 @@ var DT_lms_scheduler = {
         title: '',
         album: '',
         coverid: '',
+        url: '',
         artworkUrl: '',
         volume: null,
       };
@@ -320,6 +321,7 @@ var DT_lms_scheduler = {
       title: '',
       album: '',
       coverid: track.coverid || '',
+      url: track.url || '',
       artworkUrl: track.artwork_url || remoteMeta.artwork_url || '',
       volume:
         typeof status['mixer volume'] !== 'undefined'
@@ -640,25 +642,60 @@ var DT_lms_scheduler = {
     me.lmsFavoritesRequested = true;
     DT_lms_api.request(
       me.block,
-      ['favorites', 'items', 0, 100],
+      ['favorites', 'items', 0, 100, 'want_url:1'],
       me.block.player
     ).then(
       function (result) {
         var items = (result && result.loop_loop) || [];
         var $sel = $inner.find('.lms-l2-fav');
+        me.lmsFavorites = [];
         items.forEach(function (item) {
           if (!item || typeof item.id === 'undefined') return;
+          me.lmsFavorites.push({
+            id: String(item.id),
+            name: item.name || '',
+            url: item.url || '',
+          });
           $sel.append(
             $('<option>')
               .val(String(item.id))
               .text(item.name || item.id)
           );
         });
+        _l2SelectPlaying(me, $inner); // the list arrives after the first status
       },
       function () {
         me.lmsFavoritesRequested = false; // retry on a later refresh
       }
     );
+  }
+
+  // Show the favorite that is playing in the dropdown: by the url of the
+  // current track, else by the station name, else the one chosen last (while
+  // the player keeps playing). Nothing playing: back to the placeholder.
+  function _l2SelectPlaying(me, $inner) {
+    var meta = me.lmsLastMeta || {};
+    var favs = me.lmsFavorites || [];
+    var found = '';
+    if (meta.power && (meta.state === 'play' || meta.state === 'pause')) {
+      var byUrl = favs.filter(function (f) {
+        return f.url && meta.url && f.url === meta.url;
+      })[0];
+      var byName = favs.filter(function (f) {
+        return (
+          f.name &&
+          [meta.station, meta.title].some(function (t) {
+            return t && t.toLowerCase() === f.name.toLowerCase();
+          })
+        );
+      })[0];
+      var chosen = favs.filter(function (f) {
+        return f.id === me.lmsChosenFavorite;
+      })[0];
+      found = (byUrl || byName || chosen || {}).id || '';
+    }
+    var $sel = $inner.find('.lms-l2-fav');
+    if ($sel.val() !== found) $sel.val(found);
   }
 
   function _l2Bind(me, $inner) {
@@ -670,9 +707,8 @@ var DT_lms_scheduler = {
     $inner.on('change', '.lms-l2-fav', function () {
       var id = $(this).val();
       if (!id) return;
-      var $sel = $(this);
+      me.lmsChosenFavorite = id;
       _sendCommand(me, ['favorites', 'playlist', 'play', 'item_id:' + id]);
-      $sel.val(''); // back to the placeholder
     });
   }
 
@@ -734,6 +770,7 @@ var DT_lms_scheduler = {
     $inner.find('.lms-l2-fav').prop('disabled', !usable || !meta.power);
 
     if (usable) _l2LoadFavorites(me, $inner);
+    _l2SelectPlaying(me, $inner);
   }
 
   function render(me, meta) {

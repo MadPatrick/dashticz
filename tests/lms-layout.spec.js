@@ -81,10 +81,17 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
         power,
         mode: 'play',
         player_name: 'Living',
-        playlist_loop: [{ title: 'Song', artist: 'Artist' }],
+        playlist_loop: [
+          { title: 'Song', artist: 'Artist', url: 'http://radio2.example/' },
+        ],
       };
     } else if (params[0] === 'favorites' && params[1] === 'items') {
-      result = { loop_loop: [{ id: '0', name: 'Radio 2' }] };
+      result = {
+        loop_loop: [
+          { id: '5', name: 'Jazz', url: 'http://jazz.example/' },
+          { id: '0', name: 'Radio 2', url: 'http://radio2.example/' },
+        ],
+      };
     } else if (payload.action !== 'cover') {
       commands.push(params);
       if (params[0] === 'power') power = params[1];
@@ -131,7 +138,9 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
   await open();
   await expect(tile.locator('.lms-l2-now')).toHaveText('Song - Artist');
   await expect(tile.locator('.lms-cover')).toHaveCount(0);
-  await expect(tile.locator('.lms-l2-fav option')).toHaveCount(2);
+  await expect(tile.locator('.lms-l2-fav option')).toHaveCount(3);
+  // The favorite that is playing is selected in the dropdown.
+  await expect(tile.locator('.lms-l2-fav')).toHaveValue('0');
   // Nothing is cut off at this tile size.
   const overflow = await tile.locator('.lms-l2').evaluate((inner) => {
     const box = inner.closest('[data-grid-block]').getBoundingClientRect();
