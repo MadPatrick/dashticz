@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2178 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: the moving background is much slower.
+
 v4.2177 (25-12-2026)
 ----------------------
 

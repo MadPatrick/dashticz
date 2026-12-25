@@ -313,6 +313,9 @@ var DT_weatherinfo = (function () {
   // ---- The moving background (wibackground) ----
 
   var TAU = Math.PI * 2;
+  // Speed of all movement in the background; 1 was too restless on a standby
+  // screen.
+  var BACKGROUND_SPEED = 0.4;
   var WIND_LINES_BFT = 5; // wind lines from a fresh breeze
   // Fixed random numbers for the particles, shared by all tiles.
   var PARTICLES = [];
@@ -461,7 +464,7 @@ var DT_weatherinfo = (function () {
     for (var n = 0; n < count; n++) {
       var p = PARTICLES[n % PARTICLES.length];
       var second = n >= PARTICLES.length ? 1 : 0;
-      var k = mod(time / (1050 - 350 * p.z) + p.p + second * 0.5, 1);
+      var k = mod(time / (650 - 220 * p.z) + p.p + second * 0.5, 1);
       var x0 = mod(p.x + second * 0.37, 1) * w;
       var x = x0 + (k - 1) * slant * 4;
       var length = 15 * p.z;
@@ -626,11 +629,12 @@ var DT_weatherinfo = (function () {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.clearRect(0, 0, w, h);
       var scene = me.wiScene;
-      me.wiWay =
-        (me.wiWay || 0) + Math.min(passed, 100) * (0.012 + scene.wind * 0.028);
+      var step = Math.min(passed, 100) * BACKGROUND_SPEED;
+      me.wiTime = (me.wiTime || 0) + step;
+      me.wiWay = (me.wiWay || 0) + step * (0.012 + scene.wind * 0.028);
       scene.way = me.wiWay;
-      if (scene.draw) scene.draw(ctx, w, h, time, scene);
-      if (scene.rain) drawWave(ctx, w, h, time, scene);
+      if (scene.draw) scene.draw(ctx, w, h, me.wiTime, scene);
+      if (scene.rain) drawWave(ctx, w, h, me.wiTime, scene);
     }
     window.requestAnimationFrame(frame);
   }
