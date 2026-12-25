@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2186 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Tablet widget: sparks that fly to the battery ring replace the green wave while the charger is on. The color is still the CSS variable --tablet-charging-color.
+
 v4.2185 (25-12-2026)
 ----------------------
 

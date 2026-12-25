@@ -15,8 +15,8 @@ The block combines:
 - the percentage at which the charger is switched next: the stop percentage
   while the charger is on, the start percentage while it is off;
 - a switch to turn the charger on or off by hand;
-- a moving wave behind the tile while the charger is on, as high as the battery
-  level (color: CSS variable ``--tablet-charging-color``, default green);
+- sparks that fly to the battery ring behind the tile while the charger is on
+  (color: CSS variable ``--tablet-charging-color``, default green);
 - optionally the other devices of the plugin as extra rows, each with its own
   on/off switch in the settings: charging state (plugged in), screen on/off, screensaver on/off, motion
   sensor on/off, brightness (a 0-100 slider) and a button that loads the start URL of
