@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2158 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Tablet widget: new layout. The title stays at the top right with the charger state as a small On/Off pill under it, the next switch percentage is on the left and the option buttons are in two equal columns.
+
 v4.2155 (24-12-2026)
 ----------------------
 

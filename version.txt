@@ -1,4 +1,4 @@
 {
-    "version": "4.2155",
-    "last_changes": "Fix for the shared weather request: weather blocks work again (the shared request cache was declared after the component returned)."
+    "version": "4.2158",
+    "last_changes": "Tablet widget: new layout. The title stays at the top right with the charger state as a small On/Off pill under it, the next switch percentage is on the left and the option buttons (motion sensor, start URL, ...) are in two equal columns."
 }
