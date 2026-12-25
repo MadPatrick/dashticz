@@ -429,14 +429,14 @@ var DT_weatherinfo = (function () {
     });
   }
 
-  // Slanted beams of light from the top left, with faint dots of light.
+  // Thin slanted beams of light from the top left, with faint dots of light.
   function drawSun(ctx, w, h, time) {
     var i;
     ctx.globalCompositeOperation = 'lighter';
-    for (i = 0; i < 9; i++) {
-      var width = 16 + ((i * 29) % 37);
-      var x = (i / 8) * (w + h) + Math.sin(time / 5200 + i * 1.7) * 14;
-      var alpha = 0.09 + 0.07 * Math.sin(time / 3100 + i * 2.3);
+    for (i = 0; i < 34; i++) {
+      var width = 2 + ((i * 29) % 7);
+      var x = (i / 33) * (w + h) + Math.sin(time / 5200 + i * 1.7) * 12;
+      var alpha = 0.13 + 0.1 * Math.sin(time / 3100 + i * 2.3);
       ctx.fillStyle = gradient(ctx, 0, 0, 0, h, [
         'rgba(255,200,95,' + alpha * 1.6 + ')',
         'rgba(255,170,70,' + alpha * 0.8 + ')',

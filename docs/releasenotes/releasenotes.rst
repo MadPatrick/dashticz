@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2174 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: the moving background for sunny weather has more and thinner sunbeams.
+
 v4.2173 (25-12-2026)
 ----------------------
 

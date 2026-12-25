@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2174": "Weather Info widget: the moving background for sunny weather has more and thinner sunbeams.",
     "4.2173": "Weather Info widget: new option Moving background (card layout). It follows the weather: rain, snow, sunbeams, fog, or wind lines that move with the wind force. Expected rain is shown as a wave, low for light rain and up behind the text for heavy rain; without rain there is no wave. Weather Info widget: new weather icons Glass, large animated icons that look like frosted glass.",
     "4.2172": "Tablet widget: a green wave as high as the battery level moves behind the tile while the charger is on. The color is the CSS variable --tablet-charging-color. The title and the On/Off pill have the same size as on the other tiles.",
     "4.2171": "Thermostat widget: the floor temperature has its icon on the left with the text next to it, like the other information blocks.",
