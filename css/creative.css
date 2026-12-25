@@ -18,6 +18,7 @@
   --lms-visualizer-color: #2ecc71;
   /* The moving wave behind the Tablet widget while it is charging */
   --tablet-charging-color: #2ecc71;
+  --glassclock-color: #ffffff;
   --block-gap: 7px;
   --box-border: 1px solid #ccc;
   --home-bg: #313131;
@@ -253,6 +254,7 @@
    min-height: 100% two rules up lets the block grow past its row instead of
    clipping, showing a scrollbar with wasted space around an unchanged-size
    clock face. */
+.dt-grid-screen > .dt-grid-layout > .dt-grid-item > .glassclock,
 .dt-grid-screen > .dt-grid-layout > .dt-grid-item > .basicclock,
 .dt-grid-screen > .dt-grid-layout > .dt-grid-item > .stationclock,
 .dt-grid-screen > .dt-grid-layout > .dt-grid-item > .flipclock,

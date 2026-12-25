@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2177 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * New clock type Glass clock: the time in large glass digits with a soft glow, and the weekday, the date and the seconds next to it. It is low and wide and scales to the size of its block. The color is the CSS variable --glassclock-color.
+
 v4.2176 (25-12-2026)
 ----------------------
 

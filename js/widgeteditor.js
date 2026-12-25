@@ -1356,7 +1356,7 @@ var DashticzWidgetEditor = (function () {
         }
         if (
           item.id === 'clock' &&
-          /^(basicclock|stationclock|flipclock|haymanclock|miniclock)$/.test(
+          /^(basicclock|stationclock|flipclock|haymanclock|glassclock|miniclock)$/.test(
             definition.type
           )
         ) {
@@ -1764,6 +1764,7 @@ var DashticzWidgetEditor = (function () {
       stationclock: 'clock',
       flipclock: 'clock',
       haymanclock: 'clock',
+      glassclock: 'clock',
       miniclock: 'clock',
       // blocks with frameurl are treated as iframe widgets
       frame: 'iframe',
@@ -3997,6 +3998,11 @@ var DashticzWidgetEditor = (function () {
           currentClockType
         ) +
         _clockOption(
+          'glassclock',
+          _t('glass_clock', 'Glass clock'),
+          currentClockType
+        ) +
+        _clockOption(
           'miniclock',
           _t('miniclock', 'Miniclock'),
           currentClockType
@@ -6014,6 +6020,7 @@ var DashticzWidgetEditor = (function () {
       'stationclock',
       'flipclock',
       'haymanclock',
+      'glassclock',
       'miniclock',
     ];
     var type = known.indexOf(clockType) > -1 ? clockType : 'basicclock';

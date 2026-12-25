@@ -519,7 +519,7 @@ foreach ($data['widgets'] as $entry) {
         $clockType = isset($entry['clockType']) && is_string($entry['clockType'])
             ? $entry['clockType']
             : 'basicclock';
-        $allowedClockTypes = ['basicclock', 'stationclock', 'flipclock', 'haymanclock', 'miniclock'];
+        $allowedClockTypes = ['basicclock', 'stationclock', 'flipclock', 'haymanclock', 'glassclock', 'miniclock'];
         if (!in_array($clockType, $allowedClockTypes, true)) {
             dashticz_json_error(400, 'Unknown clock type.');
         }

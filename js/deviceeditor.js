@@ -1599,6 +1599,7 @@ var DashticzDeviceEditor = (function () {
         stationclock: 'clock',
         flipclock: 'clock',
         haymanclock: 'clock',
+        glassclock: 'clock',
         miniclock: 'clock',
         log: 'log',
         sunrise: 'sunrise',

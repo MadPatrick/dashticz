@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2177": "New clock type Glass clock: the time in large glass digits with a soft glow, and the weekday, the date and the seconds next to it. It is low and wide and scales to the size of its block. The color is the CSS variable --glassclock-color.",
     "4.2176": "Weather Info widget: the moving background for cloudy weather shows drifting clouds, a few when it is partly cloudy and more when it is overcast. The wind lines only appear from wind force 5.",
     "4.2175": "Weather Info widget: no moving background with a clear sky while it stays dry; the sunbeams are removed.",
     "4.2174": "Weather Info widget: the moving background for sunny weather has more and thinner sunbeams.",

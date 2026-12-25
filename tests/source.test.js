@@ -9417,3 +9417,47 @@ test('slide button has title size and alignment in Device Config (Text)', () => 
   assert.match(css, /\.dt_block\.button\.dt-fs-title \.dt_title/);
   assert.match(css, /\.dt_block\.button\.dt-align-center \.dt_content/);
 });
+
+test('Glass clock: texts per locale, and known wherever a clock type is listed', () => {
+  const context = {
+    settings: { language: 'nl_NL' },
+    Dashticz: { register: () => {} },
+    DT_function: {},
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    fs.readFileSync(path.join(root, 'js/components/glassclock.js'), 'utf8'),
+    context
+  );
+  const clock = context.DT_glassclock;
+  const now = new Date(2026, 11, 25, 7, 5, 9);
+  assert.deepEqual(
+    { ...clock.texts(now, 'nl-NL') },
+    {
+      time: '07:05',
+      seconds: '09 sec',
+      weekday: 'vrijdag',
+      date: '25 december',
+    }
+  );
+  // An unknown locale falls back to English.
+  assert.equal(clock.texts(now, '!').weekday, 'Friday');
+  assert.equal(clock.canHandle({ type: 'glassclock' }), true);
+  assert.equal(clock.canHandle({ type: 'haymanclock' }), false);
+  for (const file of [
+    'js/dashticz.js',
+    'js/widgeteditor.js',
+    'js/deviceeditor.js',
+    'js/layouteditor.js',
+    'js/settings.js',
+    'js/savewidgets.php',
+    'css/creative.css',
+  ]) {
+    assert.match(
+      fs.readFileSync(path.join(root, file), 'utf8'),
+      /glassclock/,
+      file
+    );
+  }
+  assert.ok(fs.existsSync(path.join(root, 'img/clock-glassclock.jpg')));
+});
