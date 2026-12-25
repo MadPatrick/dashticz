@@ -1,4 +1,4 @@
 {
-    "version": "4.2183",
-    "last_changes": "Home Connect widget: new setting Vertical alignment (top, middle or bottom) in Device Config, to place the rows in the tile."
+    "version": "4.2184",
+    "last_changes": "Home Connect widget: the Vertical alignment setting in Device Config uses icon buttons (top, middle, bottom), like the other tiles."
 }

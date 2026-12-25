@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2184": "Home Connect widget: the Vertical alignment setting in Device Config uses icon buttons (top, middle, bottom), like the other tiles.",
     "4.2183": "Home Connect widget: new setting Vertical alignment (top, middle or bottom) in Device Config, to place the rows in the tile.",
     "4.2182": "Weather Info widget: tidier settings in Device Config, each switch has the setting that belongs to it next to it.",
     "4.2181": "Weather Info widget: Device Config only shows the settings that apply to the chosen layout. The text parts appear with the classic layout only.",

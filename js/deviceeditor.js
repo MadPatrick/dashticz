@@ -8282,8 +8282,15 @@ var DashticzDeviceEditor = (function () {
     }
     if (setting.type === 'buttons') {
       // Push buttons: one choice, kept in data-value (see _wireSourceFields).
+      // An option with a third item is an icon button (as in Device Config
+      // -> Text): option[2] is the Font Awesome class, option[1] the tooltip.
+      var iconOnly = setting.options(t).some(function (option) {
+        return !!option[2];
+      });
       return (
-        '<div class="btn-group d-flex de-seg" role="group" id="' +
+        '<div class="btn-group de-seg' +
+        (iconOnly ? ' de-text-align-group' : ' d-flex') +
+        '" role="group" id="' +
         id +
         '" data-value="' +
         _esc(value) +
@@ -8293,14 +8300,26 @@ var DashticzDeviceEditor = (function () {
           .map(function (option) {
             var active = String(value) === option[0];
             return (
-              '<button type="button" class="btn btn-outline-primary flex-fill de-seg-btn' +
+              '<button type="button" class="btn ' +
+              (option[2]
+                ? 'btn-outline-secondary btn-sm'
+                : 'btn-outline-primary flex-fill') +
+              ' de-seg-btn' +
               (active ? ' active' : '') +
               '" data-value="' +
               _esc(option[0]) +
               '" aria-pressed="' +
               active +
-              '">' +
-              _esc(option[1]) +
+              '"' +
+              (option[2]
+                ? ' title="' +
+                  _esc(option[1]) +
+                  '" aria-label="' +
+                  _esc(option[1]) +
+                  '"><i class="fas ' +
+                  option[2] +
+                  '"></i>'
+                : '>' + _esc(option[1])) +
               '</button>'
             );
           })
@@ -9582,13 +9601,13 @@ var DashticzDeviceEditor = (function () {
       // Vertical alignment of the rows in the tile.
       {
         key: 'valign',
-        type: 'select',
+        type: 'buttons',
         def: 'top',
         options: function (t) {
           return [
-            ['top', t.homeconnect_block_valign_top],
-            ['middle', t.homeconnect_block_valign_middle],
-            ['bottom', t.homeconnect_block_valign_bottom],
+            ['top', t.homeconnect_block_valign_top, 'fa-arrow-up'],
+            ['middle', t.homeconnect_block_valign_middle, 'fa-arrows-v'],
+            ['bottom', t.homeconnect_block_valign_bottom, 'fa-arrow-down'],
           ];
         },
       },
@@ -10763,6 +10782,16 @@ var DashticzDeviceEditor = (function () {
     $('body').append(html);
     var $popup = $('#homeconnectblockpopup');
     _wireQuickOptions('homeconnect', $popup);
+    // The alignment buttons keep their choice in data-value.
+    $popup.on('click', '.de-seg-btn', function () {
+      var $group = $(this).closest('.de-seg');
+      $group.attr('data-value', String($(this).attr('data-value')));
+      $group
+        .find('.de-seg-btn')
+        .removeClass('active')
+        .attr('aria-pressed', 'false');
+      $(this).addClass('active').attr('aria-pressed', 'true');
+    });
     _wireBackButton('homeconnectblockpopup');
 
     $('#homeconnect-save-btn').on('click', function () {

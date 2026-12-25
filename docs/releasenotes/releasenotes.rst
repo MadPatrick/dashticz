@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2184 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Home Connect widget: the Vertical alignment setting in Device Config uses icon buttons (top, middle, bottom), like the other tiles.
+
 v4.2183 (25-12-2026)
 ----------------------
 
