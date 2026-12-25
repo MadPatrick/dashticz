@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2166 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget layout 2: the buttons and the favorites dropdown are centered vertically in the tile.
+
 v4.2165 (25-12-2026)
 ----------------------
 

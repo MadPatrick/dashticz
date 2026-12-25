@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2166": "LMS widget layout 2: the buttons and the favorites dropdown are centered vertically in the tile.",
     "4.2165": "LMS widget layout 2: the buttons and the favorites dropdown are aligned to the bottom of the tile.",
     "4.2164": "Thermostat widget: the - / + and setpoint row is aligned to the bottom of the tile.",
     "4.2163": "LMS widget layout 2: the favorites dropdown shows the favorite that is playing.",

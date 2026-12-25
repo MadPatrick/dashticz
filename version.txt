@@ -1,4 +1,4 @@
 {
-    "version": "4.2165",
-    "last_changes": "LMS widget layout 2: the buttons and the favorites dropdown are aligned to the bottom of the tile."
+    "version": "4.2166",
+    "last_changes": "LMS widget layout 2: the buttons and the favorites dropdown are centered vertically in the tile."
 }

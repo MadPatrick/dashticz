@@ -189,7 +189,8 @@
 .lms-l2-btns {
   display: flex;
   gap: 6px;
-  /* The buttons and the favorites stand at the bottom of the tile. */
+  /* The buttons and the favorites are centered vertically in the free space
+     below the title (the favorites carry the matching bottom margin). */
   margin-top: auto;
 }
 
@@ -201,6 +202,7 @@
 }
 
 .lms-l2-fav {
+  margin-bottom: auto;
   width: auto !important;
   max-width: none;
   box-sizing: border-box;
