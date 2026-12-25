@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2171": "Thermostat widget: the floor temperature has its icon on the left with the text next to it, like the other information blocks.",
     "4.2170": "LMS widget layout 2: optional moving background, green glowing lines that move while music plays (Device Config). The color is the CSS variable --lms-visualizer-color.",
     "4.2169": "LMS widget layout 2: the buttons and the favorites dropdown stand at the bottom of the tile and the now playing line is centered vertically above them.",
     "4.2168": "Thermostat widget: the - / + and setpoint row stands at the bottom of the tile and the information row is centered vertically above it.",

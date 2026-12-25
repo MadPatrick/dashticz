@@ -1,4 +1,4 @@
 {
-    "version": "4.2170",
-    "last_changes": "LMS widget layout 2: optional moving background, green glowing lines that move while music plays (Device Config). The color is the CSS variable --lms-visualizer-color."
+    "version": "4.2171",
+    "last_changes": "Thermostat widget: the floor temperature has its icon on the left with the text next to it, like the other information blocks."
 }

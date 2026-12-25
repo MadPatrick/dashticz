@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2171 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Thermostat widget: the floor temperature has its icon on the left with the text next to it, like the other information blocks.
+
 v4.2170 (25-12-2026)
 ----------------------
 
