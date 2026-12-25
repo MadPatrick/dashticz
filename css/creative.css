@@ -9918,12 +9918,12 @@ canvas {
   order: -2;
 }
 
-/* The setpoint row (-, setpoint, +) sits at the bottom of the tile: the free
-   space of a tall tile is above it, not below it. */
+/* The setpoint row (-, setpoint, +) is centered vertically in the free space
+   of the tile, below the information row. */
 .toon-widget .toon-main {
   order: 99;
   flex: 0 0 auto;
-  margin-top: auto;
+  margin: auto 0;
   align-items: stretch;
 }
 
