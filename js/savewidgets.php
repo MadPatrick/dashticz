@@ -90,6 +90,7 @@ $allowedSettings = [
     'postnl_fontsize'        => 'number',
     'postnl_showdelivered'   => 'bool',
     'postnl_iconstyle'       => 'string',
+    'postnl_valign'          => 'string',
     'postnl_date_color'      => 'hex_color',
     'postnl_time_color'      => 'hex_color',
     'postnl_text_color'      => 'hex_color',

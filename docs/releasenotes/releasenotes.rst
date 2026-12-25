@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2185 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Parcel Tracker widget: new setting Vertical (top, middle, bottom) as icon buttons, and the settings are grouped under Accounts, Display and Icons and colors.
+
 v4.2184 (25-12-2026)
 ----------------------
 

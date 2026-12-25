@@ -5205,6 +5205,16 @@ img.icon {
   padding: 4px 0;
 }
 
+/* postnl_valign: top (default), middle or bottom. */
+.postnl-rows.postnl-valign-middle {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.postnl-rows.postnl-valign-bottom {
+  margin-top: auto;
+}
+
 .postnl-row {
   display: flex;
   align-items: center;
