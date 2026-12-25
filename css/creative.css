@@ -10967,6 +10967,77 @@ canvas {
   animation-delay: -0.8s;
 }
 
+/* The glass icons (wiicons 'glass'), larger than the other icons. */
+.weatherinfo-card .weatherinfo-glass {
+  width: 4.6em;
+  height: 4.6em;
+  margin: -0.7em 0;
+}
+
+.weatherinfo-svg .wi-float {
+  animation: wi-float 5s ease-in-out infinite alternate;
+}
+
+.weatherinfo-svg .wi-pulse {
+  animation: wi-pulse 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes wi-float {
+  from {
+    transform: translateX(-1.6px);
+  }
+  to {
+    transform: translateX(1.6px);
+  }
+}
+
+@keyframes wi-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The moving background (wibackground), behind the content of the whole tile;
+   it fades out at the sides and the top. */
+.weatherinfo-block:has(> .weatherinfo-bg) {
+  isolation: isolate;
+}
+
+.weatherinfo-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(transparent, #000 22%);
+  mask-composite: intersect;
+}
+
+.weatherinfo-block:has(> .weatherinfo-bg) .weatherinfo-card {
+  text-shadow:
+    0 0 5px #000,
+    0 1px 3px #000;
+}
+
+/* Room for the time labels of the wave. */
+.weatherinfo-wave {
+  padding-bottom: 14px;
+}
+
 @keyframes wi-spin {
   to {
     transform: rotate(360deg);

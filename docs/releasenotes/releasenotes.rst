@@ -1,6 +1,14 @@
 Release Notes
 =============
 
+v4.2173 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: new option Moving background (card layout). It follows the weather: rain, snow, sunbeams, fog, or wind lines that move with the wind force. Expected rain is shown as a wave, low for light rain and up behind the text for heavy rain; without rain there is no wave.
+  * Weather Info widget: new weather icons Glass, large animated icons that look like frosted glass.
+
 v4.2172 (25-12-2026)
 ----------------------
 

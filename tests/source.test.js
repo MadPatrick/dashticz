@@ -9244,6 +9244,44 @@ test('Weather Info card layout shows rain bars, or the droplet when dry', () => 
   assert.equal(wi.barHeight(255), 100);
 });
 
+test('Weather Info background: the wave only when rain is expected, glass icons', () => {
+  const wi = loadWeatherinfoModule();
+  const block = { wimode: 'forecast', wibackground: true, wiicons: 'glass' };
+  const weather = {
+    temperature: 8.4,
+    icon: 'c',
+    description: 'Zwaar bewolkt',
+    windBft: 4,
+    windDirection: 225,
+    isDay: true,
+  };
+  const rows = (raw) =>
+    Array.from({ length: 24 }, (_, i) => [i > 9 ? raw : 0, '12:00']);
+  const dry = wi.backgroundScene({ weather, rain: rows(0) }, block);
+  assert.equal(dry.rain, null);
+  assert.equal(dry.shape, 'cloud');
+  assert.equal(dry.wind, 4);
+  const wet = wi.backgroundScene({ weather, rain: rows(109) }, block);
+  assert.equal(wet.rain.length, 24);
+  assert.deepEqual(Array.from(wet.labels), ['nu', '+1 uur', '+2 uur']);
+  assert.equal(wi.backgroundScene({ rain: rows(0) }, block), null);
+  // Low for light rain, high for heavy rain.
+  assert.equal(wi.waveHeight(0), 0);
+  assert.ok(wi.waveHeight(77) < 0.25);
+  assert.equal(wi.waveHeight(200), 1);
+  // The wave replaces the bars; without the background they stay.
+  const card = wi.cardHtml({ weather, rain: rows(109) }, block);
+  assert.match(card, /weatherinfo-wave/);
+  assert.match(card, /weatherinfo-glass/);
+  assert.doesNotMatch(card, /weatherinfo-bar|\{id\}/);
+  const dryCard = wi.cardHtml({ weather, rain: rows(0) }, block);
+  assert.doesNotMatch(dryCard, /weatherinfo-wave/);
+  assert.match(
+    wi.cardHtml({ weather, rain: rows(109) }, { wimode: 'forecast' }),
+    /weatherinfo-bar-wet/
+  );
+});
+
 test('Weather Info is a repeatable Widgets card with its own settings table', () => {
   const editor = fs.readFileSync(path.join(root, 'js/deviceeditor.js'), 'utf8');
   const widgets = fs.readFileSync(
@@ -9288,6 +9326,7 @@ test('Weather Info is a repeatable Widgets card with its own settings table', ()
     'pollminutes',
     'language',
     'icons',
+    'background',
     'parts',
     'showrainfall',
     'fontsize',
@@ -9308,6 +9347,8 @@ test('Weather Info is a repeatable Widgets card with its own settings table', ()
       'weatherinfo_block_language',
       'weatherinfo_block_parts',
       'weatherinfo_block_icons_animated',
+      'weatherinfo_block_icons_glass',
+      'weatherinfo_block_background',
       'weatherinfo_block_part_status',
       'weatherinfo_block_part_temp',
       'weatherinfo_block_part_desc',

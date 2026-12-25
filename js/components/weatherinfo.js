@@ -23,8 +23,10 @@
  *                  rain forecast of the next two hours as small bars on the
  *                  right (a droplet and the status text when it stays dry);
  *                  'classic': the text row of wiparts
- *   wiicons        'animated' (default): animated SVG weather icons; 'emoji':
- *                  the emoji of the plugin
+ *   wiicons        'animated' (default): animated SVG weather icons; 'glass':
+ *                  larger frosted glass icons; 'emoji': the emoji of the plugin
+ *   wibackground   true: a moving background that follows the weather and the
+ *                  rain forecast as a wave instead of the bars (layout 'card')
  *   wishowrainfall an extra row with the current rain intensity in mm/h, the
  *                  value of the plugin's Rainfall device (default off)
  *   wifontsize     optional font size in px (8-60); empty = the theme's
@@ -44,6 +46,8 @@ var DT_weatherinfo = (function () {
       dry: 'Dry for now',
       range: 'to',
       unit: 'mm/h',
+      now: 'now',
+      hour: 'h',
     },
     nl: {
       rainingNow: 'Het regent nu',
@@ -52,6 +56,8 @@ var DT_weatherinfo = (function () {
       dry: 'Voorlopig droog',
       range: 'tot',
       unit: 'mm/u',
+      now: 'nu',
+      hour: 'uur',
     },
   };
 
@@ -177,6 +183,466 @@ var DT_weatherinfo = (function () {
     lightning: DARK_CLOUD + BOLT,
   };
 
+  // The glass icons (wiicons 'glass'): a frosted cloud with a coloured glow
+  // behind it. The gradients get ids of their own per icon ({id}), because a
+  // gradient in a hidden tile cannot be used by a visible one.
+  var GLASS_DEFS =
+    '<defs><linearGradient id="{id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#cfe2ff" stop-opacity=".38"/><stop offset="1" stop-color="#9dbcf5" stop-opacity=".3"/></linearGradient>' +
+    '<linearGradient id="{id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>' +
+    '<linearGradient id="{id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff5a7d"/></linearGradient>' +
+    '<linearGradient id="{id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79bff"/><stop offset="1" stop-color="#4b6bff"/></linearGradient>' +
+    [
+      ['b', '#5b8dff'],
+      ['v', '#7a5cff'],
+      ['o', '#ff8a5a'],
+    ]
+      .map(function (glow) {
+        return (
+          '<radialGradient id="{id}' +
+          glow[0] +
+          '"><stop offset="0" stop-color="' +
+          glow[1] +
+          '" stop-opacity=".9"/><stop offset="1" stop-color="' +
+          glow[1] +
+          '" stop-opacity="0"/></radialGradient>'
+        );
+      })
+      .join('') +
+    '</defs>';
+  var GLASS_CLOUD =
+    '<g class="wi-float"><path d="M17 48h31a11.5 11.5 0 0 0 1.4-22.9A16 16 0 0 0 18.8 29 9.6 9.6 0 0 0 17 48z" fill="url(#{id}g)" stroke="url(#{id}e)" stroke-width="1.1"/>' +
+    '<path d="M21 28a14 14 0 0 1 17-11" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/></g>';
+  var GLASS_LIGHT =
+    '<circle cx="42" cy="26" r="17" fill="url(#{id}b)"/>' + GLASS_CLOUD;
+  var GLASS_DARK =
+    '<circle cx="24" cy="34" r="17" fill="url(#{id}v)"/><circle cx="43" cy="28" r="17" fill="url(#{id}b)"/>' +
+    GLASS_CLOUD;
+  var GLASS_SUN =
+    '<circle class="wi-pulse" cx="32" cy="32" r="31" fill="url(#{id}o)"/><circle cx="32" cy="32" r="17" fill="url(#{id}s)" stroke="url(#{id}e)"/>';
+  var GLASS_MOON =
+    '<circle class="wi-pulse" cx="30" cy="34" r="29" fill="url(#{id}v)"/><path d="M38 9a23 23 0 1 0 17 35A20 20 0 0 1 38 9z" fill="url(#{id}m)" stroke="url(#{id}e)"/>' +
+    '<circle class="wi-twinkle" cx="50" cy="17" r="1.8" fill="#fff"/><circle class="wi-twinkle wi-d2" cx="56" cy="30" r="1.3" fill="#fff"/>';
+
+  function glassUp(html) {
+    return '<g transform="translate(0 -7)">' + html + '</g>';
+  }
+
+  // The same shape three times under the cloud, one after the other.
+  function glassThree(cls, path) {
+    return [
+      [23, 54, ''],
+      [34, 56, ' wi-d2'],
+      [44, 54, ' wi-d3'],
+    ]
+      .map(function (at) {
+        return (
+          '<g transform="translate(' +
+          at[0] +
+          ' ' +
+          at[1] +
+          ')"><path class="' +
+          cls +
+          at[2] +
+          '" ' +
+          path +
+          '/></g>'
+        );
+      })
+      .join('');
+  }
+
+  function glassBehind(html) {
+    return (
+      '<svg x="22" y="-3" width="42" height="42" viewBox="0 0 64 64" overflow="visible">' +
+      html +
+      '</svg>' +
+      '<g transform="translate(-3 5)">' +
+      GLASS_CLOUD +
+      '</g>'
+    );
+  }
+
+  var GLASS_ICONS = {
+    sun: GLASS_SUN,
+    moon: GLASS_MOON,
+    cloud: GLASS_LIGHT,
+    sun_cloud: glassBehind(GLASS_SUN),
+    moon_cloud: glassBehind(GLASS_MOON),
+    fog: [
+      [12, 18, 44, ''],
+      [6, 28, 46, ' wi-d2'],
+      [14, 38, 42, ' wi-d3'],
+    ]
+      .map(function (bar) {
+        return (
+          '<rect class="wi-slide' +
+          bar[3] +
+          '" x="' +
+          bar[0] +
+          '" y="' +
+          bar[1] +
+          '" width="' +
+          bar[2] +
+          '" height="8" rx="4" fill="url(#{id}g)" stroke="url(#{id}e)" stroke-width=".8"/>'
+        );
+      })
+      .join(''),
+    rain_cloud:
+      glassUp(GLASS_DARK) +
+      glassThree(
+        'wi-fall',
+        'fill="#48b7ff" d="M0-5c-2 3-3.4 4.7-3.4 6.6a3.4 3.4 0 0 0 6.8 0c0-1.9-1.4-3.6-3.4-6.6z"'
+      ),
+    snow:
+      glassUp(GLASS_LIGHT) +
+      glassThree(
+        'wi-snowfall',
+        'stroke="#fff" stroke-width="1.4" stroke-linecap="round" d="M0-3.6V3.6M-3.1-1.8L3.1 1.8M-3.1 1.8L3.1-1.8"'
+      ),
+    lightning:
+      glassUp(GLASS_DARK) +
+      '<path class="wi-flash" d="M36 34l-11 14h8l-4 12 14-17h-8l5-9z" fill="url(#{id}s)"/>',
+  };
+  var glassCount = 0;
+
+  function glassIcon(shape) {
+    var id = 'wiglass' + ++glassCount;
+    return (GLASS_DEFS + GLASS_ICONS[shape]).replace(/\{id\}/g, id);
+  }
+
+  // ---- The moving background (wibackground) ----
+
+  var TAU = Math.PI * 2;
+  // Fixed random numbers for the particles, shared by all tiles.
+  var PARTICLES = [];
+  for (var i = 0; i < 90; i++) {
+    PARTICLES.push({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.35 + Math.random() * 0.65, // depth: size, speed and brightness
+      p: Math.random() * TAU,
+    });
+  }
+
+  function mod(a, b) {
+    return ((a % b) + b) % b;
+  }
+
+  function gradient(ctx, x0, y0, x1, y1, colors) {
+    var fill = ctx.createLinearGradient(x0, y0, x1, y1);
+    colors.forEach(function (color, index) {
+      fill.addColorStop(index / (colors.length - 1), color);
+    });
+    return fill;
+  }
+
+  function softDot(ctx, x, y, radius, rgb, alpha) {
+    var fill = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    fill.addColorStop(0, 'rgba(' + rgb + ',' + alpha + ')');
+    fill.addColorStop(1, 'rgba(' + rgb + ',0)');
+    ctx.fillStyle = fill;
+    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  // Every scene gets (ctx, width, height, time in ms, scene); scene.way is the
+  // distance the wind has blown, so a change of wind makes nothing jump.
+  function drawWind(ctx, w, h, time, scene) {
+    var wind = scene.wind;
+    ctx.lineWidth = 1.6;
+    PARTICLES.slice(0, 8 + Math.min(wind, 10) * 5).forEach(function (p) {
+      var length = 30 + wind * 16 * p.z;
+      var span = w + 2 * length;
+      var x = mod(p.x * span + scene.way * p.z, span) - length;
+      ctx.strokeStyle = gradient(ctx, x, 0, x + length, 0, [
+        'rgba(130,200,240,0)',
+        'rgba(130,200,240,' + 0.6 * p.z + ')',
+      ]);
+      ctx.beginPath();
+      for (var k = 0; k <= length; k += 6) {
+        var at = x + k;
+        ctx.lineTo(
+          at,
+          p.y * h +
+            Math.sin(at / 70 + p.p) * 7 +
+            Math.sin(at / 31 + time / 900 + p.p * 2) * 2.5
+        );
+      }
+      ctx.stroke();
+    });
+  }
+
+  function drawRain(ctx, w, h, time, scene) {
+    var slant = 2 + scene.wind * 1.5;
+    var ground = h - 12;
+    // 35 drops for a drizzle up to 180 for heavy rain.
+    var count = Math.round(35 + Math.min(1, scene.mm / 8) * 145);
+    ctx.lineCap = 'round';
+    for (var n = 0; n < count; n++) {
+      var p = PARTICLES[n % PARTICLES.length];
+      var second = n >= PARTICLES.length ? 1 : 0;
+      var k = mod(time / (1050 - 350 * p.z) + p.p + second * 0.5, 1);
+      var x0 = mod(p.x + second * 0.37, 1) * w;
+      var x = x0 + (k - 1) * slant * 4;
+      var length = 15 * p.z;
+      ctx.strokeStyle = 'rgba(120,205,255,' + (0.2 + 0.6 * p.z) + ')';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, k * ground);
+      ctx.lineTo(x - (slant * length) / 18, k * ground - length);
+      ctx.stroke();
+      if (k < 0.28) {
+        // The ring of the drop that has just landed.
+        ctx.strokeStyle = 'rgba(170,225,255,' + 0.6 * (1 - k * 3.5) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(
+          x0,
+          ground + p.z * 4,
+          k * 40 * p.z + 1,
+          k * 9 * p.z + 0.5,
+          0,
+          0,
+          TAU
+        );
+        ctx.stroke();
+      }
+    }
+    ctx.lineCap = 'butt';
+  }
+
+  function drawSnow(ctx, w, h, time, scene) {
+    PARTICLES.forEach(function (p) {
+      var y = mod(p.y * (h + 16) + time * 0.022 * p.z, h + 16) - 8;
+      var x =
+        mod(
+          p.x * w + Math.sin(time / 1100 + p.p) * 9 + scene.way * 0.12 * p.z,
+          w + 16
+        ) - 8;
+      if (p.z > 0.9) {
+        softDot(ctx, x, y, 9, '225,240,255', 0.55);
+        return;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,' + p.z + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, 1 + 2.3 * p.z, 0, TAU);
+      ctx.fill();
+    });
+  }
+
+  // Slanted beams of light from the top left, with faint dots of light.
+  function drawSun(ctx, w, h, time) {
+    var i;
+    ctx.globalCompositeOperation = 'lighter';
+    for (i = 0; i < 9; i++) {
+      var width = 16 + ((i * 29) % 37);
+      var x = (i / 8) * (w + h) + Math.sin(time / 5200 + i * 1.7) * 14;
+      var alpha = 0.09 + 0.07 * Math.sin(time / 3100 + i * 2.3);
+      ctx.fillStyle = gradient(ctx, 0, 0, 0, h, [
+        'rgba(255,200,95,' + alpha * 1.6 + ')',
+        'rgba(255,170,70,' + alpha * 0.8 + ')',
+        'rgba(255,150,60,0)',
+      ]);
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + width, 0);
+      ctx.lineTo(x + width * 1.5 - h * 1.1, h);
+      ctx.lineTo(x - width * 0.5 - h * 1.1, h);
+      ctx.fill();
+    }
+    for (i = 0; i < 20; i++) {
+      var p = PARTICLES[i];
+      var radius = 4 + p.z * p.z * 17;
+      var cx = mod(p.x * w + time * 0.005 * p.z, w + 40) - 20;
+      var cy = p.y * h + Math.sin(time / 2600 + p.p) * 8;
+      var light = 0.5 + 0.5 * Math.sin(time / 1900 + p.p * 3);
+      var rgb = ['255,190,70', '255,130,70', '255,220,130'][i % 3];
+      var dot = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      dot.addColorStop(0, 'rgba(' + rgb + ',' + 0.08 * light + ')');
+      dot.addColorStop(0.85, 'rgba(' + rgb + ',' + 0.22 * light + ')');
+      dot.addColorStop(1, 'rgba(' + rgb + ',0)');
+      ctx.fillStyle = dot;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function drawFog(ctx, w, h, time) {
+    for (var i = 0; i < 7; i++) {
+      var veil = function (x) {
+        return (
+          h * (0.1 + i * 0.125) +
+          Math.sin(
+            x / (90 + i * 13) + (time / (2600 - i * 150)) * (i % 2 ? 1 : -1) + i
+          ) *
+            6
+        );
+      };
+      var x;
+      ctx.beginPath();
+      for (x = 0; x <= w + 6; x += 6) ctx.lineTo(x, veil(x));
+      for (x = w + 6; x >= 0; x -= 6) {
+        ctx.lineTo(x, veil(x) + 9 + Math.sin(x / 70 + i) * 4);
+      }
+      var light = 0.5 + 0.35 * Math.sin(time / 2400 + i * 1.8);
+      ctx.fillStyle = gradient(ctx, 0, 0, w, 0, [
+        'rgba(200,212,228,.03)',
+        'rgba(200,212,228,' + (0.3 * light + 0.08) + ')',
+        'rgba(200,212,228,.04)',
+      ]);
+      ctx.fill();
+    }
+  }
+
+  var SCENES = {
+    sun: drawSun,
+    fog: drawFog,
+    rain_cloud: drawRain,
+    lightning: drawRain,
+    snow: drawSnow,
+  };
+
+  // Height of the wave (0-1) for a raw Buienradar value: light rain (0.1 mm/h)
+  // stays at the bottom of the tile, 10 mm/h and more runs behind the text.
+  function waveHeight(raw) {
+    return raw > 0 ? Math.max(0.05, Math.min(1, (raw - 60) / 95)) : 0;
+  }
+
+  // The rain forecast from now (left) to the last value (right).
+  function drawWave(ctx, w, h, time, scene) {
+    var last = scene.rain.length - 1;
+    var edge = 0.09; // the sides of the canvas fade out
+    function rainAt(x) {
+      var at = ((x / w - edge) / (1 - 2 * edge)) * last;
+      at = Math.max(0, Math.min(last, at));
+      var low = Math.floor(at);
+      var high = Math.min(last, low + 1);
+      return (
+        scene.rain[low] + (scene.rain[high] - scene.rain[low]) * (at - low)
+      );
+    }
+    [
+      [1, 0, 700],
+      [1.12, 2, 500],
+    ].forEach(function (layer) {
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (var x = 0; x <= w + 4; x += 4) {
+        var rain = rainAt(x);
+        ctx.lineTo(
+          x,
+          h -
+            13 -
+            (h - 13) * 0.74 * rain * layer[0] -
+            Math.sin(x / 38 + time / layer[2] + layer[1]) *
+              (2 + 2.5 * Math.min(1, rain * 3))
+        );
+      }
+      ctx.lineTo(w, h);
+      ctx.fillStyle = gradient(ctx, 0, h * 0.25, 0, h, [
+        'rgba(79,195,247,.5)',
+        'rgba(20,80,150,.35)',
+      ]);
+      ctx.fill();
+    });
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.font = scene.font;
+    ctx.textAlign = 'center';
+    scene.labels.forEach(function (label, index) {
+      if (label) ctx.fillText(label, w * (edge + 0.41 * index), h - 4);
+    });
+  }
+
+  function startBackground(me, canvas) {
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var last = 0;
+    me.wiCanvas = canvas; // the canvas with a running loop
+    function frame(time) {
+      if (me.wiCanvas !== canvas) return;
+      if (!document.body.contains(canvas) || !me.wiScene) {
+        me.wiCanvas = null; // the next refresh starts it again
+        return;
+      }
+      window.requestAnimationFrame(frame);
+      var passed = time - last;
+      if (passed < 38) return; // about 25 frames a second is enough
+      last = time;
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
+      if (!w || !h) return; // hidden
+      var scale = Math.min(1.5, window.devicePixelRatio || 1);
+      var pixels = [Math.round(w * scale), Math.round(h * scale)];
+      if (canvas.width !== pixels[0]) canvas.width = pixels[0];
+      if (canvas.height !== pixels[1]) canvas.height = pixels[1];
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var scene = me.wiScene;
+      me.wiWay =
+        (me.wiWay || 0) + Math.min(passed, 100) * (0.012 + scene.wind * 0.028);
+      scene.way = me.wiWay;
+      scene.draw(ctx, w, h, time, scene);
+      if (scene.rain) drawWave(ctx, w, h, time, scene);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  // What the background shows for this reply, or null without weather. The
+  // wave is only there when rain is in the forecast.
+  function backgroundScene(res, block) {
+    var rain = res.rain && res.rain.length ? parseRain(res.rain) : null;
+    if (!res.weather) return null;
+    var shape = weatherIcon(res.weather, !!rain && rain.mmNow > 0)[0];
+    var scene = {
+      shape: shape,
+      draw: SCENES[shape] || drawWind,
+      wind: Math.max(0, Number(res.weather.windBft) || 0),
+      mm: rain ? rain.mmNow : 0,
+      rain: null,
+    };
+    if (rain && rain.maxRaw) {
+      var texts = TEXTS[lang(block)];
+      var rows = res.rain.slice(0, BAR_COUNT_MAX);
+      scene.rain = rows.map(function (row) {
+        return waveHeight(parseInt(row[0], 10) || 0);
+      });
+      // Two hours in steps of 5 minutes; a shorter forecast gets its end time.
+      scene.labels =
+        rows.length > 21
+          ? [texts.now, '+1 ' + texts.hour, '+2 ' + texts.hour]
+          : [texts.now, '', rows.length > 1 ? rows[rows.length - 1][1] : ''];
+    }
+    return scene;
+  }
+
+  function hasBackground(block) {
+    return isOn(block.wibackground) && block.wilayout !== 'classic';
+  }
+
+  function updateBackground(me, res) {
+    var scene = hasBackground(me.block) ? backgroundScene(res, me.block) : null;
+    if (!scene && !me.wiScene) return;
+    me.wiScene = scene;
+    var $tile = me.$mountPoint
+      .find('.weatherinfo-block')
+      .addBack('.weatherinfo-block')
+      .first();
+    var $canvas = $tile.children('.weatherinfo-bg');
+    if (!scene) {
+      $canvas.remove();
+      return;
+    }
+    if (!$canvas.length) {
+      $canvas = $(
+        '<canvas class="weatherinfo-bg" aria-hidden="true"></canvas>'
+      );
+      $tile.append($canvas);
+    }
+    scene.font = '12px ' + window.getComputedStyle($canvas[0]).fontFamily;
+    if (me.wiCanvas !== $canvas[0]) startBackground(me, $canvas[0]);
+  }
+
   return {
     name: 'weatherinfo',
     canHandle: function (block) {
@@ -203,6 +669,8 @@ var DT_weatherinfo = (function () {
     partsHtml: partsHtml,
     cardHtml: cardHtml,
     barHeight: barHeight,
+    waveHeight: waveHeight,
+    backgroundScene: backgroundScene,
     render: render,
     parseCoordinate: parseCoordinate,
   };
@@ -411,13 +879,16 @@ var DT_weatherinfo = (function () {
     if (part === 'logo') {
       var icon = weatherIcon(weather, rainMm > 0);
       if (block.wiicons !== 'emoji') {
+        var glass = block.wiicons === 'glass';
         return (
-          '<svg class="weatherinfo-svg" viewBox="0 0 64 64" role="img" aria-label="' +
+          '<svg class="weatherinfo-svg' +
+          (glass ? ' weatherinfo-glass' : '') +
+          '" viewBox="0 0 64 64" role="img" aria-label="' +
           esc(description(weather, language, rainMm)) +
           '"><title>' +
           esc(description(weather, language, rainMm)) +
           '</title>' +
-          SVG_ICONS[icon[0]] +
+          (glass ? glassIcon(icon[0]) : SVG_ICONS[icon[0]]) +
           '</svg>'
         );
       }
@@ -465,8 +936,9 @@ var DT_weatherinfo = (function () {
       '<div class="weatherinfo-status">' +
       rainStatus(parsed, language) +
       '</div>';
-    if (!parsed.maxRaw) {
-      // Dry: only the droplet and the status, without a timeline.
+    if (!parsed.maxRaw || hasBackground(block)) {
+      // Dry, or the wave in the background shows the forecast: only the
+      // droplet and the status, without a timeline.
       return (
         '<div class="weatherinfo-rain weatherinfo-rain-dry"><div class="weatherinfo-dry">' +
         DROPLET +
@@ -528,7 +1000,11 @@ var DT_weatherinfo = (function () {
     }
     var rainHtml = rainCardHtml(res, block);
     return main || rainHtml
-      ? '<div class="weatherinfo-row weatherinfo-card">' +
+      ? '<div class="weatherinfo-row weatherinfo-card' +
+          (hasBackground(block) && res.rain && parseRain(res.rain).maxRaw
+            ? ' weatherinfo-wave'
+            : '') +
+          '">' +
           main +
           rainHtml +
           '</div>'
@@ -561,13 +1037,18 @@ var DT_weatherinfo = (function () {
     me.$mountPoint
       .find('.dt_state')
       .html('<div class="weatherinfo-rows">' + html + '</div>');
+    updateBackground(me, res);
+  }
+
+  function isOn(value) {
+    return value === true || value === 1 || String(value) === 'true';
   }
 
   function showRainfall(block) {
-    return (
-      block.wishowrainfall === true ||
-      block.wishowrainfall === 1 ||
-      String(block.wishowrainfall).toLowerCase() === 'true'
+    return isOn(
+      typeof block.wishowrainfall === 'string'
+        ? block.wishowrainfall.toLowerCase()
+        : block.wishowrainfall
     );
   }
 
