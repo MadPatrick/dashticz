@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2180 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: the sun in the background gives off small sparks of light that float to the left.
+
 v4.2179 (25-12-2026)
 ----------------------
 

@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2180": "Weather Info widget: the sun in the background gives off small sparks of light that float to the left.",
     "4.2179": "Weather Info widget: new settings Show weather icon and Background speed (percent) in Device Config. Without the weather icon the background shows the sun, or the moon and stars at night.",
     "4.2178": "Weather Info widget: the moving background is much slower.",
     "4.2177": "New clock type Glass clock: the time in large glass digits with a soft glow, and the weekday, the date and the seconds next to it. It is low and wide and scales to the size of its block. The color is the CSS variable --glassclock-color.",

@@ -385,26 +385,40 @@ var DT_weatherinfo = (function () {
     var y = h * 0.45;
     var radius = Math.min(h * 0.17, w * 0.05);
     var pulse = 0.5 + 0.5 * Math.sin(time / 1300);
-    // Thin rays that turn very slowly; each one gets brighter and fainter.
+    // Thin rays that turn very slowly.
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(time / 26000);
+    ctx.rotate(time / 6400);
     ctx.lineCap = 'round';
-    for (var n = 0; n < 36; n++) {
-      ctx.rotate(TAU / 36);
-      var length = h * (n % 3 ? 1.1 : 2.3) * (0.85 + 0.15 * Math.sin(n * 2.4));
-      var light = 0.2 + 0.1 * Math.sin(time / 1100 + n * 1.9);
-      ctx.strokeStyle = gradient(ctx, radius * 1.5, 0, length, 0, [
-        'rgba(255,205,120,' + light + ')',
+    ctx.lineWidth = 0.9;
+    for (var n = 0; n < 30; n++) {
+      var length = h * (n % 2 ? 0.55 : 0.95);
+      ctx.rotate(TAU / 30);
+      ctx.strokeStyle = gradient(ctx, radius * 1.45, 0, length, 0, [
+        'rgba(255,205,120,0.22)',
         'rgba(255,180,90,0)',
       ]);
-      ctx.lineWidth = n % 3 ? 0.8 : 1.2;
       ctx.beginPath();
-      ctx.moveTo(radius * 1.5, 0);
+      ctx.moveTo(radius * 1.45, 0);
       ctx.lineTo(length, 0);
       ctx.stroke();
     }
     ctx.restore();
+    // Sparks of light that float away from the sun, most of them to the left.
+    PARTICLES.slice(0, 34).forEach(function (p, i) {
+      var way = mod(time / (4400 + p.p * 520) + p.x, 1);
+      var angle = p.p + Math.sin(time / 1600 + i) * 0.15;
+      var distance = radius * 1.2 + way * w * 0.62 * p.z;
+      var side = i % 5 ? -1 : 0.25;
+      softDot(
+        ctx,
+        x + side * Math.abs(Math.cos(angle)) * distance,
+        y + Math.sin(angle) * distance * 0.42 + Math.sin(time / 360 + p.p) * 3,
+        2 + 4.5 * p.z,
+        '255,205,120',
+        0.75 * Math.sin(Math.PI * way)
+      );
+    });
     softDot(ctx, x, y, h * 0.55, '255,165,70', 0.2 + 0.06 * pulse);
     ctx.globalAlpha = 0.8;
     ctx.fillStyle = gradient(
