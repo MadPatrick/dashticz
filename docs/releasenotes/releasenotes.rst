@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2181 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: Device Config only shows the settings that apply to the chosen layout. The text parts appear with the classic layout only.
+
 v4.2180 (25-12-2026)
 ----------------------
 

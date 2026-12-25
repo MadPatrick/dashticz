@@ -9933,8 +9933,34 @@ var DashticzDeviceEditor = (function () {
     return html;
   }
 
+  // Only show the settings that do something with the chosen layout; a hidden
+  // setting keeps its value.
+  function _toggleWeatherinfoFields($popup) {
+    var $fields = $popup.find('.de-weatherinfo-fields');
+    function control(key) {
+      return $fields.find('[id$="-weatherinfo-' + key + '"]');
+    }
+    var card = control('layout').val() !== 'classic';
+    var show = {
+      parts: !card,
+      showicon: card,
+      icons: !card || control('showicon').is(':checked'),
+      background: card,
+      speed: card && control('background').is(':checked'),
+    };
+    Object.keys(show).forEach(function (key) {
+      control(key)
+        .closest('.de-weatherinfo-field')
+        .toggleClass('d-none', !show[key]);
+    });
+  }
+
   // Drag the parts of the text into the order they are shown in.
   function _wireWeatherinfoFields($popup) {
+    $popup.find('.de-weatherinfo-fields').on('change', function () {
+      _toggleWeatherinfoFields($popup);
+    });
+    _toggleWeatherinfoFields($popup);
     _makeSortable($popup.find('.de-parts-list'), {
       items: '.de-parts-item',
       handle: '.de-parts-handle',

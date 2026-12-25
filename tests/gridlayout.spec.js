@@ -1137,6 +1137,22 @@ screens[1] = {background: 'bg2.jpg', columns: [1]};
     const items = popup.locator('.de-parts-item');
     await expect(items).toHaveCount(5);
     await expect(popup.locator('select[id$="-parts"]')).toHaveCount(0);
+    // The card layout does not use the text parts; the speed belongs to the
+    // moving background and the icon style to the weather icon.
+    await expect(items.first()).toBeHidden();
+    const speed = popup.locator('[id$="-weatherinfo-speed"]');
+    const icons = popup.locator('[id$="-weatherinfo-icons"]');
+    await expect(speed).toBeHidden();
+    await popup.locator('[id$="-weatherinfo-background"]').check();
+    await speed.fill('50');
+    await expect(icons).toBeVisible();
+    await popup.locator('[id$="-weatherinfo-showicon"]').uncheck();
+    await expect(icons).toBeHidden();
+    // The classic layout: the text parts, without the settings of the card.
+    await popup.locator('[id$="-weatherinfo-layout"]').selectOption('classic');
+    await expect(items.first()).toBeVisible();
+    await expect(speed).toBeHidden();
+    await expect(icons).toBeVisible();
     await expect(items.locator('.de-parts-check:checked')).toHaveCount(5);
 
     // Hide the description and drag the logo to the top.
@@ -1172,8 +1188,6 @@ screens[1] = {background: 'bg2.jpg', columns: [1]};
       });
     }).toPass({ timeout: 15000 });
     await expect(items.first()).toHaveAttribute('data-part', 'logo');
-    await popup.locator('[id$="-showicon"]').uncheck();
-    await popup.locator('[id$="-speed"]').fill('50');
     await page.locator('#weatherinfo-save-btn').click();
 
     await expect.poll(() => blocksRequest).not.toBeNull();

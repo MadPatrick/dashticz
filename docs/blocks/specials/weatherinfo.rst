@@ -79,7 +79,7 @@ from the default. The first column shows the matching option of the plugin.
       and ``logo`` (the weather icon); the parts are shown after each other on one
       row. Default: ``'status,temp,desc,wind,logo'``, the plugin's default. In
       the config of the widget you tick the parts you want and drag the rows
-      to set the order
+      to set the order. The config only shows this list with the classic layout
   * - wiicons
     - ``'animated'`` (default): animated SVG weather icons (turning sun, drifting
       clouds, falling rain and snow, flashing lightning; no images needed; the

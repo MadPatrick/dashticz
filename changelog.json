@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2181": "Weather Info widget: Device Config only shows the settings that apply to the chosen layout. The text parts appear with the classic layout only.",
     "4.2180": "Weather Info widget: the sun in the background gives off small sparks of light that float to the left.",
     "4.2179": "Weather Info widget: new settings Show weather icon and Background speed (percent) in Device Config. Without the weather icon the background shows the sun, or the moon and stars at night.",
     "4.2178": "Weather Info widget: the moving background is much slower.",
