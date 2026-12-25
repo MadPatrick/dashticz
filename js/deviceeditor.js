@@ -282,6 +282,7 @@ var DashticzDeviceEditor = (function () {
         lms_player_placeholder: 'Test the connection to list players',
         lms_refresh_interval: 'Refresh interval',
         lms_hide_when_off: 'Hide block when player is off',
+        lms_visualizer: 'Moving background (layout 2)',
         lms_player_controls: 'Player controls',
         lms_layout: 'Layout',
         lms_layout_1: 'Layout 1 (now playing)',
@@ -1391,6 +1392,7 @@ var DashticzDeviceEditor = (function () {
       lmsHideWhenOff:
         kind === 'lms' ? definition.hide_when_off === true : false,
       lmsLayout: kind === 'lms' && Number(definition.layout) === 2 ? 2 : 1,
+      lmsVisualizer: kind === 'lms' && definition.visualizer === true,
       // Title/Artist/Station text style (size/color) - optional per-block
       // overrides for css/creative.css's .lms-title/.lms-artist/.lms-station
       // rules (js/components/lms.js applies them as inline CSS custom
@@ -1709,6 +1711,7 @@ var DashticzDeviceEditor = (function () {
     refresh: true,
     hide_when_off: true,
     layout: true,
+    visualizer: true,
     title_size: true,
     title_color: true,
     artist_size: true,
@@ -5181,6 +5184,14 @@ var DashticzDeviceEditor = (function () {
       '>' +
       '<span class="form-check-label">' +
       _esc(t.lms_hide_when_off) +
+      '</span></label>' +
+      '<label class="form-check form-switch"><input class="form-check-input de-lms-switch" type="checkbox" id="' +
+      prefix +
+      '-lms-visualizer"' +
+      (values.visualizer ? ' checked' : '') +
+      '>' +
+      '<span class="form-check-label">' +
+      _esc(t.lms_visualizer) +
       '</span></label></div>';
     html += '<h6 class="de-section-title">' + _esc(t.lms_text_style) + '</h6>';
     html += '<div class="row g-2 mb-3">';
@@ -5390,6 +5401,7 @@ var DashticzDeviceEditor = (function () {
         parseInt($popup.find('#' + prefix + '-lms-layout').val(), 10) === 2
           ? 2
           : 1,
+      visualizer: $popup.find('#' + prefix + '-lms-visualizer').is(':checked'),
       hideWhenOff: $popup
         .find('#' + prefix + '-lms-hide-when-off')
         .is(':checked'),
@@ -5530,6 +5542,7 @@ var DashticzDeviceEditor = (function () {
         lmsRefresh: lms.refresh,
         lmsHideWhenOff: lms.hideWhenOff,
         lmsLayout: lms.layout,
+        lmsVisualizer: lms.visualizer,
         lmsTitleSize: lms.titleSize,
         lmsTitleColor: lms.titleColor,
         lmsArtistSize: lms.artistSize,
@@ -12124,6 +12137,7 @@ var DashticzDeviceEditor = (function () {
         refresh: special.lmsRefresh,
         hideWhenOff: special.lmsHideWhenOff,
         layout: special.lmsLayout,
+        visualizer: special.lmsVisualizer,
         titleSize: special.lmsTitleSize,
         titleColor: special.lmsTitleColor,
         artistSize: special.lmsArtistSize,
@@ -13452,6 +13466,7 @@ var DashticzDeviceEditor = (function () {
           special.lmsRefresh = pendingLms.refresh;
           special.lmsHideWhenOff = pendingLms.hideWhenOff;
           special.lmsLayout = pendingLms.layout;
+          special.lmsVisualizer = pendingLms.visualizer;
           special.lmsTitleSize = pendingLms.titleSize;
           special.lmsTitleColor = pendingLms.titleColor;
           special.lmsArtistSize = pendingLms.artistSize;
@@ -14649,6 +14664,7 @@ var DashticzDeviceEditor = (function () {
           specialEntry.refresh = special.lmsRefresh;
           specialEntry.hide_when_off = special.lmsHideWhenOff === true;
           specialEntry.layout = special.lmsLayout === 2 ? 2 : 1;
+          specialEntry.visualizer = special.lmsVisualizer === true;
           specialEntry.title_size = special.lmsTitleSize;
           specialEntry.title_color = special.lmsTitleColor;
           specialEntry.artist_size = special.lmsArtistSize;

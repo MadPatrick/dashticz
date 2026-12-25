@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2170 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget layout 2: optional moving background, green glowing lines that move while music plays (Device Config). The color is the CSS variable --lms-visualizer-color.
+
 v4.2169 (25-12-2026)
 ----------------------
 

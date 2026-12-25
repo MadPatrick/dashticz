@@ -120,6 +120,7 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
     await expect(select).toHaveValue(current);
     await select.selectOption(next);
     await page.locator('#de-config-lms-player-controls').setChecked(controls);
+    await page.locator('#de-config-lms-visualizer').setChecked(next === '2');
     const saved = page.waitForResponse(/\/js\/saveblocks\.php/);
     await page.locator('#de-config-ok').click();
     expect((await saved).status()).toBe(200);
@@ -132,7 +133,7 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
 
   await chooseLayout('1', '2');
   expect(fs.readFileSync(cfgPath, 'utf8')).toMatch(
-    /blocks\['lms_a'\] = \{[^\n]*layout:2/
+    /blocks\['lms_a'\] = \{[^\n]*layout:2[^\n]*visualizer:true/
   );
 
   await open();
@@ -141,6 +142,17 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
   await expect(tile.locator('.lms-l2-fav option')).toHaveCount(3);
   // The favorite that is playing is selected in the dropdown.
   await expect(tile.locator('.lms-l2-fav')).toHaveValue('0');
+  // The moving background draws while the player plays.
+  const drawn = () =>
+    tile.locator('canvas.lms-viz').evaluate((canvas) => {
+      const { width, height } = canvas;
+      return canvas
+        .getContext('2d')
+        .getImageData(0, 0, width, height)
+        .data.some((value) => value > 0);
+    });
+  await expect.poll(drawn).toBe(true);
+  await page.waitForTimeout(1500); // until the lines are at full height
   // Nothing is cut off at this tile size.
   const overflow = await tile.locator('.lms-l2').evaluate((inner) => {
     const box = inner.closest('[data-grid-block]').getBoundingClientRect();
@@ -157,6 +169,7 @@ test('layout 2 is saved from Device Config, shown and can be set back', async ({
   await tile.locator('.lms-l2-power').click();
   await expect(tile.locator('.lms-l2-play')).toBeDisabled();
   await expect(tile.locator('.lms-l2-power')).toBeEnabled();
+  await expect.poll(drawn, { timeout: 15000 }).toBe(false);
   expect(commands).toEqual([
     ['stop'],
     ['mixer', 'volume', '+2'],

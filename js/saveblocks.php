@@ -124,7 +124,7 @@ function _normalise_custom_device_fields($entry)
         // These are validated for the LMS block itself.
         $protectedFields = array_merge(
             $protectedFields,
-            ['server', 'port', 'username', 'password', 'player', 'refresh', 'layout']
+            ['server', 'port', 'username', 'password', 'player', 'refresh', 'layout', 'visualizer']
         );
     }
     $customFields = [];
@@ -763,6 +763,7 @@ foreach ($data['devices'] as $entry) {
         $lmsRefresh = null;
         $lmsHideWhenOff = false;
         $lmsLayout = 1;
+        $lmsVisualizer = false;
         $lmsTitleSize = null;
         $lmsTitleColor = null;
         $lmsArtistSize = null;
@@ -798,6 +799,7 @@ foreach ($data['devices'] as $entry) {
             }
             $lmsHideWhenOff = !empty($entry['hide_when_off']);
             $lmsLayout = isset($entry['layout']) && (int)$entry['layout'] === 2 ? 2 : 1;
+            $lmsVisualizer = !empty($entry['visualizer']);
             // Title/Artist/Station text style: optional per-block overrides
             // for css/creative.css's .lms-title/.lms-artist/.lms-station
             // (js/components/lms.js applies them as inline CSS custom
@@ -863,6 +865,7 @@ foreach ($data['devices'] as $entry) {
             'lms_refresh' => $lmsRefresh,
             'lms_hide_when_off' => $lmsHideWhenOff,
             'lms_layout' => $lmsLayout,
+            'lms_visualizer' => $lmsVisualizer,
             'lms_title_size' => $lmsTitleSize,
             'lms_title_color' => $lmsTitleColor,
             'lms_artist_size' => $lmsArtistSize,

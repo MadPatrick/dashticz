@@ -2031,6 +2031,9 @@ function configwriter_special_block_props($block)
         if (isset($block['lms_layout']) && (int)$block['lms_layout'] === 2) {
             $props['layout'] = 2;
         }
+        if (!empty($block['lms_visualizer'])) {
+            $props['visualizer'] = true;
+        }
         // Title/Artist/Station text style: optional overrides, omitted when
         // never set (js/deviceeditor.js's saveblocks.php validation already
         // dropped anything malformed) so an untouched block's CONFIG.js entry

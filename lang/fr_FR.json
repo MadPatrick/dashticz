@@ -835,6 +835,7 @@
       "lms_layout": "Disposition",
       "lms_layout_1": "Disposition 1 (lecture en cours)",
       "lms_layout_2": "Disposition 2 (interrupteurs et favoris)",
+      "lms_visualizer": "Arrière-plan animé (disposition 2)",
       "background": "Arrière-plan",
       "image": "Image",
       "custom_device_idx": "IDX",

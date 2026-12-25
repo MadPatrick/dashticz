@@ -712,6 +712,99 @@ var DT_lms_scheduler = {
     });
   }
 
+  // ---- Moving background of layout 2 (block option visualizer): glowing
+  // lines behind the tile. LMS gives no audio data, so the movement is
+  // simulated: it runs while the player plays and fades out otherwise.
+
+  // Height (part of the tile), waves over the width, speed (lower is faster)
+  // and opacity of each line.
+  var VIZ_LINES = [
+    [0.42, 7, 420, 1],
+    [0.3, 10, 330, 0.7],
+    [0.16, 13, 260, 0.45],
+  ];
+
+  function _vizDraw(ctx, w, h, time, level) {
+    var beat = Math.pow(Math.max(0, Math.sin(time / 160)), 3);
+    ctx.lineJoin = 'round';
+    VIZ_LINES.forEach(function (line, k) {
+      ctx.beginPath();
+      for (var x = 0; x <= w + 3; x += 3) {
+        var p = Math.min(1, x / w);
+        var y =
+          h / 2 +
+          Math.sin(p * line[1] + time / line[2] + k) *
+            Math.sin(p * 5 - time / 900) *
+            Math.sin(Math.PI * p) * // flat at both ends
+            h *
+            line[0] *
+            (0.75 + beat * 0.35) *
+            level;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      // Wide and faint under thin and bright: a glow without canvas shadows,
+      // which are slow on a wall tablet.
+      [
+        [10, 0.15],
+        [5, 0.3],
+        [2, 1],
+      ].forEach(function (stroke) {
+        ctx.lineWidth = stroke[0];
+        ctx.globalAlpha = stroke[1] * line[3] * level;
+        ctx.stroke();
+      });
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function _vizStart(me, canvas) {
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var level = 0;
+    var last = 0;
+    me.lmsVizCanvas = canvas; // the canvas with a running loop
+    function frame(time) {
+      if (me.lmsVizCanvas !== canvas) return;
+      if (
+        !document.body.contains(canvas) ||
+        (!me.lmsVizPlaying && level < 0.02)
+      ) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        me.lmsVizCanvas = null; // the next status that plays starts it again
+        return;
+      }
+      window.requestAnimationFrame(frame);
+      if (time - last < 38) return; // about 25 frames a second is enough
+      last = time;
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
+      if (!w || !h) return; // hidden
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+      level += ((me.lmsVizPlaying ? 1 : 0) - level) * 0.1;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = window.getComputedStyle(canvas).color;
+      _vizDraw(ctx, w, h, time, level);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function _l2Visualizer(me, playing) {
+    if (me.block.visualizer !== true) return;
+    var $block = me.$mountPoint
+      .find('.lms-block')
+      .addBack('.lms-block')
+      .first();
+    var $canvas = $block.children('.lms-viz');
+    if (!$canvas.length) {
+      $canvas = $('<canvas class="lms-viz" aria-hidden="true"></canvas>');
+      $block.append($canvas);
+    }
+    me.lmsVizPlaying = playing;
+    if (playing && me.lmsVizCanvas !== $canvas[0]) _vizStart(me, $canvas[0]);
+  }
+
   function renderLayout2(me, meta) {
     me.lmsLastMeta = meta;
     var $state = me.$mountPoint.find('.dt_state');
@@ -731,6 +824,7 @@ var DT_lms_scheduler = {
       me.block.hide_when_off === true && meta.known && !meta.power;
     _setHiddenOff(me, hideWhenOff);
     $inner.toggleClass('lms-l2-hidden', hideWhenOff);
+    _l2Visualizer(me, !!meta.power && meta.state === 'play');
     if (hideWhenOff) return;
 
     var usable = meta.known && meta.state !== 'disconnected';
