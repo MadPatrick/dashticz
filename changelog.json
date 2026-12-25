@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2162": "The divider line inside the thermostat and Husqvarna tiles is lighter. Its colour is now the CSS variable --divider-color, which can be used by all tiles and widgets.",
     "4.2161": "Husqvarna widget: the location is aligned like the floor temperature of the thermostat, right aligned against the dividing line with the icon at its right edge.",
     "4.2160": "Tablet widget: better to use on a small screen. The On/Off pill of the charger is bigger and stands apart from the option buttons, and on a narrow tile the option buttons show an icon instead of a cut off name.",
     "4.2159": "Tablet widget: new layout. The title stays at the top right with the charger state as a small On/Off pill under it, the next switch percentage is on the left and the option buttons (motion sensor, start URL, ...) are in two equal columns.",

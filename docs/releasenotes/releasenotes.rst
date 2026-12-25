@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2162 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * The divider line inside the thermostat and Husqvarna tiles is lighter. Its colour is now the CSS variable --divider-color, which can be used by all tiles and widgets.
+
 v4.2161 (25-12-2026)
 ----------------------
 

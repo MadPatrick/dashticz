@@ -1,4 +1,4 @@
 {
-    "version": "4.2161",
-    "last_changes": "Husqvarna widget: the location is aligned like the floor temperature of the thermostat, right aligned against the dividing line with the icon at its right edge."
+    "version": "4.2162",
+    "last_changes": "The divider line inside the thermostat and Husqvarna tiles is lighter. Its colour is now the CSS variable --divider-color, which can be used by all tiles and widgets."
 }

@@ -12,6 +12,8 @@
   --main-bg-dark: rgba(0, 0, 0, 0.5);
   --main-bg-strong: rgba(0, 0, 0, 0.8);
   --main-border-width: 1px;
+  /* The vertical divider line inside tiles (thermostat, Husqvarna, ...) */
+  --divider-color: #4b5873;
   --block-gap: 7px;
   --box-border: 1px solid #ccc;
   --home-bg: #313131;
@@ -10052,7 +10054,7 @@ canvas {
 }
 
 .toon-info .toon-pair + .toon-pair {
-  border-left: 1px solid var(--main-border, #2f384d);
+  border-left: 1px solid var(--divider-color);
 }
 
 .toon-info .toon-pair:first-child {
@@ -10224,7 +10226,7 @@ canvas {
 }
 
 .mower-pair + .mower-pair {
-  border-left: 1px solid var(--main-border, #2f384d);
+  border-left: 1px solid var(--divider-color);
   padding-left: 14px;
 }
 
