@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2176": "Weather Info widget: the moving background for cloudy weather shows drifting clouds, a few when it is partly cloudy and more when it is overcast. The wind lines only appear from wind force 5.",
     "4.2175": "Weather Info widget: no moving background with a clear sky while it stays dry; the sunbeams are removed.",
     "4.2174": "Weather Info widget: the moving background for sunny weather has more and thinner sunbeams.",
     "4.2173": "Weather Info widget: new option Moving background (card layout). It follows the weather: rain, snow, sunbeams, fog, or wind lines that move with the wind force. Expected rain is shown as a wave, low for light rain and up behind the text for heavy rain; without rain there is no wave. Weather Info widget: new weather icons Glass, large animated icons that look like frosted glass.",

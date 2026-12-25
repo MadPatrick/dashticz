@@ -313,6 +313,7 @@ var DT_weatherinfo = (function () {
   // ---- The moving background (wibackground) ----
 
   var TAU = Math.PI * 2;
+  var WIND_LINES_BFT = 5; // wind lines from a fresh breeze
   // Fixed random numbers for the particles, shared by all tiles.
   var PARTICLES = [];
   for (var i = 0; i < 90; i++) {
@@ -369,6 +370,86 @@ var DT_weatherinfo = (function () {
       }
       ctx.stroke();
     });
+  }
+
+  // Two soft clouds, drawn once: round puffs on a flat base, light at the top
+  // and dark below.
+  var cloudImages = null;
+  function getClouds() {
+    if (cloudImages) return cloudImages;
+    cloudImages = [
+      [
+        [70, 92, 40],
+        [118, 66, 50],
+        [172, 56, 54],
+        [226, 78, 44],
+        [262, 98, 32],
+        [150, 98, 46],
+        [205, 102, 42],
+      ],
+      [
+        [58, 100, 32],
+        [104, 82, 42],
+        [152, 88, 38],
+        [198, 64, 50],
+        [246, 86, 42],
+        [128, 106, 36],
+        [190, 104, 42],
+      ],
+    ].map(function (puffs) {
+      var image = document.createElement('canvas');
+      image.width = 320;
+      image.height = 160;
+      var ctx = image.getContext('2d');
+      puffs.forEach(function (puff) {
+        var fill = ctx.createRadialGradient(
+          puff[0],
+          puff[1],
+          puff[2] * 0.35,
+          puff[0],
+          puff[1],
+          puff[2]
+        );
+        fill.addColorStop(0, 'rgba(255,255,255,.95)');
+        fill.addColorStop(0.6, 'rgba(255,255,255,.6)');
+        fill.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = fill;
+        ctx.fillRect(0, 0, 320, 160);
+      });
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.fillStyle = gradient(ctx, 0, 15, 0, 140, [
+        '#dfe8f5',
+        '#8d9db5',
+        '#3d495e',
+      ]);
+      ctx.fillRect(0, 0, 320, 160);
+      return image;
+    });
+    return cloudImages;
+  }
+
+  // Clouds that drift with the wind: a few with a partly cloudy sky, a closed
+  // row with an overcast sky. From WIND_LINES_BFT the wind lines are added.
+  function drawClouds(ctx, w, h, time, scene) {
+    var images = getClouds();
+    var overcast = scene.shape === 'cloud';
+    var size = h * (overcast ? 2.1 : 1.7);
+    var count = overcast
+      ? Math.max(6, Math.round((w / size) * 3))
+      : Math.max(3, Math.round((w / size) * 1.1));
+    for (var n = 0; n < count; n++) {
+      var p = PARTICLES[n];
+      var width = size * (0.6 + 0.4 * p.z);
+      var span = w + size * 2;
+      var speed = 0.1 + 0.16 * p.z;
+      var x =
+        mod(((n + p.x * 0.5) / count) * span + scene.way * speed, span) - size;
+      var y = h * (0.02 + 0.42 * p.y) - width * 0.16;
+      ctx.globalAlpha = (overcast ? 0.4 : 0.34) * (0.55 + 0.45 * p.z);
+      ctx.drawImage(images[n % 2], x, y, width, width / 2);
+    }
+    ctx.globalAlpha = 1;
+    if (scene.wind >= WIND_LINES_BFT) drawWind(ctx, w, h, time, scene);
   }
 
   function drawRain(ctx, w, h, time, scene) {
@@ -456,10 +537,13 @@ var DT_weatherinfo = (function () {
     }
   }
 
-  // A clear sky has no scene; every other weather type gets the wind lines.
+  // A clear sky has no scene.
   var SCENES = {
     sun: null,
     moon: null,
+    cloud: drawClouds,
+    sun_cloud: drawClouds,
+    moon_cloud: drawClouds,
     fog: drawFog,
     rain_cloud: drawRain,
     lightning: drawRain,
@@ -560,7 +644,7 @@ var DT_weatherinfo = (function () {
     var shape = weatherIcon(res.weather, !!rain && rain.mmNow > 0)[0];
     var scene = {
       shape: shape,
-      draw: shape in SCENES ? SCENES[shape] : drawWind,
+      draw: SCENES[shape],
       wind: Math.max(0, Number(res.weather.windBft) || 0),
       mm: rain ? rain.mmNow : 0,
       rain: null,

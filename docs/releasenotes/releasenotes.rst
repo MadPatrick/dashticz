@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2176 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: the moving background for cloudy weather shows drifting clouds, a few when it is partly cloudy and more when it is overcast. The wind lines only appear from wind force 5.
+
 v4.2175 (25-12-2026)
 ----------------------
 
