@@ -10648,6 +10648,24 @@ canvas {
   grid-column: 1 / -1;
 }
 
+.de-weatherinfo-grid > .de-weatherinfo-field-rowstart {
+  grid-column-start: 1;
+}
+
+.de-weatherinfo-grid .form-select {
+  width: 100%;
+  max-width: none;
+}
+
+/* The switches line up with the left edge of the other fields. */
+.de-weatherinfo-grid .de-setting-switch .form-switch {
+  padding-left: 0;
+}
+
+.de-weatherinfo-grid .de-setting-switch .form-check-input {
+  margin-left: 0;
+}
+
 @media (max-width: 575px) {
   .de-weatherinfo-grid {
     grid-template-columns: minmax(0, 1fr);

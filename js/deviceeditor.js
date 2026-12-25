@@ -9847,6 +9847,7 @@ var DashticzDeviceEditor = (function () {
         key: 'layout',
         type: 'select',
         def: 'card',
+        full: 1,
         options: function (t) {
           return [
             ['card', t.weatherinfo_block_layout_card],
@@ -9871,7 +9872,9 @@ var DashticzDeviceEditor = (function () {
           ];
         },
       },
-      { key: 'showicon', type: 'switch', def: true },
+      // Each switch starts a row, with the setting that belongs to it at its
+      // right.
+      { key: 'showicon', type: 'switch', def: true, rowstart: 1 },
       {
         key: 'icons',
         type: 'select',
@@ -9886,10 +9889,10 @@ var DashticzDeviceEditor = (function () {
       },
       // Layout card only: a moving background per weather type, with the rain
       // forecast as a wave.
-      { key: 'background', type: 'switch', def: false },
+      { key: 'background', type: 'switch', def: false, rowstart: 1 },
       // Speed of that background in percent.
       { key: 'speed', type: 'number', def: 100, range: [10, 300, 10] },
-      { key: 'showrainfall', type: 'switch', def: false },
+      { key: 'showrainfall', type: 'switch', def: false, rowstart: 1 },
       { key: 'fontsize', type: 'number', def: null, range: [8, 60, 1] },
     ],
   };

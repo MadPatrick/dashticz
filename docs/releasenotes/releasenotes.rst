@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2182 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: tidier settings in Device Config, each switch has the setting that belongs to it next to it.
+
 v4.2181 (25-12-2026)
 ----------------------
 
