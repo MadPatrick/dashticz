@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2160 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Tablet widget: the On/Off pill of the charger is bigger and stands apart from the option buttons. On a narrow tile the option buttons show an icon instead of a cut off name.
+
 v4.2159 (25-12-2026)
 ----------------------
 

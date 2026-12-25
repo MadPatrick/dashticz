@@ -473,23 +473,25 @@ var DT_fullykiosk = (function () {
               : DT_function.t('fullykiosk_off', 'Off')
           ) +
           '</span>';
+      // The option buttons stay in the left column, away from the charger
+      // state, so that both can be tapped on a small tile.
       ringInfo +=
-        '<div class="fullykiosk-head"><div class="fullykiosk-ring-line">' +
+        '<div class="fullykiosk-main">' +
         next +
-        '</div><div class="fullykiosk-headright">' +
-        titleHtml(block) +
-        pill +
-        '</div></div>';
-      html +=
-        '<div class="fullykiosk-row fullykiosk-group fullykiosk-ring-group">' +
-        (showBattery ? ringHtml(level, mark, markLabel) : '') +
-        '<div class="fullykiosk-ring-info">' +
-        ringInfo +
         (chips
           ? '<div class="fullykiosk-chips fullykiosk-chips-beside">' +
             chips +
             '</div>'
           : '') +
+        '</div><div class="fullykiosk-headright">' +
+        titleHtml(block) +
+        pill +
+        '</div>';
+      html +=
+        '<div class="fullykiosk-row fullykiosk-group fullykiosk-ring-group">' +
+        (showBattery ? ringHtml(level, mark, markLabel) : '') +
+        '<div class="fullykiosk-ring-info">' +
+        ringInfo +
         '</div></div>';
     }
     // A group with the ring has the chips beside the ring, right under the
@@ -582,9 +584,16 @@ var DT_fullykiosk = (function () {
       extra +
       (on === undefined ? '' : ' role="switch" aria-checked="' + on + '"') +
       (offline && action !== 'readonly' ? ' disabled' : '') +
-      '>' +
+      ' aria-label="' +
       label +
-      '</button>'
+      '" title="' +
+      label +
+      '"><i class="fas ' +
+      row.icon +
+      ' fullykiosk-chip-icon" aria-hidden="true"></i>' +
+      '<span class="fullykiosk-chip-label">' +
+      label +
+      '</span></button>'
     );
   }
 

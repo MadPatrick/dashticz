@@ -8432,6 +8432,12 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
     3
   );
   assert.match(html, /fullykiosk-chip"[^>]*data-action="readonly"/);
+  // A narrow tile shows only the icon, so every button has its name as label.
+  assert.equal(
+    (html.match(/aria-label="[^"]+" title="[^"]+"><i class="fas fa-/g) || [])
+      .length,
+    3
+  );
   // The screen is on, so its button is filled; the brightness shows 14 %.
   assert.match(
     html,
