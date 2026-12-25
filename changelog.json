@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2156": "LMS widget: new Layout 2 with an ON/OFF pill, play, pause, stop and volume buttons, a now playing line and a favorites selector. The layout is chosen per block in Device Config (default: layout 1, unchanged).",
     "4.2155": "Fix for the shared weather request: weather blocks work again (the shared request cache was declared after the component returned).",
     "4.2154": "More review fixes: a second block on the same device now also triggers its on/off actions, switch commands are no longer refused while the websocket reconnects, a failed OAuth token refresh is retried, the FlipClock timer is stopped when its block is removed, the fullscreen icon binds one click handler, the Device Rules editor wrapper no longer retries forever, and blocks that show the same weather location share one request.",
     "4.2153": "Review fixes: graph gradients work again with Chart.js 4, the graph interval option works, DT_dial.make is available again so dials redraw right after a command, Sonarr keeps refreshing, Garbage and TV guide keep their old data after a failed refresh, the iCal bridge no longer returns an empty reply for non-UTF-8 calendars, the LMS and Garbage config helpers no longer poll every 500 ms, and small fixes for the battery level icon, the Evohome hot water hold and the public transport destination filter.",

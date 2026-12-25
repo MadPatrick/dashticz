@@ -5225,13 +5225,11 @@ test('Lyrion Music Server (LMS) block is registered, dispatched and wired throug
     lms,
     /return \[\s*\n\s*meta\.remote \? 'remote' : 'local',\s*\n\s*meta\.station,\s*\n\s*meta\.artist,\s*\n\s*meta\.title,\s*\n\s*meta\.album,\s*\n\s*meta\.coverid,\s*\n\s*meta\.artworkUrl,\s*\n\s*\]\.join\('\|'\);/
   );
-  // Read-only: the runtime block only ever issues the "status" poll (never a
-  // play/pause/power/volume control command) - DT_lms_api.request() itself
-  // is reused by the Wizard's own "serverstatus" discovery call, but that
-  // lives in js/deviceeditor.js, not here.
+  // The runtime block issues the control commands (_sendCommand) and, in
+  // layout 2, the one-off favorites list request.
   assert.equal(
     (lms.match(/DT_lms_api\.request\(\s*me\.block/g) || []).length,
-    1
+    2
   );
   assert.match(lms, /\['status', '-', 1, STATUS_TAGS\]/);
   assert.match(lms, /STATUS_TAGS = 'tags:aclK[N]?'/);

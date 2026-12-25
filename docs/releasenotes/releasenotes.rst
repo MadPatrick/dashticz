@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2156 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS: new Layout 2 with an ON/OFF pill, play, pause, stop and volume buttons, a now playing line and a favorites selector. Choose the layout per block in Device Config (``layout: 2``); layout 1 is unchanged.
+
 v4.2155 (24-12-2026)
 ----------------------
 

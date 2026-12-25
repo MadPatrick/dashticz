@@ -549,6 +549,13 @@ var DT_lms_scheduler = {
       case 'stop':
         _sendCommand(me, ['stop']);
         break;
+      case 'play':
+        _sendCommand(me, ['play']);
+        break;
+      case 'pause':
+        // Explicit pause; pressing it again while paused resumes playback.
+        _sendCommand(me, meta.state === 'pause' ? ['play'] : ['pause', 1]);
+        break;
       case 'next':
         _sendCommand(me, ['playlist', 'index', '+1']);
         break;
@@ -603,7 +610,153 @@ var DT_lms_scheduler = {
     });
   }
 
+  // ---- Layout 2: power switch, play / pause / stop and a favorites selector.
+  // Built once per block, after that only classes/text are updated so an open
+  // favorites dropdown is not rebuilt while it is being used.
+
+  function _isLayout2(me) {
+    return Number(me.block.layout) === 2;
+  }
+
+  function _l2Button(action, icon, labelKey, fallback) {
+    var label = _esc(_lmsText(labelKey, fallback));
+    return (
+      '<button type="button" class="transbg hover dt-btn lms-l2-btn lms-l2-' +
+      action +
+      '" data-l2="' +
+      action +
+      '" title="' +
+      label +
+      '" aria-label="' +
+      label +
+      '"><em class="fas ' +
+      icon +
+      '" aria-hidden="true"></em></button>'
+    );
+  }
+
+  function _l2Html() {
+    return (
+      '<div class="lms-block-inner lms-l2" data-lms-layout="2">' +
+      '<div class="lms-l2-head">' +
+      '<div class="lms-l2-text"><div class="lms-l2-name"></div><div class="lms-l2-now"></div></div>' +
+      '<button type="button" class="lms-l2-power" data-l2="power"></button>' +
+      '</div>' +
+      '<div class="lms-l2-btns">' +
+      _l2Button('play', 'fa-play', 'lms_play', 'Play') +
+      _l2Button('pause', 'fa-pause', 'lms_pause', 'Pause') +
+      _l2Button('stop', 'fa-stop', 'lms_stop', 'Stop') +
+      _l2Button('voldown', 'fa-volume-down', 'lms_vol_down', 'Volume down') +
+      _l2Button('volup', 'fa-volume-up', 'lms_vol_up', 'Volume up') +
+      '</div>' +
+      '<select class="lms-l2-fav" aria-label="' +
+      _esc(_lmsText('lms_favorites', 'Favorites')) +
+      '"><option value="">' +
+      _esc(_lmsText('lms_favorites', 'Favorites')) +
+      '</option></select>' +
+      '</div>'
+    );
+  }
+
+  function _l2LoadFavorites(me, $inner) {
+    if (me.lmsFavoritesRequested) return;
+    me.lmsFavoritesRequested = true;
+    DT_lms_api.request(
+      me.block,
+      ['favorites', 'items', 0, 100],
+      me.block.player
+    ).then(
+      function (result) {
+        var items = (result && result.loop_loop) || [];
+        var $sel = $inner.find('.lms-l2-fav');
+        items.forEach(function (item) {
+          if (!item || typeof item.id === 'undefined') return;
+          $sel.append(
+            $('<option>')
+              .val(String(item.id))
+              .text(item.name || item.id)
+          );
+        });
+      },
+      function () {
+        me.lmsFavoritesRequested = false; // retry on a later refresh
+      }
+    );
+  }
+
+  function _l2Bind(me, $inner) {
+    $inner.on('click', '[data-l2]', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      _handleControlClick(me, $(this).data('l2'));
+    });
+    $inner.on('change', '.lms-l2-fav', function () {
+      var id = $(this).val();
+      if (!id) return;
+      var $sel = $(this);
+      _sendCommand(me, ['favorites', 'playlist', 'play', 'item_id:' + id]);
+      $sel.val(''); // back to the placeholder
+    });
+  }
+
+  function renderLayout2(me, meta) {
+    me.lmsLastMeta = meta;
+    var $state = me.$mountPoint.find('.dt_state');
+    var $inner = $state.find('.lms-l2');
+    if (!$inner.length) {
+      $state.html(_l2Html());
+      $inner = $state.find('.lms-l2');
+    }
+    // defaultContent may already have created the markup, so bind per element.
+    if (!$inner.data('lmsBound')) {
+      $inner.data('lmsBound', true);
+      _l2Bind(me, $inner);
+    }
+    _applyTextStyleVars(me, $inner);
+
+    var hideWhenOff =
+      me.block.hide_when_off === true && meta.known && !meta.power;
+    _setHiddenOff(me, hideWhenOff);
+    $inner.toggleClass('lms-l2-hidden', hideWhenOff);
+    if (hideWhenOff) return;
+
+    var usable = meta.known && meta.state !== 'disconnected';
+    $inner.find('.lms-l2-name').text(meta.playerName || me.block.title || '');
+    var now = '';
+    if (!meta.known) {
+      now = _lmsText('lms_player_unavailable', 'Player unavailable');
+    } else if (meta.state === 'disconnected') {
+      now = _lmsText('lms_player_disconnected', 'Player disconnected');
+    } else if (!meta.power) {
+      now = _lmsText('lms_player_off', 'Player off');
+    } else if (meta.state === 'play' || meta.state === 'pause') {
+      now = [meta.title || meta.station, meta.artist]
+        .filter(Boolean)
+        .join(' - ');
+    } else {
+      now = _lmsText(
+        'mediaplayer_nothing_playing',
+        'Nothing is playing right now'
+      );
+    }
+    $inner.find('.lms-l2-now').text(now).attr('title', now);
+
+    $inner
+      .find('.lms-l2-power')
+      .text(meta.power ? _lmsText('lms_on', 'ON') : _lmsText('lms_off', 'OFF'))
+      .toggleClass('on', !!meta.power)
+      .prop('disabled', !usable);
+    $inner.find('.lms-l2-btn').prop('disabled', !usable || !meta.power);
+    $inner.find('.lms-l2-play').toggleClass('on', meta.state === 'play');
+    $inner.find('.lms-l2-pause').toggleClass('on', meta.state === 'pause');
+    $inner.find('.lms-l2-stop').toggleClass('on', meta.state === 'stop');
+    $inner.find('.lms-l2-fav').prop('disabled', !usable || !meta.power);
+
+    if (usable) _l2LoadFavorites(me, $inner);
+  }
+
   function render(me, meta) {
+    if (_isLayout2(me)) return renderLayout2(me, meta);
     _bindControls(me);
     me.lmsLastMeta = meta;
 
@@ -750,7 +903,9 @@ var DT_lms_scheduler = {
       port: 9000,
       refresh: 5,
     },
-    defaultContent: _skeletonHtml,
+    defaultContent: function (me) {
+      return _isLayout2(me) ? _l2Html() : _skeletonHtml(me);
+    },
     refresh: function (me) {
       if (!me.block.server || !me.block.player) {
         _setHiddenOff(me, false);

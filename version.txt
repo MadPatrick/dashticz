@@ -1,4 +1,4 @@
 {
-    "version": "4.2155",
-    "last_changes": "Fix for the shared weather request: weather blocks work again (the shared request cache was declared after the component returned)."
+    "version": "4.2156",
+    "last_changes": "LMS widget: new Layout 2 with an ON/OFF pill, play, pause, stop and volume buttons, a now playing line and a favorites selector. The layout is chosen per block in Device Config (default: layout 1, unchanged)."
 }
