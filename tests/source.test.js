@@ -9265,6 +9265,15 @@ test('Weather Info background: the wave only when rain is expected, glass icons'
   assert.equal(wet.rain.length, 24);
   assert.deepEqual(Array.from(wet.labels), ['nu', '+1 uur', '+2 uur']);
   assert.equal(wi.backgroundScene({ rain: rows(0) }, block), null);
+  // A clear sky: nothing while it stays dry, only the wave with rain coming.
+  const clear = { ...weather, icon: 'a' };
+  assert.equal(
+    wi.backgroundScene({ weather: clear, rain: rows(0) }, block),
+    null
+  );
+  const later = wi.backgroundScene({ weather: clear, rain: rows(109) }, block);
+  assert.equal(later.draw, null);
+  assert.equal(later.rain.length, 24);
   // Low for light rain, high for heavy rain.
   assert.equal(wi.waveHeight(0), 0);
   assert.ok(wi.waveHeight(77) < 0.25);

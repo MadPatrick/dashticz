@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2175 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: no moving background with a clear sky while it stays dry; the sunbeams are removed.
+
 v4.2174 (25-12-2026)
 ----------------------
 

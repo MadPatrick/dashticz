@@ -88,10 +88,10 @@ from the default. The first column shows the matching option of the plugin.
       that look like frosted glass
   * - wibackground
     - ``true``: a moving background behind the card layout that follows the
-      weather (rain, snow, sunbeams, fog, or wind lines that move faster when
+      weather (rain, snow, fog, or wind lines that move faster when
       it blows harder). When rain is expected, the forecast of the next two
       hours is a wave instead of bars: low for light rain, up behind the text
-      for heavy rain. When it stays dry there is no wave. Default: false
+      for heavy rain. When it stays dry there is no wave, and with a clear sky no background at all. Default: false
   * - wishowrainfall
     - ``true``: an extra row with the current rain intensity in mm/h. Default:
       false

@@ -429,45 +429,6 @@ var DT_weatherinfo = (function () {
     });
   }
 
-  // Thin slanted beams of light from the top left, with faint dots of light.
-  function drawSun(ctx, w, h, time) {
-    var i;
-    ctx.globalCompositeOperation = 'lighter';
-    for (i = 0; i < 34; i++) {
-      var width = 2 + ((i * 29) % 7);
-      var x = (i / 33) * (w + h) + Math.sin(time / 5200 + i * 1.7) * 12;
-      var alpha = 0.13 + 0.1 * Math.sin(time / 3100 + i * 2.3);
-      ctx.fillStyle = gradient(ctx, 0, 0, 0, h, [
-        'rgba(255,200,95,' + alpha * 1.6 + ')',
-        'rgba(255,170,70,' + alpha * 0.8 + ')',
-        'rgba(255,150,60,0)',
-      ]);
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x + width, 0);
-      ctx.lineTo(x + width * 1.5 - h * 1.1, h);
-      ctx.lineTo(x - width * 0.5 - h * 1.1, h);
-      ctx.fill();
-    }
-    for (i = 0; i < 20; i++) {
-      var p = PARTICLES[i];
-      var radius = 4 + p.z * p.z * 17;
-      var cx = mod(p.x * w + time * 0.005 * p.z, w + 40) - 20;
-      var cy = p.y * h + Math.sin(time / 2600 + p.p) * 8;
-      var light = 0.5 + 0.5 * Math.sin(time / 1900 + p.p * 3);
-      var rgb = ['255,190,70', '255,130,70', '255,220,130'][i % 3];
-      var dot = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-      dot.addColorStop(0, 'rgba(' + rgb + ',' + 0.08 * light + ')');
-      dot.addColorStop(0.85, 'rgba(' + rgb + ',' + 0.22 * light + ')');
-      dot.addColorStop(1, 'rgba(' + rgb + ',0)');
-      ctx.fillStyle = dot;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, TAU);
-      ctx.fill();
-    }
-    ctx.globalCompositeOperation = 'source-over';
-  }
-
   function drawFog(ctx, w, h, time) {
     for (var i = 0; i < 7; i++) {
       var veil = function (x) {
@@ -495,8 +456,10 @@ var DT_weatherinfo = (function () {
     }
   }
 
+  // A clear sky has no scene; every other weather type gets the wind lines.
   var SCENES = {
-    sun: drawSun,
+    sun: null,
+    moon: null,
     fog: drawFog,
     rain_cloud: drawRain,
     lightning: drawRain,
@@ -582,21 +545,22 @@ var DT_weatherinfo = (function () {
       me.wiWay =
         (me.wiWay || 0) + Math.min(passed, 100) * (0.012 + scene.wind * 0.028);
       scene.way = me.wiWay;
-      scene.draw(ctx, w, h, time, scene);
+      if (scene.draw) scene.draw(ctx, w, h, time, scene);
       if (scene.rain) drawWave(ctx, w, h, time, scene);
     }
     window.requestAnimationFrame(frame);
   }
 
-  // What the background shows for this reply, or null without weather. The
-  // wave is only there when rain is in the forecast.
+  // What the background shows for this reply, or null for no background:
+  // without weather, and with a clear sky while it stays dry. The wave is only
+  // there when rain is in the forecast.
   function backgroundScene(res, block) {
     var rain = res.rain && res.rain.length ? parseRain(res.rain) : null;
     if (!res.weather) return null;
     var shape = weatherIcon(res.weather, !!rain && rain.mmNow > 0)[0];
     var scene = {
       shape: shape,
-      draw: SCENES[shape] || drawWind,
+      draw: shape in SCENES ? SCENES[shape] : drawWind,
       wind: Math.max(0, Number(res.weather.windBft) || 0),
       mm: rain ? rain.mmNow : 0,
       rain: null,
@@ -613,7 +577,7 @@ var DT_weatherinfo = (function () {
           ? [texts.now, '+1 ' + texts.hour, '+2 ' + texts.hour]
           : [texts.now, '', rows.length > 1 ? rows[rows.length - 1][1] : ''];
     }
-    return scene;
+    return scene.draw || scene.rain ? scene : null;
   }
 
   function hasBackground(block) {
