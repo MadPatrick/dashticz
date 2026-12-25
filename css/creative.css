@@ -16,6 +16,8 @@
   --divider-color: #4b5873;
   /* The moving lines behind the LMS widget (layout 2) */
   --lms-visualizer-color: #2ecc71;
+  /* The moving wave behind the Tablet widget while it is charging */
+  --tablet-charging-color: #2ecc71;
   --block-gap: 7px;
   --box-border: 1px solid #ccc;
   --home-bg: #313131;
@@ -9450,6 +9452,8 @@ canvas {
 
 .fullykiosk-block .fullykiosk-title {
   margin: 0;
+  /* The size of the other titles, not relative to the font size of the rows. */
+  font-size: var(--font-device-title, 18px);
   text-align: right;
 }
 
@@ -9458,26 +9462,139 @@ canvas {
   opacity: 0.7;
 }
 
-/* Big enough to tap: a tap on the tile, and so on this pill, switches the
-   charger. */
+/* As the state pill of a switch. It does not have to be big enough to tap: a
+   tap anywhere on the tile switches the charger. */
 .fullykiosk-ring-charger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: 64px;
-  min-height: 44px;
-  padding: 0 14px;
+  padding: 1px 12px;
   border: 1px solid currentColor;
-  border-radius: 22px;
+  border-radius: 14px;
   color: var(--status-off, #8fa0bd);
-  font-weight: bold;
-  line-height: 1;
+  font-size: calc(var(--font-small, 18px) * 0.8);
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
 .fullykiosk-ring-charger.on {
   color: var(--status-on);
+}
+
+/* The background while charging: two waves that slide over each other at the
+   height of the battery level, and rising bubbles. Only transform and opacity
+   move, which is light work for the tablet that shows it. */
+.fullykiosk-block:has(> .fullykiosk-charge) {
+  isolation: isolate;
+}
+
+.fullykiosk-charge {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--tablet-charging-color, #2ecc71);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1s,
+    visibility 1s;
+  pointer-events: none;
+}
+
+.fullykiosk-charge.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.fullykiosk-charge-level {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transition: height 1s;
+}
+
+.fullykiosk-charge-level::before,
+.fullykiosk-charge-level::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 200px);
+  background: linear-gradient(currentColor, transparent 160%);
+  opacity: 0.2;
+  /* The wave on top, everything below it filled. */
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q50 -6 100 6 T200 6 V12 H0Z'/%3E%3C/svg%3E");
+  -webkit-mask:
+    var(--wave) 0 0 / 200px 12px repeat-x,
+    linear-gradient(#000, #000) 0 11.5px / 100% 100% no-repeat;
+  mask:
+    var(--wave) 0 0 / 200px 12px repeat-x,
+    linear-gradient(#000, #000) 0 11.5px / 100% 100% no-repeat;
+}
+
+.fullykiosk-charge.on .fullykiosk-charge-level::before {
+  animation: fullykiosk-wave 7s linear infinite;
+}
+
+.fullykiosk-charge.on .fullykiosk-charge-level::after {
+  top: 3px;
+  animation: fullykiosk-wave 4.5s linear infinite reverse;
+}
+
+.fullykiosk-charge-level i {
+  position: absolute;
+  bottom: -8px;
+  left: 18%;
+  width: 6px;
+  height: 100%;
+  opacity: 0;
+}
+
+.fullykiosk-charge-level i::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fullykiosk-charge.on .fullykiosk-charge-level i {
+  animation: fullykiosk-bubble 4s ease-in infinite;
+}
+
+.fullykiosk-charge-level i:nth-of-type(2) {
+  left: 42%;
+  animation-delay: 1.3s !important;
+}
+
+.fullykiosk-charge-level i:nth-of-type(3) {
+  left: 63%;
+  animation-delay: 2.6s !important;
+}
+
+.fullykiosk-charge-level i:nth-of-type(4) {
+  left: 86%;
+  animation-delay: 0.7s !important;
+}
+
+@keyframes fullykiosk-wave {
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+@keyframes fullykiosk-bubble {
+  20% {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-90%);
+  }
 }
 
 /* The battery bar (as .mower-bar): 100% wide, green up to the battery level

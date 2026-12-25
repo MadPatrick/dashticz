@@ -8366,6 +8366,8 @@ test('Fully Kiosk block renders its rows: switches in column 1, data in column 2
   let html = '';
   const classes = {};
   const chain = {
+    first: () => chain,
+    children: () => [],
     css: () => chain,
     html: (value) => {
       html = value;

@@ -1,6 +1,14 @@
 Release Notes
 =============
 
+v4.2172 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Tablet widget: a green wave as high as the battery level moves behind the tile while the charger is on. The color is the CSS variable --tablet-charging-color.
+  * Tablet widget: the title and the On/Off pill have the same size as on the other tiles.
+
 v4.2171 (25-12-2026)
 ----------------------
 

@@ -407,6 +407,28 @@ var DT_fullykiosk = (function () {
     );
   }
 
+  // The moving background while the charger is on: a wave that stands as high
+  // as the battery level. It is a child of the tile and not of .dt_state,
+  // which every render replaces, so the movement is not interrupted.
+  function chargeBackground(me, charging, level) {
+    var $block = me.$mountPoint.find('.dt_block').first();
+    var $layer = $block.children('.fullykiosk-charge');
+    if (!$layer.length) {
+      if (!charging) return;
+      $layer = $(
+        '<div class="fullykiosk-charge" aria-hidden="true"><div class="fullykiosk-charge-level"><i></i><i></i><i></i><i></i></div></div>'
+      );
+      $block.append($layer);
+    }
+    $layer.toggleClass('on', charging);
+    $layer
+      .children()
+      .css(
+        'height',
+        Math.max(15, Math.min(95, level === null ? 50 : level)) + '%'
+      );
+  }
+
   function render(me) {
     var block = me.block;
     var fontSize = parseInt(block.fullyfontsize, 10);
@@ -417,6 +439,7 @@ var DT_fullykiosk = (function () {
     var level = typeof me.battery === 'number' ? me.battery : null;
     var auto = isOn(block.fullyauto, true);
     var info = me.info || null;
+    chargeBackground(me, charger === 'On', level);
     // The tile icon follows the charger switch, like the icon of a normal
     // switch: dimmed (off) while the charger is off.
     me.$mountPoint

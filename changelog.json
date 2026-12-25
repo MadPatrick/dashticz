@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2172": "Tablet widget: a green wave as high as the battery level moves behind the tile while the charger is on. The color is the CSS variable --tablet-charging-color. The title and the On/Off pill have the same size as on the other tiles.",
     "4.2171": "Thermostat widget: the floor temperature has its icon on the left with the text next to it, like the other information blocks.",
     "4.2170": "LMS widget layout 2: optional moving background, green glowing lines that move while music plays (Device Config). The color is the CSS variable --lms-visualizer-color.",
     "4.2169": "LMS widget layout 2: the buttons and the favorites dropdown stand at the bottom of the tile and the now playing line is centered vertically above them.",
