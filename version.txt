@@ -1,4 +1,4 @@
 {
-    "version": "4.2158",
+    "version": "4.2159",
     "last_changes": "Tablet widget: new layout. The title stays at the top right with the charger state as a small On/Off pill under it, the next switch percentage is on the left and the option buttons (motion sensor, start URL, ...) are in two equal columns."
 }
