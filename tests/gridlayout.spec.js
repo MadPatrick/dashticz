@@ -1172,6 +1172,8 @@ screens[1] = {background: 'bg2.jpg', columns: [1]};
       });
     }).toPass({ timeout: 15000 });
     await expect(items.first()).toHaveAttribute('data-part', 'logo');
+    await popup.locator('[id$="-showicon"]').uncheck();
+    await popup.locator('[id$="-speed"]').fill('50');
     await page.locator('#weatherinfo-save-btn').click();
 
     await expect.poll(() => blocksRequest).not.toBeNull();
@@ -1181,6 +1183,8 @@ screens[1] = {background: 'bg2.jpg', columns: [1]};
     expect(blocks).toHaveLength(1);
     expect(blocks[0].custom_fields.wimode).toBe('forecast');
     expect(blocks[0].custom_fields.wiparts).toBe('logo,status,temp,wind');
+    expect(String(blocks[0].custom_fields.wishowicon)).toBe('false');
+    expect(Number(blocks[0].custom_fields.wispeed)).toBe(50);
   });
 
   test('Car status quick-add needs a device and saves the idx values as custom fields', async ({

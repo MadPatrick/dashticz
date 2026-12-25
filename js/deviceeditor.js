@@ -9827,7 +9827,7 @@ var DashticzDeviceEditor = (function () {
     labelPrefix: 'weatherinfo_block_',
     fieldClass: 'de-weatherinfo-field',
     saveOrder:
-      'lat lon pollminutes language layout icons background parts showrainfall fontsize',
+      'lat lon pollminutes language layout showicon icons background speed parts showrainfall fontsize',
     settings: [
       { key: 'lat', type: 'text', def: '', max: 12 },
       { key: 'lon', type: 'text', def: '', max: 12 },
@@ -9871,6 +9871,7 @@ var DashticzDeviceEditor = (function () {
           ];
         },
       },
+      { key: 'showicon', type: 'switch', def: true },
       {
         key: 'icons',
         type: 'select',
@@ -9886,6 +9887,8 @@ var DashticzDeviceEditor = (function () {
       // Layout card only: a moving background per weather type, with the rain
       // forecast as a wave.
       { key: 'background', type: 'switch', def: false },
+      // Speed of that background in percent.
+      { key: 'speed', type: 'number', def: 100, range: [10, 300, 10] },
       { key: 'showrainfall', type: 'switch', def: false },
       { key: 'fontsize', type: 'number', def: null, range: [8, 60, 1] },
     ],

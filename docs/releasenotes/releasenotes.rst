@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2179 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info widget: new settings Show weather icon and Background speed (percent) in Device Config. Without the weather icon the background shows the sun, or the moon and stars at night.
+
 v4.2178 (25-12-2026)
 ----------------------
 

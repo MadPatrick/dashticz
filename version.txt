@@ -1,4 +1,4 @@
 {
-    "version": "4.2178",
+    "version": "4.2179",
     "last_changes": "Tablet widget: a green wave as high as the battery level moves behind the tile while the charger is on. The color is the CSS variable --tablet-charging-color. The title and the On/Off pill have the same size as on the other tiles."
 }

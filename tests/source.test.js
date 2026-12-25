@@ -9271,6 +9271,14 @@ test('Weather Info background: the wave only when rain is expected, glass icons'
     wi.backgroundScene({ weather: clear, rain: rows(0) }, block),
     null
   );
+  // Without the icon the background shows the sun itself.
+  assert.equal(
+    typeof wi.backgroundScene(
+      { weather: clear, rain: rows(0) },
+      { ...block, wishowicon: false }
+    ).draw,
+    'function'
+  );
   const later = wi.backgroundScene({ weather: clear, rain: rows(109) }, block);
   assert.equal(later.draw, null);
   assert.equal(later.rain.length, 24);
@@ -9283,6 +9291,16 @@ test('Weather Info background: the wave only when rain is expected, glass icons'
   assert.match(card, /weatherinfo-wave/);
   assert.match(card, /weatherinfo-glass/);
   assert.doesNotMatch(card, /weatherinfo-bar|\{id\}/);
+  // The icon can be switched off, the speed is a percentage.
+  assert.doesNotMatch(
+    wi.cardHtml({ weather, rain: rows(0) }, { ...block, wishowicon: false }),
+    /weatherinfo-svg/
+  );
+  assert.equal(wi.backgroundSpeed({ wispeed: 50 }) * 2, wi.backgroundSpeed({}));
+  assert.equal(
+    wi.backgroundSpeed({ wispeed: 9999 }),
+    wi.backgroundSpeed({ wispeed: 300 })
+  );
   const dryCard = wi.cardHtml({ weather, rain: rows(0) }, block);
   assert.doesNotMatch(dryCard, /weatherinfo-wave/);
   assert.match(
@@ -9335,7 +9353,9 @@ test('Weather Info is a repeatable Widgets card with its own settings table', ()
     'pollminutes',
     'language',
     'icons',
+    'showicon',
     'background',
+    'speed',
     'parts',
     'showrainfall',
     'fontsize',
@@ -9358,6 +9378,9 @@ test('Weather Info is a repeatable Widgets card with its own settings table', ()
       'weatherinfo_block_icons_animated',
       'weatherinfo_block_icons_glass',
       'weatherinfo_block_background',
+      'weatherinfo_block_showicon',
+      'weatherinfo_block_speed',
+      'weatherinfo_block_speed_help',
       'weatherinfo_block_part_status',
       'weatherinfo_block_part_temp',
       'weatherinfo_block_part_desc',

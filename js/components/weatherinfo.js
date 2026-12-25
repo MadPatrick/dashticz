@@ -27,6 +27,9 @@
  *                  larger frosted glass icons; 'emoji': the emoji of the plugin
  *   wibackground   true: a moving background that follows the weather and the
  *                  rain forecast as a wave instead of the bars (layout 'card')
+ *   wishowicon     false: no weather icon in layout 'card' (default true)
+ *   wispeed        speed of the moving background in percent (10-300,
+ *                  default 100)
  *   wishowrainfall an extra row with the current rain intensity in mm/h, the
  *                  value of the plugin's Rainfall device (default off)
  *   wifontsize     optional font size in px (8-60); empty = the theme's
@@ -313,8 +316,8 @@ var DT_weatherinfo = (function () {
   // ---- The moving background (wibackground) ----
 
   var TAU = Math.PI * 2;
-  // Speed of all movement in the background; 1 was too restless on a standby
-  // screen.
+  // Speed of all movement in the background at wispeed 100; 1 was too restless
+  // on a standby screen.
   var BACKGROUND_SPEED = 0.4;
   var WIND_LINES_BFT = 5; // wind lines from a fresh breeze
   // Fixed random numbers for the particles, shared by all tiles.
@@ -373,6 +376,85 @@ var DT_weatherinfo = (function () {
       }
       ctx.stroke();
     });
+  }
+
+  // The sun or the moon at the right of the tile, for a tile without the
+  // weather icon.
+  function drawSun(ctx, w, h, time) {
+    var x = w * 0.88;
+    var y = h * 0.45;
+    var radius = Math.min(h * 0.17, w * 0.05);
+    var pulse = 0.5 + 0.5 * Math.sin(time / 1300);
+    // Thin rays that turn very slowly; each one gets brighter and fainter.
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(time / 26000);
+    ctx.lineCap = 'round';
+    for (var n = 0; n < 36; n++) {
+      ctx.rotate(TAU / 36);
+      var length = h * (n % 3 ? 1.1 : 2.3) * (0.85 + 0.15 * Math.sin(n * 2.4));
+      var light = 0.2 + 0.1 * Math.sin(time / 1100 + n * 1.9);
+      ctx.strokeStyle = gradient(ctx, radius * 1.5, 0, length, 0, [
+        'rgba(255,205,120,' + light + ')',
+        'rgba(255,180,90,0)',
+      ]);
+      ctx.lineWidth = n % 3 ? 0.8 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(radius * 1.5, 0);
+      ctx.lineTo(length, 0);
+      ctx.stroke();
+    }
+    ctx.restore();
+    softDot(ctx, x, y, h * 0.55, '255,165,70', 0.2 + 0.06 * pulse);
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = gradient(
+      ctx,
+      x - radius,
+      y - radius,
+      x + radius,
+      y + radius,
+      ['#ffe08a', '#ffb45c', '#f58a5a']
+    );
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawMoon(ctx, w, h, time) {
+    var x = w * 0.88;
+    var y = h * 0.45;
+    var radius = Math.min(h * 0.17, w * 0.05);
+    PARTICLES.slice(0, 45).forEach(function (p) {
+      ctx.fillStyle =
+        'rgba(255,255,255,' +
+        (0.2 + 0.6 * Math.abs(Math.sin((time / 1300) * p.z + p.p))) +
+        ')';
+      ctx.beginPath();
+      ctx.arc(p.x * w, p.y * h, 1.4 * p.z, 0, TAU);
+      ctx.fill();
+    });
+    softDot(ctx, x, y, h * 0.55, '120,130,255', 0.26);
+    ctx.fillStyle = gradient(
+      ctx,
+      x - radius,
+      y - radius,
+      x + radius,
+      y + radius,
+      ['#fff', '#c3c9ff', '#7f8cff']
+    );
+    // The crescent: the outer edge, and the inner edge back.
+    ctx.beginPath();
+    ctx.arc(x, y, radius, Math.PI * 0.12, Math.PI * 1.38);
+    ctx.arc(
+      x + radius * 0.52,
+      y - radius * 0.38,
+      radius * 0.83,
+      Math.PI * 1.22,
+      Math.PI * 0.28,
+      true
+    );
+    ctx.fill();
   }
 
   // Two soft clouds, drawn once: round puffs on a flat base, light at the top
@@ -436,6 +518,10 @@ var DT_weatherinfo = (function () {
   function drawClouds(ctx, w, h, time, scene) {
     var images = getClouds();
     var overcast = scene.shape === 'cloud';
+    if (!scene.icon && scene.shape === 'sun_cloud') drawSun(ctx, w, h, time);
+    if (!scene.icon && scene.shape === 'moon_cloud') {
+      drawMoon(ctx, w, h, time);
+    }
     var size = h * (overcast ? 2.1 : 1.7);
     var count = overcast
       ? Math.max(6, Math.round((w / size) * 3))
@@ -540,10 +626,10 @@ var DT_weatherinfo = (function () {
     }
   }
 
-  // A clear sky has no scene.
+  // A clear sky only has a scene when the tile shows no weather icon.
   var SCENES = {
-    sun: null,
-    moon: null,
+    sun: drawSun,
+    moon: drawMoon,
     cloud: drawClouds,
     sun_cloud: drawClouds,
     moon_cloud: drawClouds,
@@ -629,7 +715,7 @@ var DT_weatherinfo = (function () {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.clearRect(0, 0, w, h);
       var scene = me.wiScene;
-      var step = Math.min(passed, 100) * BACKGROUND_SPEED;
+      var step = Math.min(passed, 100) * scene.speed;
       me.wiTime = (me.wiTime || 0) + step;
       me.wiWay = (me.wiWay || 0) + step * (0.012 + scene.wind * 0.028);
       scene.way = me.wiWay;
@@ -646,9 +732,12 @@ var DT_weatherinfo = (function () {
     var rain = res.rain && res.rain.length ? parseRain(res.rain) : null;
     if (!res.weather) return null;
     var shape = weatherIcon(res.weather, !!rain && rain.mmNow > 0)[0];
+    var icon = showIcon(block);
     var scene = {
       shape: shape,
-      draw: SCENES[shape],
+      icon: icon,
+      draw:
+        icon && (shape === 'sun' || shape === 'moon') ? null : SCENES[shape],
       wind: Math.max(0, Number(res.weather.windBft) || 0),
       mm: rain ? rain.mmNow : 0,
       rain: null,
@@ -666,6 +755,14 @@ var DT_weatherinfo = (function () {
           : [texts.now, '', rows.length > 1 ? rows[rows.length - 1][1] : ''];
     }
     return scene.draw || scene.rain ? scene : null;
+  }
+
+  function backgroundSpeed(block) {
+    return (
+      (BACKGROUND_SPEED *
+        DT_function.clampNumber(block.wispeed, 100, 10, 300, true)) /
+      100
+    );
   }
 
   function hasBackground(block) {
@@ -691,6 +788,7 @@ var DT_weatherinfo = (function () {
       );
       $tile.append($canvas);
     }
+    scene.speed = backgroundSpeed(me.block);
     scene.font = '12px ' + window.getComputedStyle($canvas[0]).fontFamily;
     if (me.wiCanvas !== $canvas[0]) startBackground(me, $canvas[0]);
   }
@@ -723,6 +821,7 @@ var DT_weatherinfo = (function () {
     barHeight: barHeight,
     waveHeight: waveHeight,
     backgroundScene: backgroundScene,
+    backgroundSpeed: backgroundSpeed,
     render: render,
     parseCoordinate: parseCoordinate,
   };
@@ -1037,7 +1136,7 @@ var DT_weatherinfo = (function () {
       var rainMm = rain ? rain.mmNow : 0;
       main =
         '<div class="weatherinfo-main">' +
-        partHtml('logo', res, block) +
+        (showIcon(block) ? partHtml('logo', res, block) : '') +
         '<div class="weatherinfo-now">' +
         (typeof weather.temperature === 'number'
           ? '<div class="weatherinfo-temp">' +
@@ -1094,6 +1193,11 @@ var DT_weatherinfo = (function () {
 
   function isOn(value) {
     return value === true || value === 1 || String(value) === 'true';
+  }
+
+  // On unless it is switched off.
+  function showIcon(block) {
+    return String(block.wishowicon) !== 'false' && block.wishowicon !== 0;
   }
 
   function showRainfall(block) {
