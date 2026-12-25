@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2164 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Thermostat widget: the - / + and setpoint row is aligned to the bottom of the tile.
+
 v4.2163 (25-12-2026)
 ----------------------
 

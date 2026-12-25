@@ -1,4 +1,4 @@
 {
-    "version": "4.2163",
-    "last_changes": "LMS widget layout 2: the favorites dropdown shows the favorite that is playing."
+    "version": "4.2164",
+    "last_changes": "Thermostat widget: the - / + and setpoint row is aligned to the bottom of the tile."
 }

@@ -9918,16 +9918,18 @@ canvas {
   order: -2;
 }
 
-/* The setpoint row grows with the tile, so the space below the buttons is
-   used instead of left empty. */
+/* The setpoint row (-, setpoint, +) sits at the bottom of the tile: the free
+   space of a tall tile is above it, not below it. */
 .toon-widget .toon-main {
-  order: -1;
-  flex: 1 1 auto;
+  order: 99;
+  flex: 0 0 auto;
+  margin-top: auto;
   align-items: stretch;
 }
 
 .toon-setpoint .toon-sp-row {
   flex: 1 1 auto;
+  min-height: 56px;
   max-height: 72px;
 }
 

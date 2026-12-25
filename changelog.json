@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2164": "Thermostat widget: the - / + and setpoint row is aligned to the bottom of the tile.",
     "4.2163": "LMS widget layout 2: the favorites dropdown shows the favorite that is playing.",
     "4.2162": "The divider line inside the thermostat and Husqvarna tiles is lighter. Its colour is now the CSS variable --divider-color, which can be used by all tiles and widgets.",
     "4.2161": "Husqvarna widget: the location is aligned like the floor temperature of the thermostat, right aligned against the dividing line with the icon at its right edge.",
