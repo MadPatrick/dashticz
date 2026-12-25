@@ -115,9 +115,22 @@
 }
 
 /* Layout 2: switches and favorites (Modern-dark pill style). */
+.lms-block:has(.lms-l2) {
+  align-items: stretch;
+}
+
+.lms-block:has(.lms-l2) > .dt_content {
+  display: flex;
+  flex-direction: column;
+}
+
 .lms-block .dt_state:has(> .lms-l2) {
   min-height: 0;
   width: 100%;
+  /* Fill a tall tile, so the buttons and favorites can stand at the bottom. */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .lms-l2 {
@@ -126,6 +139,7 @@
   width: 100%;
   box-sizing: border-box;
   flex-direction: column;
+  flex: 1 1 auto;
   gap: 8px;
   grid-template-columns: none;
 }
@@ -175,6 +189,8 @@
 .lms-l2-btns {
   display: flex;
   gap: 6px;
+  /* The buttons and the favorites stand at the bottom of the tile. */
+  margin-top: auto;
 }
 
 .lms-l2-btn {
