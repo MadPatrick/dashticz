@@ -1,4 +1,4 @@
 {
-    "version": "4.2160",
-    "last_changes": "Tablet widget: better to use on a small screen. The On/Off pill of the charger is bigger and stands apart from the option buttons, and on a narrow tile the option buttons show an icon instead of a cut off name."
+    "version": "4.2161",
+    "last_changes": "Husqvarna widget: the location is aligned like the floor temperature of the thermostat, right aligned against the dividing line with the icon at its right edge."
 }

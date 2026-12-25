@@ -10228,6 +10228,15 @@ canvas {
   padding-left: 14px;
 }
 
+/* The location: as the floor temperature of the thermostat, the text aligned
+   to the right (against the dividing line) with the icon at its right edge. */
+.mower-info .mower-pair.mower-location {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  text-align: right;
+  padding-right: 14px;
+}
+
 .mower-icon {
   flex: none;
   width: 24px;

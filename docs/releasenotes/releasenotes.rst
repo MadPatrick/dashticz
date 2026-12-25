@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2161 (25-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Husqvarna widget: the location is aligned like the floor temperature of the thermostat, right aligned against the dividing line with the icon at its right edge.
+
 v4.2160 (25-12-2026)
 ----------------------
 
