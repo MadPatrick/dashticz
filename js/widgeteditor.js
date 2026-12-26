@@ -1112,6 +1112,8 @@ var DashticzWidgetEditor = (function () {
         garbage_switchtime: _s('garbage_switchtime', '16:00'),
         garbage_daysahead: _s('garbage_daysahead', '1'),
         garbage_pickuptime: _s('garbage_pickuptime', '12:00'),
+        garbage_background: _n('garbage_background', 1),
+        garbage_bgspeed: _s('garbage_bgspeed', '100'),
       },
       sonarr: {
         sonarr_url: _s('sonarr_url'),
@@ -4250,6 +4252,21 @@ var DashticzWidgetEditor = (function () {
           'From this time on the collection day the bin counts as emptied and the card shows a check mark (HH:MM). Default: 12:00.'
       );
       fields += '</div>';
+      fields += '<div class="we-cfg-cols">';
+      fields += _cfgField(
+        'garbage_background',
+        lg.garbage_background || 'Layout 2: moving background',
+        'checkbox',
+        gcfg.garbage_background
+      );
+      fields += _cfgField(
+        'garbage_bgspeed',
+        lg.garbage_bgspeed || 'Layout 2: background speed (%)',
+        'number',
+        gcfg.garbage_bgspeed,
+        { min: 20, max: 300, step: 10 }
+      );
+      fields += '</div>';
       fields += _cfgHeading(_t('ical_google', 'iCal / Google'));
       fields += '<div class="we-cfg-cols">';
       fields += _cfgField(
@@ -6381,6 +6398,8 @@ var DashticzWidgetEditor = (function () {
         'garbage_switchtime',
         'garbage_daysahead',
         'garbage_pickuptime',
+        'garbage_background',
+        'garbage_bgspeed',
       ],
       sonarr: ['sonarr_url', 'sonarr_apikey', 'sonarr_maxitems'],
       postnl: [

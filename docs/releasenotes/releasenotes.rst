@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2196 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: moving background with a garbage truck that slowly drives by (settings: Layout 2: moving background and background speed), the wavy line and the exclamation icon are gone, and the Put out text is aligned to the right.
+
 v4.2195 (26-12-2026)
 ----------------------
 

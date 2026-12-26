@@ -1,4 +1,4 @@
 {
-    "version": "4.2195",
-    "last_changes": "Garbage widget layout 2: the bin uses the full height of the tile, and the moving arrow is replaced by a still exclamation badge next to Put out."
+    "version": "4.2196",
+    "last_changes": "Garbage widget layout 2: moving background with a garbage truck that slowly drives by (settings: Layout 2: moving background and background speed), the wavy line and the exclamation icon are gone, and the Put out text is aligned to the right."
 }

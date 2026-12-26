@@ -59,6 +59,11 @@ var DT_garbage = (function () {
       switchtime: settings['garbage_switchtime'] || '16:00',
       daysahead: parseInt(settings['garbage_daysahead'], 10) || 1,
       pickuptime: settings['garbage_pickuptime'] || '12:00',
+      background:
+        typeof settings['garbage_background'] === 'undefined' ||
+        (settings['garbage_background'] !== false &&
+          String(settings['garbage_background']) !== '0'),
+      bgspeed: parseFloat(settings['garbage_bgspeed']) || 100,
       maxdays: settings['garbage_maxdays'] || 32,
       ignoressl: false,
       defaultGarbage: 'kerstboom',
@@ -809,12 +814,27 @@ SENSOR_LOCATIONS_TO_URL = {
     );
   }
 
-  function arrowSvg() {
-    return '<svg class="trashcard-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 7v7M12 16.8v.6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
-  }
-
   function checkSvg() {
     return '<svg class="trashcard-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.8 3.8l7.2-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  // Background: a line-art garbage truck that slowly drives by, behind the
+  // bin and the text. Speed is a percentage (100 = one pass in 24 seconds).
+  function truckBackground(me) {
+    if (!me.block.background) return '';
+    var speed = Math.min(
+      Math.max(parseFloat(me.block.bgspeed) || 100, 20),
+      300
+    );
+    var secs = Math.round((24 * 100) / speed);
+    return (
+      '<span class="trashcard-bg" aria-hidden="true"><span class="trashcard-road"></span>' +
+      '<svg class="trashcard-truck" style="animation-duration:' +
+      secs +
+      's" viewBox="-80 -60 160 70" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">' +
+      '<path d="M-70 -50h86v44h-86zM16 -40h28l14 18v16H16z"/><rect x="24" y="-34" width="18" height="12"/>' +
+      '<circle cx="-42" cy="-4" r="10"/><circle cx="40" cy="-4" r="10"/></svg></span>'
+    );
   }
 
   function daysAheadMax(me) {
@@ -894,10 +914,7 @@ SENSOR_LOCATIONS_TO_URL = {
         state === 'emptied'
           ? checkSvg()
           : state === 'tomorrow'
-            ? arrowSvg() +
-              '<span>' +
-              esc(garbageText('put_out', 'Put out')) +
-              '</span>'
+            ? '<span>' + esc(garbageText('put_out', 'Put out')) + '</span>'
             : '';
       return (
         '<div class="trashcard-row ' +
@@ -905,9 +922,6 @@ SENSOR_LOCATIONS_TO_URL = {
         '" style="--trash-color:' +
         accent +
         '">' +
-        '<svg class="trashcard-swoosh" viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C70 12 130 58 220 34S320 20 360 28" fill="none" stroke="' +
-        accent +
-        '" stroke-width="2" opacity=".45"/></svg>' +
         klikoSvg(binRgb, el.garbageType, state, nextSvgId()) +
         '<span class="trashcard-text"><span class="trashcard-line"><span class="trashcard-when">' +
         esc(label) +
@@ -916,13 +930,21 @@ SENSOR_LOCATIONS_TO_URL = {
         '</span><span class="trashtype">' +
         esc(item.trashType) +
         '</span></span>' +
-        (second ? '<span class="trashcard-second">' + second + '</span>' : '') +
+        (second
+          ? '<span class="trashcard-second ' +
+            (state === 'tomorrow' ? 'trashcard-right' : '') +
+            '">' +
+            second +
+            '</span>'
+          : '') +
         '</span></div>'
       );
     });
     me.trashToday = state !== 'tomorrow' && daysAhead === 0;
     me.trashTomorrow = daysAhead > 0;
-    $divState.html('<div class="trashcard">' + rows.join('') + '</div>');
+    $divState.html(
+      '<div class="trashcard">' + truckBackground(me) + rows.join('') + '</div>'
+    );
     $trash
       .toggleClass('trashtoday', me.trashToday)
       .toggleClass('trashtomorrow', me.trashTomorrow);

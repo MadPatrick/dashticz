@@ -8358,15 +8358,6 @@ canvas {
   border-radius: 12px;
   padding: 2px 6px;
 }
-.trashcard-swoosh {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 34%;
-  pointer-events: none;
-}
 .trashcard-kliko {
   position: relative;
   width: 44px;
@@ -8462,10 +8453,7 @@ canvas {
   width: clamp(24px, 20cqh, 40px);
   height: clamp(24px, 20cqh, 40px);
 }
-.trash.trash-card .trashcard-swoosh {
-  height: 45%;
-}
-.trash.trash-card .trashcard-text {
+.trash.trash-card .trash.trash-card .trashcard-text {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -8490,6 +8478,46 @@ canvas {
 .trash.trash-card .dt_content {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
+}
+
+.trashcard-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.trashcard-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.12);
+}
+.trashcard-truck {
+  position: absolute;
+  left: 0;
+  bottom: calc(14% + 4px);
+  width: clamp(110px, 38cqh, 190px);
+  height: auto;
+  opacity: 0.22;
+  animation: trashcard-drive 24s linear infinite;
+}
+.trashcard-row {
+  z-index: 1;
+}
+@keyframes trashcard-drive {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(105cqw);
+  }
+}
+.trash.trash-card .trashcard-text {
+  flex: 1 1 auto;
+}
+.trash.trash-card .trashcard-right {
+  margin-left: auto;
 }
 /*end garbage layout 2*/
 

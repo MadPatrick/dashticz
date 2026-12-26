@@ -25,13 +25,15 @@ test('Garbage layout 2 setting is saved and rendered as a card', () => {
   );
   const editor = read('js/widgeteditor.js');
   assert.match(editor, /garbage_layout: _s\('garbage_layout', '1'\)/);
-  assert.match(editor, /'garbage_pickuptime',\n\s*\]/);
+  assert.match(editor, /'garbage_bgspeed',\n\s*\]/);
   const garbage = read('js/components/garbage.js');
   assert.match(
     garbage,
     /glayout: parseInt\(settings\['garbage_layout'\], 10\)/
   );
   assert.match(garbage, /daysahead: parseInt\(settings\['garbage_daysahead'\]/);
+  assert.match(garbage, /function truckBackground\(me\)/);
+  assert.match(read('js/savewidgets.php'), /'garbage_bgspeed'\s*=>\s*'number'/);
   assert.match(garbage, /function renderCard\(me\)/);
   assert.match(css + read('css/creative.css'), /\.trashcard-kliko/);
 });

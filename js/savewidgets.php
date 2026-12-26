@@ -78,6 +78,8 @@ $allowedSettings = [
     'garbage_switchtime'     => 'string',
     'garbage_daysahead'      => 'number',
     'garbage_pickuptime'     => 'string',
+    'garbage_background'     => 'bool',
+    'garbage_bgspeed'        => 'number',
     // sonarr
     'sonarr_url'             => 'string',
     'sonarr_apikey'          => 'string',
