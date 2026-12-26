@@ -653,16 +653,15 @@ var DT_weatherinfo = (function () {
     snow: drawSnow,
   };
 
-  // The raw Buienradar value (mm/h = 10^((raw - 109) / 32)) at which the wave
-  // is full height: 20 mm/h.
-  var WAVE_FULL_RAW = 109 + 32 * Math.log10(20);
+  // The wave is full height at this rain intensity in mm/h; below that the
+  // height grows linearly with the rain intensity.
+  var WAVE_FULL_MM = 20;
 
-  // Height of the wave (0-1) for a raw Buienradar value: light rain (0.1 mm/h)
-  // stays at the bottom of the tile, 20 mm/h and more runs behind the text.
+  // Height of the wave (0-1) for a raw Buienradar value (mm/h = 10^((raw -
+  // 109) / 32)). Light rain stays a low wave at the bottom of the tile.
   function waveHeight(raw) {
-    return raw > 0
-      ? Math.max(0.05, Math.min(1, (raw - 60) / (WAVE_FULL_RAW - 60)))
-      : 0;
+    var mm = raw > 0 ? Math.pow(10, (raw - 109) / 32) : 0;
+    return raw > 0 ? Math.max(0.05, Math.min(1, mm / WAVE_FULL_MM)) : 0;
   }
 
   // The wave is drawn at 60% of its full height.

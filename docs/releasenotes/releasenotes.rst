@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2220 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the height of the rain wave is linear in the rain intensity: full height at 20 mm/h, half height at 10 mm/h.
+
 v4.2219 (26-12-2026)
 ----------------------
 
