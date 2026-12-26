@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2192 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the tile is filled by the card (bigger bin and text), the bin has exactly the color of the waste type, and the colored glow is gone.
+
 v4.2191 (26-12-2026)
 ----------------------
 

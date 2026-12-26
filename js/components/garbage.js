@@ -681,6 +681,12 @@ SENSOR_LOCATIONS_TO_URL = {
     return { h: 16, m: 0 };
   }
 
+  // Unique ids for the SVG gradients, so tiles on one page never share them.
+  function nextSvgId() {
+    nextSvgId.n = (nextSvgId.n || 0) + 1;
+    return nextSvgId.n;
+  }
+
   function esc(text) {
     return $('<div>').text(text).html();
   }
@@ -823,7 +829,7 @@ SENSOR_LOCATIONS_TO_URL = {
     var sw = parseSwitchTime(me.block.switchtime);
     var pu = parseSwitchTime(me.block.pickuptime || '12:00');
     var $divState = me.$mountPoint.find('.state');
-    var $trash = $(me.mountPoint + ' .trash');
+    var $trash = $(me.mountPoint + ' .trash').addClass('trash-card');
     var focus = null;
 
     me.trashToday = false;
@@ -869,8 +875,9 @@ SENSOR_LOCATIONS_TO_URL = {
     var sameDay = dates.filter(function (d) {
       return d.date.isSame(focus.date, 'day');
     });
-    var rows = sameDay.map(function (el, idx) {
+    var rows = sameDay.map(function (el) {
       var item = mapReturnDates(me, el, true);
+      var binRgb = parseHex(me.block.garbage[el.garbageType].code);
       var rgb = visibleColor(me.block.garbage[el.garbageType].code);
       var accent = 'rgb(' + rgb.join(',') + ')';
       var label =
@@ -895,13 +902,11 @@ SENSOR_LOCATIONS_TO_URL = {
         state +
         '" style="--trash-color:' +
         accent +
-        ';--trash-glow:rgba(' +
-        rgb.join(',') +
-        ',.16)">' +
+        '">' +
         '<svg class="trashcard-swoosh" viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C70 12 130 58 220 34S320 20 360 28" fill="none" stroke="' +
         accent +
         '" stroke-width="2" opacity=".45"/></svg>' +
-        klikoSvg(rgb, el.garbageType, state, idx) +
+        klikoSvg(binRgb, el.garbageType, state, nextSvgId()) +
         '<span class="trashcard-text"><span class="trashcard-line"><span class="trashcard-when">' +
         esc(label) +
         '</span><span class="trashsep">' +
