@@ -11282,6 +11282,9 @@ canvas {
   /* No bars: an empty first line, so the status stays on the second line,
      level with the wind. */
   padding-top: 1.3em;
+  /* Without bars the width follows the text, so the full rain text shows
+     (the 17em basis only suits the timeline). */
+  flex: 0 1 auto;
 }
 
 .weatherinfo-dry {

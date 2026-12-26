@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2216 (26-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Weather Info: the full rain text (for example 'rain expected at ...') is no longer cut off with an ellipsis when the tile has room; the rain block now follows the text width when there are no bars.
+
 v4.2215 (26-12-2026)
 ----------------------
 
