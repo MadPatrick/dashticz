@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2204 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 1: the bin icon is now the same 3D bin as in layout 2, in the color of the first pickup (grey when Use icon colors is off). The Bin scale setting still works.
+
 v4.2203 (26-12-2026)
 ----------------------
 

@@ -775,7 +775,7 @@ SENSOR_LOCATIONS_TO_URL = {
     var lidLight = shade(rgb, 0.18);
     var lid = state === 'emptied' ? '<g transform="rotate(-32 8 17)">' : '<g>';
     return (
-      '<svg class="trashcard-kliko ' +
+      '<svg xmlns="http://www.w3.org/2000/svg" class="trashcard-kliko ' +
       state +
       '" viewBox="' +
       (state === 'emptied' ? '-4 -8 76 98' : '2 4 60 86') +
@@ -844,6 +844,15 @@ SENSOR_LOCATIONS_TO_URL = {
 
   function daysAheadMax(me) {
     return Math.min(Math.max(parseInt(me.block.daysahead, 10) || 1, 1), 14);
+  }
+
+  // The bin as an image, so the existing icon column and the Bin scale
+  // setting keep working in layout 1.
+  function klikoUri(rgb, type) {
+    return (
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(klikoSvg(rgb, type, 'tomorrow', 0))
+    );
   }
 
   function atTime(day, t) {
@@ -970,13 +979,15 @@ SENSOR_LOCATIONS_TO_URL = {
       return renderCard(me);
     }
 
-    if (me.block.icon_use_colors) {
-      $divImg
-        .attr('src', me.block.garbage[returnDates[0].garbageType]['icon'])
-        .css('opacity', '0.7');
-    } else {
-      $divImg.css('opacity', '1');
-    }
+    // Same 3D bin as layout 2, in the color of the first pickup (grey when
+    // Use icon colors is off).
+    var firstType = returnDates[0].garbageType;
+    var binColor = me.block.icon_use_colors
+      ? me.block.garbage[firstType].code
+      : '#8a8f98';
+    $divImg
+      .attr('src', klikoUri(parseHex(binColor), firstType))
+      .css('opacity', '1');
 
     var templateName = 'garbage_' + me.block.layout;
 

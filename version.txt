@@ -1,4 +1,4 @@
 {
-    "version": "4.2203",
-    "last_changes": "Garbage widget layout 2: the pulse of the arrow is twice as slow."
+    "version": "4.2204",
+    "last_changes": "Garbage widget layout 1: the bin icon is now the same 3D bin as in layout 2, in the color of the first pickup (grey when Use icon colors is off). The Bin scale setting still works."
 }

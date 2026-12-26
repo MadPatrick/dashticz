@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2204": "Garbage widget layout 1: the bin icon is now the same 3D bin as in layout 2, in the color of the first pickup (grey when Use icon colors is off). The Bin scale setting still works.",
     "4.2203": "Garbage widget layout 2: the pulse of the arrow is twice as slow.",
     "4.2202": "Garbage widget layout 2: a little room at the right edge, so the pulse rings of the arrow are not cut off.",
     "4.2201": "Garbage widget layout 2: the pulse of the arrow on the day before is much clearer: two rings and a beating circle.",
