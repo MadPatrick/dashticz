@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2199": "Garbage widget layout 2: the dotted road line now runs right under the wheels of the bin, so the bin and the truck stand on it.",
     "4.2198": "Garbage widget layout 2: the check mark and a new still arrow to the right (replacing the Put out text) are aligned to the right of the tile.",
     "4.2197": "Garbage widget layout 2: all text on one line (Tomorrow : GFT and Put out), with a size that follows the room next to the bin.",
     "4.2196": "Garbage widget layout 2: moving background with a garbage truck that slowly drives by (settings: Layout 2: moving background and background speed), the wavy line and the exclamation icon are gone, and the Put out text is aligned to the right.",

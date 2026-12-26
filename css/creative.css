@@ -8490,13 +8490,13 @@ canvas {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 14%;
+  bottom: 3%;
   border-top: 2px dashed rgba(255, 255, 255, 0.12);
 }
 .trashcard-truck {
   position: absolute;
   left: 0;
-  bottom: calc(14% + 4px);
+  bottom: calc(3% - 4px);
   width: clamp(110px, 38cqh, 190px);
   height: auto;
   opacity: 0.22;

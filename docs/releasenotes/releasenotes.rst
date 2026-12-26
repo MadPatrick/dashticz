@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2199 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the dotted road line now runs right under the wheels of the bin, so the bin and the truck stand on it.
+
 v4.2198 (26-12-2026)
 ----------------------
 
