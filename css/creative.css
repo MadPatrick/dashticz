@@ -8359,11 +8359,25 @@ canvas {
   margin-bottom: 2px;
   line-height: 1.1;
 }
-.dt-grid-layout:not(.dt-grid-mobile-stack)
-  > .dt-grid-item
-  > .trash.trash-cols
-  .dt_state {
-  min-height: 0;
+/* Equal space around the panels in every theme. */
+.dt_block.trash.trash-cols {
+  padding: 6px !important;
+}
+/* A grid cell sets the height itself. Only when the cells are stacked on a
+   phone (.dt-grid-mobile-stack is always set, the stacking is not) the
+   minimum height is needed. */
+@media (min-width: 768px) {
+  .dt-grid-item > .trash.trash-cols .dt_state {
+    min-height: 0;
+  }
+}
+@media (max-width: 767.98px) {
+  .dt-grid-layout:not(.dt-grid-mobile-stack)
+    > .dt-grid-item
+    > .trash.trash-cols
+    .dt_state {
+    min-height: 0;
+  }
 }
 .trash.trash-cols .state {
   float: none;
@@ -8388,7 +8402,7 @@ canvas {
   align-items: center;
   min-width: 0;
   height: 100%;
-  padding: 3cqh 4px;
+  padding: 5cqh 4px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
 }
@@ -8397,7 +8411,7 @@ canvas {
   flex: none;
   max-width: 100%;
   overflow: hidden;
-  font-size: clamp(9px, min(19cqh, 16cqw), 34px);
+  font-size: clamp(9px, min(17cqh, 16cqw), 34px);
   line-height: 1.2;
   text-align: center !important;
   text-overflow: ellipsis;

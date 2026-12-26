@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2209 (26-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Garbage widget layout 1: the panels no longer run past the bottom of the tile on screens with the stacked mobile layout, and there is equal space around them and more room around the text.
+
 v4.2208 (26-12-2026)
 ----------------------
 
