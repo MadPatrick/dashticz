@@ -1,4 +1,4 @@
 {
-    "version": "4.2188",
-    "last_changes": "Garbage widget: new layout 2 shows only the next container as a card with a graphic bin in the color of the waste type. It shows tomorrow's container from 16:00 the day before until 16:00 on the collection day, after that the next pickup in a quiet style. The switch time is a setting (Layout and Layout 2: switch time in the Garbage widget settings)."
+    "version": "4.2189",
+    "last_changes": "Garbage widget layout 2: outside the window the tile stays empty (no next pickup is shown any more)."
 }

@@ -670,7 +670,8 @@ SENSOR_LOCATIONS_TO_URL = {
   // ---- Layout 2: one card for the next container ----
   // The card shows the container of tomorrow from the switch time (default
   // 16:00) the day before, until the same time on the collection day. After
-  // that time the bin has been emptied and the next pickup is shown quietly.
+  // that time the bin has been emptied and the card stays empty until the
+  // next window opens.
 
   function parseSwitchTime(value) {
     var m = /^(\d{1,2}):(\d{2})$/.exec(String(value || '').trim());
@@ -744,15 +745,27 @@ SENSOR_LOCATIONS_TO_URL = {
     // Inside the window: from switch time the day before until switch time
     // on the collection day.
     var active = !end2.clone().subtract(1, 'days').isAfter(now);
-    var state = !active ? 'idle' : daysAhead === 0 ? 'today' : 'tomorrow';
+    var state = daysAhead === 0 ? 'today' : 'tomorrow';
+    var wait0 = Math.min(nextTick.diff(now) + 1000, 2147000000);
+    if (!active) {
+      // Outside the window the card stays empty until the window opens.
+      $divState.empty();
+      $(me.mountPoint + ' .trash').removeClass('trashtoday trashtomorrow');
+      me.cardTimer = setTimeout(
+        function () {
+          renderCard(me);
+        },
+        Math.max(wait0, 1000)
+      );
+      return;
+    }
 
     var rows = sameDay.map(function (el) {
       var item = mapReturnDates(me, el, true);
       var def = me.block.garbage[el.garbageType];
       var color = def.code || '#43a047';
-      var label = !active
-        ? focus.date.clone().locale(settings['language']).format('dd D MMM')
-        : state === 'today'
+      var label =
+        state === 'today'
           ? language.weekdays.today
           : language.weekdays.tomorrow;
       return (
@@ -771,8 +784,8 @@ SENSOR_LOCATIONS_TO_URL = {
         '</span></span></div>'
       );
     });
-    me.trashToday = active && state === 'today';
-    me.trashTomorrow = active && state === 'tomorrow';
+    me.trashToday = state === 'today';
+    me.trashTomorrow = state === 'tomorrow';
     $divState.html('<div class="trashcard">' + rows.join('') + '</div>');
     $(me.mountPoint + ' .trash')
       .toggleClass('trashtoday', me.trashToday)

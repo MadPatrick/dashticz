@@ -1,6 +1,7 @@
 {
   "changelog": {
-    "4.2188": "Garbage widget: new layout 2 shows only the next container as a card with a graphic bin in the color of the waste type. It shows tomorrow's container from 16:00 the day before until 16:00 on the collection day, after that the next pickup in a quiet style. The switch time is a setting (Layout and Layout 2: switch time in the Garbage widget settings).",
+    "4.2189": "Garbage widget layout 2: outside the window the tile stays empty (no next pickup is shown any more).",
+    "4.2188": "Garbage widget: new layout 2 shows only the next container as a card with a graphic bin in the color of the waste type. It shows tomorrow's container from 16:00 the day before until 16:00 on the collection day, after that the tile stays empty until the next window opens. The switch time is a setting (Layout and Layout 2: switch time in the Garbage widget settings).",
     "4.2187": "LMS widget: choose a moving background for the tile, in both layouts: nine equalizer styles or none. Speed, brightness, number of bars and yellow/red peaks are settings in Device Config. Layout 2 tiles that had the moving background now show the thin lines.",
     "4.2186": "Tablet widget: sparks that fly to the battery ring replace the green wave while the charger is on. The color is still the CSS variable --tablet-charging-color.",
     "4.2185": "Parcel Tracker widget: new setting Vertical (top, middle, bottom) as icon buttons, and the settings are grouped under Accounts, Display and Icons and colors.",
