@@ -1,4 +1,4 @@
 {
-    "version": "4.2186",
-    "last_changes": "Tablet widget: sparks that fly to the battery ring replace the green wave while the charger is on. The color is still the CSS variable --tablet-charging-color."
+    "version": "4.2187",
+    "last_changes": "LMS widget: choose a moving background for the tile, in both layouts: nine equalizer styles or none. Speed, brightness, number of bars and yellow/red peaks are settings in Device Config. Layout 2 tiles that had the moving background now show the thin lines."
 }

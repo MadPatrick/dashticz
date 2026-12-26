@@ -282,7 +282,24 @@ var DashticzDeviceEditor = (function () {
         lms_player_placeholder: 'Test the connection to list players',
         lms_refresh_interval: 'Refresh interval',
         lms_hide_when_off: 'Hide block when player is off',
-        lms_visualizer: 'Moving background (layout 2)',
+        lms_visualizer: 'Moving background',
+        lms_visualizer_none: 'None',
+        lms_visualizer_lines: 'Thin lines',
+        lms_visualizer_led: 'LED equalizer',
+        lms_visualizer_neon: 'Neon bars',
+        lms_visualizer_mirror: 'Mirrored bars',
+        lms_visualizer_dots: 'Dots',
+        lms_visualizer_caps: 'Jumping dashes',
+        lms_visualizer_curve: 'Spectrum line',
+        lms_visualizer_center: 'Bass in the middle',
+        lms_visualizer_waves: 'Waving lines',
+        lms_visualizer_speed: 'Speed (%)',
+        lms_visualizer_speed_help: '10-300. Default: 100. Lower is slower.',
+        lms_visualizer_brightness: 'Brightness (%)',
+        lms_visualizer_brightness_help: '10-100. Default: 35.',
+        lms_visualizer_bars: 'Number of bars',
+        lms_visualizer_bars_help: '12-48. Default: 28. More is finer.',
+        lms_visualizer_colors: 'Green, yellow and red',
         lms_player_controls: 'Player controls',
         lms_layout: 'Layout',
         lms_layout_1: 'Layout 1 (now playing)',
@@ -1392,7 +1409,11 @@ var DashticzDeviceEditor = (function () {
       lmsHideWhenOff:
         kind === 'lms' ? definition.hide_when_off === true : false,
       lmsLayout: kind === 'lms' && Number(definition.layout) === 2 ? 2 : 1,
-      lmsVisualizer: kind === 'lms' && definition.visualizer === true,
+      lmsVisualizer:
+        kind === 'lms' ? _lmsVisualizer(definition.visualizer) : 'none',
+      lmsVisualizerOptions: _lmsVisualizerOptions(
+        kind === 'lms' ? definition : {}
+      ),
       // Title/Artist/Station text style (size/color) - optional per-block
       // overrides for css/creative.css's .lms-title/.lms-artist/.lms-station
       // rules (js/components/lms.js applies them as inline CSS custom
@@ -1713,6 +1734,10 @@ var DashticzDeviceEditor = (function () {
     hide_when_off: true,
     layout: true,
     visualizer: true,
+    visualizer_speed: true,
+    visualizer_brightness: true,
+    visualizer_bars: true,
+    visualizer_colors: true,
     title_size: true,
     title_color: true,
     artist_size: true,
@@ -4990,6 +5015,37 @@ var DashticzDeviceEditor = (function () {
 
   var LMS_REFRESH_OPTIONS = [2, 5, 10, 20, 30, 60];
 
+  // The choices of the moving background, none first (the styles of
+  // js/components/lms.js).
+  var LMS_VISUALIZERS =
+    'none lines led neon mirror dots caps curve center waves'.split(' ');
+
+  // The stored visualizer -> a choice; true is the first version of the
+  // option, which had one style only.
+  function _lmsVisualizer(value) {
+    if (value === true) return 'lines';
+    return LMS_VISUALIZERS.indexOf(value) > 0 ? value : 'none';
+  }
+
+  // The numbers of the moving background: field, block property,
+  // range and default (js/components/lms.js, saveblocks.php).
+  var LMS_VISUALIZER_NUMBERS = [
+    { key: 'speed', min: 10, max: 300, step: 10, def: 100 },
+    { key: 'brightness', min: 10, max: 100, step: 5, def: 35 },
+    { key: 'bars', min: 12, max: 48, step: 1, def: 28 },
+  ];
+
+  // The stored block (or {}) -> the options of the moving background.
+  function _lmsVisualizerOptions(definition) {
+    var options = { colors: definition.visualizer_colors === true };
+    LMS_VISUALIZER_NUMBERS.forEach(function (number) {
+      var value = parseInt(definition['visualizer_' + number.key], 10);
+      options[number.key] =
+        value >= number.min && value <= number.max ? value : number.def;
+    });
+    return options;
+  }
+
   /* Server/Port/Username/Password/Test connection/Player/Refresh interval -
    * shared between the Lyrion Music Server quick-add popup (_showLmsPopup)
    * and the normal Device Config popup's own edit view for an already-saved
@@ -5185,15 +5241,8 @@ var DashticzDeviceEditor = (function () {
       '>' +
       '<span class="form-check-label">' +
       _esc(t.lms_hide_when_off) +
-      '</span></label>' +
-      '<label class="form-check form-switch"><input class="form-check-input de-lms-switch" type="checkbox" id="' +
-      prefix +
-      '-lms-visualizer"' +
-      (values.visualizer ? ' checked' : '') +
-      '>' +
-      '<span class="form-check-label">' +
-      _esc(t.lms_visualizer) +
       '</span></label></div>';
+    html += _lmsVisualizerHtml(prefix, values, t);
     html += '<h6 class="de-section-title">' + _esc(t.lms_text_style) + '</h6>';
     html += '<div class="row g-2 mb-3">';
     [
@@ -5272,9 +5321,97 @@ var DashticzDeviceEditor = (function () {
     return html;
   }
 
+  // The moving background: the choice, and the options that belong to it.
+  function _lmsVisualizerHtml(prefix, values, t) {
+    var options = values.visualizerOptions || _lmsVisualizerOptions({});
+    var html =
+      '<div class="mb-3"><label class="form-label" for="' +
+      prefix +
+      '-lms-visualizer">' +
+      _esc(t.lms_visualizer) +
+      '</label><select class="form-select" id="' +
+      prefix +
+      '-lms-visualizer">';
+    LMS_VISUALIZERS.forEach(function (key) {
+      html +=
+        '<option value="' +
+        key +
+        '"' +
+        (key === _lmsVisualizer(values.visualizer) ? ' selected' : '') +
+        '>' +
+        _esc(t['lms_visualizer_' + key]) +
+        '</option>';
+    });
+    html +=
+      '</select></div><div class="de-lms-visualizer-options">' +
+      '<div class="de-lms-pair mb-3">';
+    LMS_VISUALIZER_NUMBERS.forEach(function (number) {
+      var id = prefix + '-lms-visualizer-' + number.key;
+      html +=
+        '<div><label class="form-label" for="' +
+        id +
+        '">' +
+        _esc(t['lms_visualizer_' + number.key]) +
+        '</label><input type="number" class="form-control" id="' +
+        id +
+        '" min="' +
+        number.min +
+        '" max="' +
+        number.max +
+        '" step="' +
+        number.step +
+        '" value="' +
+        _esc(options[number.key]) +
+        '"><div class="form-text">' +
+        _esc(t['lms_visualizer_' + number.key + '_help']) +
+        '</div></div>';
+    });
+    return (
+      html +
+      '</div><div class="de-lms-switches mb-3"><label class="form-check form-switch">' +
+      '<input class="form-check-input de-lms-switch" type="checkbox" id="' +
+      prefix +
+      '-lms-visualizer-colors"' +
+      (options.colors ? ' checked' : '') +
+      '><span class="form-check-label">' +
+      _esc(t.lms_visualizer_colors) +
+      '</span></label></div></div>'
+    );
+  }
+
+  // The options only matter with a background, the number of bars not for the
+  // waving lines. Hidden fields keep their value.
+  function _toggleLmsVisualizer(prefix, $popup) {
+    var style = $popup.find('#' + prefix + '-lms-visualizer').val();
+    $popup
+      .find('.de-lms-visualizer-options')
+      .toggleClass('d-none', style === 'none');
+    $popup
+      .find('#' + prefix + '-lms-visualizer-bars')
+      .parent()
+      .toggleClass('d-none', style === 'waves');
+  }
+
+  // An empty number is the default, one out of range the nearest allowed.
+  function _readLmsVisualizerOptions(prefix, $popup) {
+    var id = '#' + prefix + '-lms-visualizer-';
+    var options = { colors: $popup.find(id + 'colors').is(':checked') };
+    LMS_VISUALIZER_NUMBERS.forEach(function (number) {
+      var value = parseInt($popup.find(id + number.key).val(), 10);
+      options[number.key] = isNaN(value)
+        ? number.def
+        : Math.max(number.min, Math.min(number.max, value));
+    });
+    return options;
+  }
+
   /* Call once after appending markup built with _lmsFieldsHtml() above. */
   function _wireLmsFields(prefix, $popup) {
     var t = _translations();
+    $popup.on('change', '#' + prefix + '-lms-visualizer', function () {
+      _toggleLmsVisualizer(prefix, $popup);
+    });
+    _toggleLmsVisualizer(prefix, $popup);
     $popup.on('input change', 'input[data-lms-unset]', function () {
       $(this).removeAttr('data-lms-unset');
     });
@@ -5402,7 +5539,10 @@ var DashticzDeviceEditor = (function () {
         parseInt($popup.find('#' + prefix + '-lms-layout').val(), 10) === 2
           ? 2
           : 1,
-      visualizer: $popup.find('#' + prefix + '-lms-visualizer').is(':checked'),
+      visualizer: _lmsVisualizer(
+        $popup.find('#' + prefix + '-lms-visualizer').val()
+      ),
+      visualizerOptions: _readLmsVisualizerOptions(prefix, $popup),
       hideWhenOff: $popup
         .find('#' + prefix + '-lms-hide-when-off')
         .is(':checked'),
@@ -5544,6 +5684,7 @@ var DashticzDeviceEditor = (function () {
         lmsHideWhenOff: lms.hideWhenOff,
         lmsLayout: lms.layout,
         lmsVisualizer: lms.visualizer,
+        lmsVisualizerOptions: lms.visualizerOptions,
         lmsTitleSize: lms.titleSize,
         lmsTitleColor: lms.titleColor,
         lmsArtistSize: lms.artistSize,
@@ -12218,6 +12359,7 @@ var DashticzDeviceEditor = (function () {
         hideWhenOff: special.lmsHideWhenOff,
         layout: special.lmsLayout,
         visualizer: special.lmsVisualizer,
+        visualizerOptions: special.lmsVisualizerOptions,
         titleSize: special.lmsTitleSize,
         titleColor: special.lmsTitleColor,
         artistSize: special.lmsArtistSize,
@@ -13547,6 +13689,7 @@ var DashticzDeviceEditor = (function () {
           special.lmsHideWhenOff = pendingLms.hideWhenOff;
           special.lmsLayout = pendingLms.layout;
           special.lmsVisualizer = pendingLms.visualizer;
+          special.lmsVisualizerOptions = pendingLms.visualizerOptions;
           special.lmsTitleSize = pendingLms.titleSize;
           special.lmsTitleColor = pendingLms.titleColor;
           special.lmsArtistSize = pendingLms.artistSize;
@@ -14744,7 +14887,12 @@ var DashticzDeviceEditor = (function () {
           specialEntry.refresh = special.lmsRefresh;
           specialEntry.hide_when_off = special.lmsHideWhenOff === true;
           specialEntry.layout = special.lmsLayout === 2 ? 2 : 1;
-          specialEntry.visualizer = special.lmsVisualizer === true;
+          specialEntry.visualizer = _lmsVisualizer(special.lmsVisualizer);
+          var visualizerOptions = special.lmsVisualizerOptions || {};
+          specialEntry.visualizer_speed = visualizerOptions.speed;
+          specialEntry.visualizer_brightness = visualizerOptions.brightness;
+          specialEntry.visualizer_bars = visualizerOptions.bars;
+          specialEntry.visualizer_colors = visualizerOptions.colors === true;
           specialEntry.title_size = special.lmsTitleSize;
           specialEntry.title_color = special.lmsTitleColor;
           specialEntry.artist_size = special.lmsArtistSize;

@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2187 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget: choose a moving background for the tile, in both layouts: nine equalizer styles or none. Speed, brightness, number of bars and yellow/red peaks are settings in Device Config. Layout 2 tiles that had the moving background now show the thin lines.
+
 v4.2186 (25-12-2026)
 ----------------------
 

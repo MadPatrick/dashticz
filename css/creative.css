@@ -14,7 +14,7 @@
   --main-border-width: 1px;
   /* The vertical divider line inside tiles (thermostat, Husqvarna, ...) */
   --divider-color: #4b5873;
-  /* The moving lines behind the LMS widget (layout 2) */
+  /* The equalizer behind the LMS widget */
   --lms-visualizer-color: #2ecc71;
   /* The moving sparks behind the Tablet widget while it is charging */
   --tablet-charging-color: #2ecc71;

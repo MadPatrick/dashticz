@@ -158,7 +158,7 @@
   height: 100%;
   border-radius: inherit;
   color: var(--lms-visualizer-color, #2ecc71);
-  opacity: 0.8;
+  opacity: 0.35;
   pointer-events: none;
 }
 

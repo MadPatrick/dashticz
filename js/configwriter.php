@@ -2032,7 +2032,14 @@ function configwriter_special_block_props($block)
             $props['layout'] = 2;
         }
         if (!empty($block['lms_visualizer'])) {
-            $props['visualizer'] = true;
+            $props['visualizer'] = $block['lms_visualizer'];
+        }
+        // Only the values that differ from the default (see saveblocks.php).
+        foreach (
+            isset($block['lms_visualizer_options']) ? $block['lms_visualizer_options'] : []
+            as $option => $value
+        ) {
+            $props[$option] = $value;
         }
         // Title/Artist/Station text style: optional overrides, omitted when
         // never set (js/deviceeditor.js's saveblocks.php validation already
