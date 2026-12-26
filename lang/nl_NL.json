@@ -47,6 +47,8 @@
     "temperature": "Temperatuur"
   },
   "garbage": {
+    "put_out": "Wegzetten",
+    "emptied": "Geleegd",
     "no_data": "Geen ophaalgegevens gevonden",
     "provider_not_found": "Afvaldienst niet gevonden",
     "load_error": "Fout bij het laden van afvalgegevens",
@@ -1215,6 +1217,8 @@
       "garbage_switchtime_help": "Layout 2 toont de volgende container vanaf dit tijdstip de dag ervoor tot dit tijdstip op de ophaaldag (UU:MM). Standaard: 16:00.",
       "garbage_daysahead": "Layout 2: dagen vooruit",
       "garbage_daysahead_help": "Layout 2 toont de container zoveel dagen voor de ophaaldag, vanaf de omschakeltijd. Standaard: 1 (morgen en vandaag).",
+      "garbage_pickuptime": "Layout 2: ophaaltijd",
+      "garbage_pickuptime_help": "Vanaf dit tijdstip op de ophaaldag is de kliko geleegd en toont de kaart een vinkje (UU:MM). Standaard: 12:00.",
       "garbage_use_cors_prefix": "CORS-prefix gebruiken",
       "garbage_use_names": "Aangepaste namen",
       "garbage_use_prefix_help": "De CORS-prefix kan soms fouten veroorzaken.",

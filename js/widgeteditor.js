@@ -1111,6 +1111,7 @@ var DashticzWidgetEditor = (function () {
         garbage_layout: _s('garbage_layout', '1'),
         garbage_switchtime: _s('garbage_switchtime', '16:00'),
         garbage_daysahead: _s('garbage_daysahead', '1'),
+        garbage_pickuptime: _s('garbage_pickuptime', '12:00'),
       },
       sonarr: {
         sonarr_url: _s('sonarr_url'),
@@ -4239,6 +4240,15 @@ var DashticzWidgetEditor = (function () {
         lg.garbage_daysahead_help ||
           'Layout 2 shows the container this many days before the collection day, from the switch time. Default: 1 (tomorrow and today).'
       );
+      fields += _cfgField(
+        'garbage_pickuptime',
+        lg.garbage_pickuptime || 'Layout 2: collection time',
+        'text',
+        gcfg.garbage_pickuptime,
+        null,
+        lg.garbage_pickuptime_help ||
+          'From this time on the collection day the bin counts as emptied and the card shows a check mark (HH:MM). Default: 12:00.'
+      );
       fields += '</div>';
       fields += _cfgHeading(_t('ical_google', 'iCal / Google'));
       fields += '<div class="we-cfg-cols">';
@@ -6370,6 +6380,7 @@ var DashticzWidgetEditor = (function () {
         'garbage_layout',
         'garbage_switchtime',
         'garbage_daysahead',
+        'garbage_pickuptime',
       ],
       sonarr: ['sonarr_url', 'sonarr_apikey', 'sonarr_maxitems'],
       postnl: [

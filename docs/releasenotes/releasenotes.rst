@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2191 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: new look with a 3D bin in the color of the waste type (leaf for GFT, recycling sign for the rest), an arrow and Put out the day before, and a check mark and Emptied after the collection time. New setting Layout 2: collection time (default 12:00).
+
 v4.2190 (26-12-2026)
 ----------------------
 

@@ -8341,53 +8341,93 @@ canvas {
   text-align: right;
 }
 /*end garbage*/
-/*garbage layout 2: card with a graphic bin*/
+/*garbage layout 2: card with a 3D bin*/
 .trashcard {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   justify-content: center;
-  min-height: 56px;
+  min-height: 64px;
 }
 .trashcard-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  border-radius: 12px;
+  background: radial-gradient(
+    circle at 12% 60%,
+    var(--trash-glow),
+    transparent 62%
+  );
+  padding: 2px 6px;
+}
+.trashcard-swoosh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 34%;
+  pointer-events: none;
 }
 .trashcard-kliko {
-  width: 34px;
-  height: 42px;
+  position: relative;
+  width: 44px;
+  height: 58px;
   flex: none;
-  filter: drop-shadow(
-    0 0 6px color-mix(in srgb, var(--trash-color) 55%, transparent)
-  );
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
 }
 .trashcard-text {
-  font-size: calc(var(--font-small) + 2px);
-  font-weight: 600;
-  line-height: 1.2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.15;
 }
-.trashcard-row.idle {
-  opacity: 0.55;
+.trashcard-line {
+  font-size: calc(var(--font-small) + 4px);
+  font-weight: 500;
 }
-.trashcard-row.idle .trashcard-kliko {
-  filter: none;
+.trashcard-type,
+.trashcard .trashtype {
+  color: var(--trash-color);
+  font-weight: 800;
 }
-.trashcard-row.idle .trashcard-text {
-  font-weight: 400;
+.trashcard-second {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: calc(var(--font-small) - 1px);
+  color: var(--trash-color);
+}
+.trashcard-arrow {
+  width: 30px;
+  height: 20px;
+}
+.trashcard-check {
+  width: 24px;
+  height: 24px;
+  color: var(--trash-color);
 }
 .trashcard-row.today .trashcard-kliko {
-  animation: trashcard-bob 1.6s ease-in-out infinite;
+  animation: trashcard-bob 1.8s ease-in-out infinite;
 }
-.trashcard-row.today .trashcard-when {
-  color: #ef5350;
+.trashcard-row.tomorrow .trashcard-arrow {
+  animation: trashcard-nudge 1.6s ease-in-out infinite;
 }
-.trashcard-row.tomorrow .trashcard-when {
-  color: #f5a623;
+.trashcard-row.emptied .trashcard-kliko {
+  opacity: 0.9;
 }
 @keyframes trashcard-bob {
   50% {
     transform: translateY(-3px);
+  }
+}
+@keyframes trashcard-nudge {
+  50% {
+    transform: translateX(4px);
   }
 }
 /*end garbage layout 2*/

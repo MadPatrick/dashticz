@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2191": "Garbage widget layout 2: new look with a 3D bin in the color of the waste type (leaf for GFT, recycling sign for the rest), an arrow and Put out the day before, and a check mark and Emptied after the collection time. New setting Layout 2: collection time (default 12:00).",
     "4.2190": "Garbage widget layout 2: new setting Days ahead to show the container more than one day before the collection day (default 1). Days further away show the weekday name.",
     "4.2189": "Garbage widget layout 2: outside the window the tile stays empty (no next pickup is shown any more).",
     "4.2188": "Garbage widget: new layout 2 shows only the next container as a card with a graphic bin in the color of the waste type. It shows tomorrow's container from 16:00 the day before until 16:00 on the collection day, after that the tile stays empty until the next window opens. The switch time is a setting (Layout and Layout 2: switch time in the Garbage widget settings).",

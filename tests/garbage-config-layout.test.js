@@ -25,7 +25,7 @@ test('Garbage layout 2 setting is saved and rendered as a card', () => {
   );
   const editor = read('js/widgeteditor.js');
   assert.match(editor, /garbage_layout: _s\('garbage_layout', '1'\)/);
-  assert.match(editor, /'garbage_daysahead',\n\s*\]/);
+  assert.match(editor, /'garbage_pickuptime',\n\s*\]/);
   const garbage = read('js/components/garbage.js');
   assert.match(
     garbage,

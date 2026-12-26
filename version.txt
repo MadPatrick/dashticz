@@ -1,4 +1,4 @@
 {
-    "version": "4.2190",
-    "last_changes": "Garbage widget layout 2: new setting Days ahead to show the container more than one day before the collection day (default 1). Days further away show the weekday name."
+    "version": "4.2191",
+    "last_changes": "Garbage widget layout 2: new look with a 3D bin in the color of the waste type (leaf for GFT, recycling sign for the rest), an arrow and Put out the day before, and a check mark and Emptied after the collection time. New setting Layout 2: collection time (default 12:00)."
 }
