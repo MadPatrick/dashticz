@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2194 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: bigger bin and text limits, so the card also fills larger tiles such as 8x5.
+
 v4.2193 (26-12-2026)
 ----------------------
 

@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2194": "Garbage widget layout 2: bigger bin and text limits, so the card also fills larger tiles such as 8x5.",
     "4.2193": "Garbage widget layout 2: the line (Tomorrow : GFT) and the status (Put out or the check mark) now sit next to each other, so the text can be bigger. The status moves below only when the tile is too narrow.",
     "4.2192": "Garbage widget layout 2: the tile is filled by the card (bigger bin and text), the bin has exactly the color of the waste type, and the colored glow is gone.",
     "4.2191": "Garbage widget layout 2: new look with a 3D bin in the color of the waste type (leaf for GFT, recycling sign for the rest), an arrow and Put out the day before, and a check mark and Emptied after the collection time. New setting Layout 2: collection time (default 12:00).",

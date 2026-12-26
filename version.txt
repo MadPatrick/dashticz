@@ -1,4 +1,4 @@
 {
-    "version": "4.2193",
-    "last_changes": "Garbage widget layout 2: the line (Tomorrow : GFT) and the status (Put out or the check mark) now sit next to each other, so the text can be bigger. The status moves below only when the tile is too narrow."
+    "version": "4.2194",
+    "last_changes": "Garbage widget layout 2: bigger bin and text limits, so the card also fills larger tiles such as 8x5."
 }
