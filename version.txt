@@ -1,4 +1,4 @@
 {
-    "version": "4.2207",
-    "last_changes": "Garbage widget layout 1: the bins and the text scale with the tile, so they also fit a low tile, and each pickup has its own borderless panel. The theme offset and a Bin scale above 100% no longer push the bins over the text."
+    "version": "4.2208",
+    "last_changes": "Garbage widget: the bin next to the text is visible again for blocks that use the older templates (block option layout 0 or 2)."
 }

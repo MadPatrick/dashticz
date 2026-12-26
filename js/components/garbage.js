@@ -1000,6 +1000,25 @@ SENSOR_LOCATIONS_TO_URL = {
       parseInt(me.block.layout, 10) === 1
     );
 
+    // The other templates (block option layout 0 and 2) keep one bin next to
+    // the text, in the color of the first pickup (grey when Use icon colors
+    // is off).
+    var firstType = returnDates[0].garbageType;
+    $div
+      .find('.col-icon img.trashcan')
+      .attr(
+        'src',
+        klikoUri(
+          parseHex(
+            me.block.icon_use_colors
+              ? me.block.garbage[firstType].code
+              : '#8a8f98'
+          ),
+          firstType
+        )
+      )
+      .css('opacity', '1');
+
     var templateName = 'garbage_' + me.block.layout;
 
     return templateEngine.load(templateName).then(function (template) {

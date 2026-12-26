@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2208 (26-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Garbage widget: the bin next to the text is visible again for blocks that use the older templates (block option layout 0 or 2).
+
 v4.2207 (26-12-2026)
 ----------------------
 
