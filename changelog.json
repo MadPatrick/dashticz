@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2203": "Garbage widget layout 2: the pulse of the arrow is twice as slow.",
     "4.2202": "Garbage widget layout 2: a little room at the right edge, so the pulse rings of the arrow are not cut off.",
     "4.2201": "Garbage widget layout 2: the pulse of the arrow on the day before is much clearer: two rings and a beating circle.",
     "4.2200": "Garbage widget layout 2: the arrow on the day before is an arrow in a circle with a soft ring that pulses.",

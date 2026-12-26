@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2203 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the pulse of the arrow is twice as slow.
+
 v4.2202 (26-12-2026)
 ----------------------
 

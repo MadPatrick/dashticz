@@ -8559,13 +8559,13 @@ canvas {
   transform-origin: center;
 }
 .trashcard-ring {
-  animation: trashcard-ring 1.6s ease-out infinite;
+  animation: trashcard-ring 3.2s ease-out infinite;
 }
 .trashcard-ring2 {
-  animation-delay: 0.8s;
+  animation-delay: 1.6s;
 }
 .trashcard-dot {
-  animation: trashcard-dot 1.6s ease-in-out infinite;
+  animation: trashcard-dot 3.2s ease-in-out infinite;
 }
 @keyframes trashcard-ring {
   from {

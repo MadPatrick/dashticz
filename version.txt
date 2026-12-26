@@ -1,4 +1,4 @@
 {
-    "version": "4.2202",
-    "last_changes": "Garbage widget layout 2: a little room at the right edge, so the pulse rings of the arrow are not cut off."
+    "version": "4.2203",
+    "last_changes": "Garbage widget layout 2: the pulse of the arrow is twice as slow."
 }
