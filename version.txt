@@ -1,4 +1,4 @@
 {
-    "version": "4.2186",
-    "last_changes": "Tablet widget: sparks that fly to the battery ring replace the green wave while the charger is on. The color is still the CSS variable --tablet-charging-color."
+    "version": "4.2222",
+    "last_changes": "Dependencies: updated @babel/core, @playwright/test, globals, sass-loader and webpack (minor and patch updates)."
 }

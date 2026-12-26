@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2222 (26-12-2026)
+----------------------
+
+* **Code**
+
+  * Dependencies: updated @babel/core, @playwright/test, globals, sass-loader and webpack (minor and patch updates).
+
 v4.2186 (25-12-2026)
 ----------------------
 
