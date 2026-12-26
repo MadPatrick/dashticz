@@ -658,6 +658,15 @@ SENSOR_LOCATIONS_TO_URL = {
             ? garbage.summary.charAt(0).toUpperCase() + garbage.summary.slice(1)
             : name),
       color: styles.length ? ' style="' + styles.join(';') + '"' : '',
+      // Calendar block of layout 1: day number, short month and the color of
+      // the waste type (neutral when Use colors is off).
+      dayNum: localizedDate.format('D'),
+      monthShort: localizedDate.format('MMM').replace('.', ''),
+      accent: me.block.use_colors
+        ? 'rgb(' +
+          visibleColor(me.block.garbage[garbage.garbageType].code).join(',') +
+          ')'
+        : '#8a96a5',
     };
     if (garbage.date.isSame(moment(), 'day')) {
       result.trashDate = language.weekdays.today;

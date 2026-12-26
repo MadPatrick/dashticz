@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2205 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 1: each pickup is a calendar block (day and month in the color of the waste type) with the type and the day to the right, next to the 3D bin.
+
 v4.2204 (26-12-2026)
 ----------------------
 
