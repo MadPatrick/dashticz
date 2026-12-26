@@ -1,4 +1,4 @@
 {
-    "version": "4.2214",
-    "last_changes": "Compact Selector Switch (Modern Dark): a Style setting for two to four levels: buttons, a sliding switch, or buttons with a picture of the roller shutter in that position."
+    "version": "4.2215",
+    "last_changes": "Compact Selector Switch (Modern Dark): a Layout setting for two to four levels, replacing Style: 1 = a picture of the roller shutter per level (icon off by default), 2 = sliding switch, 3 = one bar with the state as a pill, 4 = roller shutter as moving background, or separate buttons."
 }

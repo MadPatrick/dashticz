@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2215": "Compact Selector Switch (Modern Dark): a Layout setting for two to four levels, replacing Style: 1 = a picture of the roller shutter per level (icon off by default), 2 = sliding switch, 3 = one bar with the state as a pill, 4 = roller shutter as moving background, or separate buttons.",
     "4.2214": "Compact Selector Switch (Modern Dark): a Style setting for two to four levels: buttons, a sliding switch, or buttons with a picture of the roller shutter in that position.",
     "4.2213": "Compact Selector Switch (Modern Dark): two to four levels, such as Open/Half/Dicht of a roller shutter, are one switch over the full width of the tile, with a knob that slides to the chosen level.",
     "4.2212": "LMS widget layout 2: larger ON/OFF pill, and the title and artist line is 2 px larger.",

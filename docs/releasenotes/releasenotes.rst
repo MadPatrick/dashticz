@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2215 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Compact Selector Switch (Modern Dark): a Layout setting for two to four levels, replacing Style: 1 = a picture of the roller shutter per level (icon off by default), 2 = sliding switch, 3 = one bar with the state as a pill, 4 = roller shutter as moving background, or separate buttons.
+
 v4.2214 (26-12-2026)
 ----------------------
 

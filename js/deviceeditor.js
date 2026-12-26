@@ -1473,7 +1473,7 @@ var DashticzDeviceEditor = (function () {
         needle: definition.needle === true,
         // Selector Switch "Compact" layout (js/blocks.js getSelectorSwitch()).
         compactSelector: definition.compactSelector === true,
-        compactStyle: _compactStyle(definition.compactStyle),
+        compactLayout: _compactLayout(definition.compactLayout),
         // Reverse icon dimming (js/blocks.js applyBlockIconStyle()).
         reverseicon: definition.reverseicon === true,
         fontsizeTitle: _parseTextFontSize(definition.fontsize_title, true),
@@ -2033,10 +2033,11 @@ var DashticzDeviceEditor = (function () {
   }
 
   // How a compact Selector Switch shows two to four levels (js/blocks.js
-  // getSelectorSwitch()): '' = buttons next to each other.
-  var COMPACT_STYLES = ['', 'slide', 'shutter'];
-  function _compactStyle(value) {
-    return COMPACT_STYLES.indexOf(value) > 0 ? value : '';
+  // getSelectorSwitch()): 1 to 4, or 0 for separate buttons.
+  var COMPACT_LAYOUTS = [1, 2, 3, 4, 0];
+  function _compactLayout(value) {
+    var layout = parseInt(value, 10);
+    return COMPACT_LAYOUTS.indexOf(layout) > -1 ? layout : 0;
   }
 
   // Per-device text style (Device Config -> Text): title/value font size in
@@ -2738,7 +2739,7 @@ var DashticzDeviceEditor = (function () {
         needle: configured.needle === true,
         // Selector Switch "Compact" layout (js/blocks.js getSelectorSwitch()).
         compactSelector: configured.compactSelector === true,
-        compactStyle: _compactStyle(configured.compactStyle),
+        compactLayout: _compactLayout(configured.compactLayout),
         reverseicon: configured.reverseicon === true,
         fontsizeTitle: _parseTextFontSize(configured.fontsize_title, true),
         fontsizeValue: _parseTextFontSize(configured.fontsize_value, true),
@@ -12066,7 +12067,7 @@ var DashticzDeviceEditor = (function () {
       });
       if (compactIconsRowIndex > -1) customRows.splice(compactIconsRowIndex, 1);
       customRows = customRows.filter(function (row) {
-        return String(row.field || '').toLowerCase() !== 'compactstyle';
+        return String(row.field || '').toLowerCase() !== 'compactlayout';
       });
     }
 
@@ -12287,24 +12288,24 @@ var DashticzDeviceEditor = (function () {
       // the live device is not available.
       if (
         (compactLevels.length >= 2 && compactLevels.length <= 4) ||
-        (!compactLevels.length && options.compactStyle)
+        (!compactLevels.length && options.compactLayout)
       ) {
         html +=
-          '<div class="mt-2 de-compact-style' +
+          '<div class="mt-2 de-compact-layout' +
           (options.compactSelector === true ? '' : ' d-none') +
-          '"><label class="form-label small" for="de-config-compact-style">' +
-          _esc(t.compact_style) +
-          '</label><select class="form-select" id="de-config-compact-style">' +
-          COMPACT_STYLES.map(function (style) {
+          '"><label class="form-label small" for="de-config-compact-layout">' +
+          _esc(t.compact_layout) +
+          '</label><select class="form-select" id="de-config-compact-layout">' +
+          COMPACT_LAYOUTS.map(function (layout) {
             return (
               '<option value="' +
-              style +
+              layout +
               '"' +
-              (style === _compactStyle(options.compactStyle)
+              (layout === _compactLayout(options.compactLayout)
                 ? ' selected'
                 : '') +
               '>' +
-              _esc(t['compact_style_' + (style || 'buttons')]) +
+              _esc(t['compact_layout_' + layout]) +
               '</option>'
             );
           }).join('') +
@@ -12315,7 +12316,7 @@ var DashticzDeviceEditor = (function () {
         html +=
           '<div class="mt-2 de-compact-icons' +
           (options.compactSelector === true &&
-          _compactStyle(options.compactStyle) !== 'shutter'
+          _compactLayout(options.compactLayout) !== 1
             ? ''
             : ' d-none') +
           '"><div class="form-label small">' +
@@ -12850,18 +12851,28 @@ var DashticzDeviceEditor = (function () {
     });
     $popup.on(
       'change',
-      '#de-config-compact-selector, #de-config-compact-style',
+      '#de-config-compact-selector, #de-config-compact-layout',
       function () {
         var on = $('#de-config-compact-selector').prop('checked');
-        $popup.find('.de-compact-style').toggleClass('d-none', !on);
+        $popup.find('.de-compact-layout').toggleClass('d-none', !on);
         $popup
           .find('.de-compact-icons')
           .toggleClass(
             'd-none',
-            !on || $('#de-config-compact-style').val() === 'shutter'
+            !on || $('#de-config-compact-layout').val() === '1'
           );
       }
     );
+    // Layout 1 shows the shutter in the buttons, so its icon is off by default;
+    // the other layouts have it on. The Icon option can still be changed after.
+    var hadCompactPictures = _compactLayout(options.compactLayout) === 1;
+    $popup.on('change', '#de-config-compact-layout', function () {
+      var pictures = $(this).val() === '1';
+      if (pictures === hadCompactPictures) return;
+      hadCompactPictures = pictures;
+      var $icon = $popup.find('.de-config-option[data-option="icon"]');
+      if ($icon.hasClass('active') === pictures) $icon.trigger('click');
+    });
     $popup.on('click', '.de-compact-icon-toggle', function () {
       var $panel = $(this)
         .closest('.de-compact-icon-row')
@@ -13222,9 +13233,9 @@ var DashticzDeviceEditor = (function () {
         updated.compactSelector = $('#de-config-compact-selector').prop(
           'checked'
         );
-        if ($('#de-config-compact-style').length)
-          updated.compactStyle = _compactStyle(
-            $('#de-config-compact-style').val()
+        if ($('#de-config-compact-layout').length)
+          updated.compactLayout = _compactLayout(
+            $('#de-config-compact-layout').val()
           );
         if ($popup.find('.de-compact-icon-row').length) {
           var pendingCompactIcons = {};
@@ -14839,11 +14850,11 @@ var DashticzDeviceEditor = (function () {
           // Selector Switch Compact layout, same as for a plain device below.
           delete specialCustomFields.compactSelector;
           delete specialCustomFields.compactIcons;
-          delete specialCustomFields.compactStyle;
+          delete specialCustomFields.compactLayout;
           if (specialOptions.compactSelector === true) {
             specialCustomFields.compactSelector = true;
-            if (specialOptions.compactStyle)
-              specialCustomFields.compactStyle = specialOptions.compactStyle;
+            if (specialOptions.compactLayout)
+              specialCustomFields.compactLayout = specialOptions.compactLayout;
             if (
               specialOptions.compactIcons &&
               Object.keys(specialOptions.compactIcons).length
@@ -15047,11 +15058,11 @@ var DashticzDeviceEditor = (function () {
       // props). Written only when on; unchecking removes it.
       delete customFields.compactSelector;
       delete customFields.compactIcons;
-      delete customFields.compactStyle;
+      delete customFields.compactLayout;
       if (options.compactSelector === true) {
         customFields.compactSelector = true;
-        if (options.compactStyle)
-          customFields.compactStyle = options.compactStyle;
+        if (options.compactLayout)
+          customFields.compactLayout = options.compactLayout;
         if (options.compactIcons && Object.keys(options.compactIcons).length)
           customFields.compactIcons = options.compactIcons;
       }

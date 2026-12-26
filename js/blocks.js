@@ -1946,7 +1946,7 @@ function getSelectorSwitch(block) {
     ) {
       block.$mountPoint
         .find('.mh')
-        .removeClass('dt-selector-compact dt-sc-shutter');
+        .removeClass('dt-selector-compact ' + SELECTOR_LAYOUT_CLASSES);
       html += '<div class="col-xs-8 col-data">';
       if (!hideTitle(block))
         html += '<strong class="title">' + block.title + '</strong><br />';
@@ -2008,30 +2008,38 @@ function getSelectorSwitch(block) {
         'fas fa-chevron-down',
       ];
       block.$mountPoint.find('.mh').toggleClass('dt-selector-compact', compact);
-      // Two to four levels can also be shown as one switch with a knob that
-      // slides to the chosen level (compactStyle 'slide'), or as buttons with
-      // a picture of the roller shutter in that position ('shutter').
-      var style =
-        compact && visibleLevels.length >= 2 && visibleLevels.length <= 4
-          ? block.compactStyle
-          : '';
-      var slide = style === 'slide';
-      var shutter = style === 'shutter';
-      block.$mountPoint.find('.mh').toggleClass('dt-sc-shutter', shutter);
-      var knob = slide
-        ? selectorKnob(
-            block,
-            visibleLevels.findIndex(function (nv) {
-              return nv.value * 10 == parseFloat(device['Level']);
-            })
-          )
-        : '';
+      // Two to four levels can be shown in one of the layouts of
+      // block.compactLayout: 1 = buttons with a picture of the roller shutter
+      // in that position, 2 = one switch with a sliding knob, 3 = one bar and
+      // the state as a pill, 4 = a roller shutter as the background.
+      var layout =
+        compact &&
+        visibleLevels.length >= 2 &&
+        visibleLevels.length <= 4 &&
+        [1, 2, 3, 4].indexOf(parseInt(block.compactLayout, 10)) > -1
+          ? parseInt(block.compactLayout, 10)
+          : 0;
+      var pictures = layout === 1;
+      block.$mountPoint
+        .find('.mh')
+        .removeClass(SELECTOR_LAYOUT_CLASSES)
+        .addClass(layout ? 'dt-sc-l' + layout : '');
+      var livePart = selectorLivePart(
+        block,
+        layout,
+        visibleLevels,
+        visibleLevels.findIndex(function (nv) {
+          return nv.value * 10 == parseFloat(device['Level']);
+        })
+      );
       html += '<div class="col-xs-8 col-data">';
       if (!hideTitle(block))
         html += '<strong class="title">' + block.title + '</strong><br />';
       html +=
         '<div class="btn-group selector-buttons' +
-        (slide ? ' dt-sc-slide" style="--sc-n:' + visibleLevels.length : '') +
+        (layout > 1
+          ? ' dt-sc-track" style="--sc-n:' + visibleLevels.length
+          : '') +
         '" data-toggle="buttons">';
       for (idx in nameValues) {
         nv = nameValues[idx];
@@ -2045,7 +2053,7 @@ function getSelectorSwitch(block) {
           if (nv.value * 10 == parseFloat(device['Level'])) st = 'active';
           var checked = st ? ' checked' : '';
           var levelIcon = '';
-          if (compact && !shutter) {
+          if (compact && !pictures) {
             levelIcon = String(
               (block.compactIcons && block.compactIcons[nv.value]) ||
                 (visibleLevels.length === 3
@@ -2078,7 +2086,7 @@ function getSelectorSwitch(block) {
             '>';
           if (levelIcon)
             html += '<i class="' + levelIcon + '" aria-hidden="true"></i>';
-          html += shutter
+          html += pictures
             ? shutterPicture(visibleLevels, visibleLevels.indexOf(nv)) +
               '<span>' +
               nv.name +
@@ -2087,7 +2095,7 @@ function getSelectorSwitch(block) {
           html += '</label>';
         }
       }
-      html += knob + '</div>';
+      html += layout === 2 ? livePart + '</div>' : '</div>' + livePart;
       html += nowPlaying;
       html += '</div>';
       block.$mountPoint
@@ -2099,12 +2107,18 @@ function getSelectorSwitch(block) {
           '.btn-group input[type="radio"]',
           function () {
             var value = $(this).val();
-            var $group = $(this).closest('.dt-sc-slide');
-            if ($group.length) {
-              $group.children('.dt-sc-knob').remove();
-              $group.append(
-                selectorKnob(block, $(this).closest('.btn').index())
+            if (layout > 1) {
+              // Do not wait for Domoticz to show the new level.
+              var $data = $(this).closest('.col-data');
+              $data.find('.dt-sc-live').remove();
+              var newPart = selectorLivePart(
+                block,
+                layout,
+                visibleLevels,
+                $(this).closest('.btn').index()
               );
+              if (layout === 2) $data.find('.dt-sc-track').append(newPart);
+              else $data.append(newPart);
             }
             slideDevice(block, value);
           }
@@ -2114,17 +2128,25 @@ function getSelectorSwitch(block) {
   return html;
 }
 
-/* A window with a roller shutter for the level at this position. The first
-   level is open and the last one closed, unless the names say otherwise. */
+var SELECTOR_LAYOUT_CLASSES = 'dt-sc-l1 dt-sc-l2 dt-sc-l3 dt-sc-l4';
+
+/* How far the roller shutter is closed (0 to 1) for the level at this
+   position. The first level is open and the last one closed, unless the names
+   say otherwise. */
+function shutterClosed(levels, position) {
+  var last = levels.length - 1;
+  var reversed =
+    /dicht|clos|gesloten|ferm|geschlossen|\bzu\b|down|neer|^(off|uit)$/i.test(
+      levels[0].name
+    ) || /open|ouvert|offen|\bup\b/i.test(levels[last].name);
+  return (reversed ? last - position : position) / last;
+}
+
+/* A window with a roller shutter for the level at this position. */
 var shutterCount = 0;
 function shutterPicture(levels, position) {
   var id = 'dt-shutter-' + ++shutterCount;
-  var last = levels.length - 1;
-  var reversed =
-    /dicht|clos|gesloten|ferm|geschlossen|\bzu\b|down|neer/i.test(
-      levels[0].name
-    ) || /open|ouvert|offen|\bup\b/i.test(levels[last].name);
-  var slats = Math.round(((reversed ? last - position : position) / last) * 8);
+  var slats = Math.round(shutterClosed(levels, position) * 8);
   var html =
     '<svg class="dt-shutter" viewBox="0 0 60 58" width="46" height="45" aria-hidden="true">' +
     '<linearGradient id="' +
@@ -2147,31 +2169,69 @@ function shutterPicture(levels, position) {
   );
 }
 
-/* The knob of the compact Selector Switch, at the level with this position
-   (-1: the device is at no level, so no knob). The block is rendered again as
+/* The part of the layouts 2, 3 and 4 that shows the chosen level (position -1:
+   the device is at no level, so nothing is shown): the knob, the state as a
+   pill, or the roller shutter with the state. The block is rendered again as
    soon as Domoticz confirms the new level; the start of the move is kept on
-   the block, so the knob goes on sliding instead of jumping. */
-var SELECTOR_KNOB_MS = 350;
-function selectorKnob(block, position) {
-  var last = block.selectorKnob;
+   the block, so a knob or shutter goes on moving instead of jumping. */
+var SELECTOR_MOVE_MS = { 2: 350, 4: 1000 };
+function selectorLivePart(block, layout, levels, position) {
+  if (layout < 2) return '';
+  var last = block.selectorMove;
   if (!last || last.position !== position) {
-    last = block.selectorKnob = {
+    last = block.selectorMove = {
       position: position,
       from: last && last.position >= 0 ? last.position : position,
       start: Date.now(),
     };
   }
-  if (position < 0) return '';
+  if (position < 0 || !levels[position]) return '';
+  var closed = shutterClosed(levels, position);
+  var state = levels[position].name;
+  if (layout === 3) {
+    return (
+      '<span class="dt-sc-live state-pill ' +
+      (closed === 0 ? 'on' : closed === 1 ? 'off' : 'mixed') +
+      '">' +
+      state +
+      '</span>'
+    );
+  }
   var elapsed = Date.now() - last.start;
-  var moving = last.from !== position && elapsed < SELECTOR_KNOB_MS;
+  var moving =
+    last.from !== position &&
+    !!levels[last.from] &&
+    elapsed < SELECTOR_MOVE_MS[layout];
+  var style = moving ? ';animation-delay:-' + elapsed + 'ms' : '';
+  var move = moving ? ' dt-sc-move' : '';
+  if (layout === 2) {
+    return (
+      '<span class="dt-sc-live dt-sc-knob' +
+      move +
+      '" style="--sc-i:' +
+      position +
+      ';--sc-from:' +
+      last.from +
+      style +
+      '"></span>'
+    );
+  }
+  var id = 'dt-shutter-' + ++shutterCount;
   return (
-    '<span class="dt-sc-knob' +
-    (moving ? ' dt-sc-move' : '') +
+    '<span class="dt-sc-live dt-sc-roll" aria-hidden="true"><span class="' +
+    move +
     '" style="--sc-i:' +
-    position +
-    (moving ? ';--sc-from:' + last.from : '') +
-    (moving ? ';animation-delay:-' + elapsed + 'ms' : '') +
-    '"></span>'
+    closed +
+    ';--sc-from:' +
+    (moving ? shutterClosed(levels, last.from) : closed) +
+    style +
+    '"><svg width="100%" height="100%"><pattern id="' +
+    id +
+    '" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#16263d"/><rect width="13" height="11" fill="#223b5d"/><rect width="13" height="10" fill="#2c4a72"/></pattern><rect width="100%" height="100%" fill="url(#' +
+    id +
+    ')"/></svg></span></span><span class="dt-sc-live dt-sc-state">' +
+    state +
+    '</span>'
   );
 }
 //# sourceURL=js/blocks.js
