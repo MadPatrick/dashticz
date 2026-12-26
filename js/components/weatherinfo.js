@@ -38,104 +38,104 @@ var DT_weatherinfo = (function () {
   var BAR_COUNT_MAX = 24;
   var DROPLET =
     '<svg class="weatherinfo-drop" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-3.3 4.4-6 7.6-6 11a6 6 0 0 0 12 0c0-3.4-2.7-6.6-6-11z"/></svg>';
-  var PARTS = ["status", "temp", "desc", "wind", "logo"];
-  var DEFAULT_PARTS = PARTS.join(",");
+  var PARTS = ['status', 'temp', 'desc', 'wind', 'logo'];
+  var DEFAULT_PARTS = PARTS.join(',');
 
   var TEXTS = {
     en: {
-      rainingNow: "Raining now",
-      rainExpected: "Rain expected",
-      rainExpectedAt: "rain expected at",
-      dry: "Dry for now",
-      range: "to",
-      unit: "mm/h",
-      now: "now",
-      hour: "h",
+      rainingNow: 'Raining now',
+      rainExpected: 'Rain expected',
+      rainExpectedAt: 'rain expected at',
+      dry: 'Dry for now',
+      range: 'to',
+      unit: 'mm/h',
+      now: 'now',
+      hour: 'h',
     },
     nl: {
-      rainingNow: "Het regent nu",
-      rainExpected: "Regen verwacht",
-      rainExpectedAt: "regen verwacht om",
-      dry: "Voorlopig droog",
-      range: "tot",
-      unit: "mm/u",
-      now: "nu",
-      hour: "uur",
+      rainingNow: 'Het regent nu',
+      rainExpected: 'Regen verwacht',
+      rainExpectedAt: 'regen verwacht om',
+      dry: 'Voorlopig droog',
+      range: 'tot',
+      unit: 'mm/u',
+      now: 'nu',
+      hour: 'uur',
     },
   };
 
   var COMPASS = {
-    nl: ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"],
-    en: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+    nl: ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'],
+    en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
   };
 
   // English descriptions by Buienradar icon letter (the feed text is Dutch).
   var DESCRIPTIONS_EN = {
-    a: "Clear",
-    b: "Partly cloudy",
-    j: "Partly cloudy",
-    c: "Cloudy",
-    d: "Fog",
-    n: "Fog",
-    f: "Light rain",
-    m: "Light rain",
-    q: "Rain",
-    w: "Rain",
-    g: "Thunderstorms possible",
-    s: "Thunderstorms possible",
-    t: "Heavy snow",
-    u: "Light snow",
-    v: "Light snow",
+    a: 'Clear',
+    b: 'Partly cloudy',
+    j: 'Partly cloudy',
+    c: 'Cloudy',
+    d: 'Fog',
+    n: 'Fog',
+    f: 'Light rain',
+    m: 'Light rain',
+    q: 'Rain',
+    w: 'Rain',
+    g: 'Thunderstorms possible',
+    s: 'Thunderstorms possible',
+    t: 'Heavy snow',
+    u: 'Light snow',
+    v: 'Light snow',
   };
-  var DRY_LETTERS = ["a", "b", "j", "c", "d", "n"];
+  var DRY_LETTERS = ['a', 'b', 'j', 'c', 'd', 'n'];
 
   // The plugin's icons: plain Unicode with U+FE0F (full colour emoji), in the
   // colour of the plugin.
   var SHAPES = {
-    sun: "☀️",
-    moon: "🌙️",
-    cloud: "☁️",
-    sun_cloud: "⛅️",
-    moon_cloud: "🌙️☁️",
-    fog: "🌫️",
-    rain_cloud: "🌧️",
-    snow: "❄️",
-    lightning: "⚡️",
+    sun: '☀️',
+    moon: '🌙️',
+    cloud: '☁️',
+    sun_cloud: '⛅️',
+    moon_cloud: '🌙️☁️',
+    fog: '🌫️',
+    rain_cloud: '🌧️',
+    snow: '❄️',
+    lightning: '⚡️',
   };
   // Buienradar icon letter (the plugin's map) -> [shape, colour]; the night
   // icon is the same letter doubled.
   var ICONS = {
-    a: ["sun", "#FFC107"],
-    j: ["sun_cloud", "#FFC107"],
-    b: ["sun_cloud", "#FFC107"],
-    c: ["cloud", "#D3D3D3"],
-    d: ["fog", "#B0B0B0"],
-    n: ["fog", "#B0B0B0"],
-    f: ["rain_cloud", "#4FC3F7"],
-    m: ["rain_cloud", "#4FC3F7"],
-    q: ["rain_cloud", "#3B82C4"],
-    w: ["rain_cloud", "#3B82C4"],
-    g: ["lightning", "#FFC107"],
-    s: ["lightning", "#FFC107"],
-    t: ["snow", "#E0F7FA"],
-    u: ["snow", "#E0F7FA"],
-    v: ["snow", "#E0F7FA"],
+    a: ['sun', '#FFC107'],
+    j: ['sun_cloud', '#FFC107'],
+    b: ['sun_cloud', '#FFC107'],
+    c: ['cloud', '#D3D3D3'],
+    d: ['fog', '#B0B0B0'],
+    n: ['fog', '#B0B0B0'],
+    f: ['rain_cloud', '#4FC3F7'],
+    m: ['rain_cloud', '#4FC3F7'],
+    q: ['rain_cloud', '#3B82C4'],
+    w: ['rain_cloud', '#3B82C4'],
+    g: ['lightning', '#FFC107'],
+    s: ['lightning', '#FFC107'],
+    t: ['snow', '#E0F7FA'],
+    u: ['snow', '#E0F7FA'],
+    v: ['snow', '#E0F7FA'],
   };
   var NIGHT_ICONS = {
-    sun: ["moon", "#4A6FA5"],
-    sun_cloud: ["moon_cloud", "#4A6FA5"],
+    sun: ['moon', '#4A6FA5'],
+    sun_cloud: ['moon_cloud', '#4A6FA5'],
   };
-  var DEFAULT_ICON = ["cloud", "#D3D3D3"];
-  var DRY_SHAPES = ["sun", "moon", "sun_cloud", "moon_cloud", "cloud", "fog"];
+  var DEFAULT_ICON = ['cloud', '#D3D3D3'];
+  var DRY_SHAPES = ['sun', 'moon', 'sun_cloud', 'moon_cloud', 'cloud', 'fog'];
   // Dutch feed text -> icon letter, when the feed gives no usable icon.
   var KEYWORDS = [
-    [/onweer/i, "g"],
-    [/hagel|sneeuw/i, "t"],
-    [/mist|nevel/i, "d"],
-    [/regen|bui|motregen/i, "q"],
-    [/gedeeltelijk|opklaring|half/i, "j"],
-    [/bewolkt/i, "c"],
-    [/onbewolkt|zonnig|helder/i, "a"],
+    [/onweer/i, 'g'],
+    [/hagel|sneeuw/i, 't'],
+    [/mist|nevel/i, 'd'],
+    [/regen|bui|motregen/i, 'q'],
+    [/gedeeltelijk|opklaring|half/i, 'j'],
+    [/bewolkt/i, 'c'],
+    [/onbewolkt|zonnig|helder/i, 'a'],
   ];
 
   // The animated icons: inline SVG (64x64) animated by css/creative.css
@@ -173,12 +173,12 @@ var DT_weatherinfo = (function () {
     sun_cloud:
       '<svg x="0" y="-4" width="42" height="42" viewBox="0 0 64 64">' +
       SUN +
-      "</svg>" +
+      '</svg>' +
       CLOUD,
     moon_cloud:
       '<svg x="0" y="-4" width="42" height="42" viewBox="0 0 64 64">' +
       MOON +
-      "</svg>" +
+      '</svg>' +
       CLOUD,
     fog: FOG,
     rain_cloud: CLOUD + DROPS,
@@ -195,9 +195,9 @@ var DT_weatherinfo = (function () {
     '<linearGradient id="{id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff5a7d"/></linearGradient>' +
     '<linearGradient id="{id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79bff"/><stop offset="1" stop-color="#4b6bff"/></linearGradient>' +
     [
-      ["b", "#5b8dff"],
-      ["v", "#7a5cff"],
-      ["o", "#ff8a5a"],
+      ['b', '#5b8dff'],
+      ['v', '#7a5cff'],
+      ['o', '#ff8a5a'],
     ]
       .map(function (glow) {
         return (
@@ -210,8 +210,8 @@ var DT_weatherinfo = (function () {
           '" stop-opacity="0"/></radialGradient>'
         );
       })
-      .join("") +
-    "</defs>";
+      .join('') +
+    '</defs>';
   var GLASS_CLOUD =
     '<g class="wi-float"><path d="M17 48h31a11.5 11.5 0 0 0 1.4-22.9A16 16 0 0 0 18.8 29 9.6 9.6 0 0 0 17 48z" fill="url(#{id}g)" stroke="url(#{id}e)" stroke-width="1.1"/>' +
     '<path d="M21 28a14 14 0 0 1 17-11" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/></g>';
@@ -227,41 +227,41 @@ var DT_weatherinfo = (function () {
     '<circle class="wi-twinkle" cx="50" cy="17" r="1.8" fill="#fff"/><circle class="wi-twinkle wi-d2" cx="56" cy="30" r="1.3" fill="#fff"/>';
 
   function glassUp(html) {
-    return '<g transform="translate(0 -7)">' + html + "</g>";
+    return '<g transform="translate(0 -7)">' + html + '</g>';
   }
 
   // The same shape three times under the cloud, one after the other.
   function glassThree(cls, path) {
     return [
-      [23, 54, ""],
-      [34, 56, " wi-d2"],
-      [44, 54, " wi-d3"],
+      [23, 54, ''],
+      [34, 56, ' wi-d2'],
+      [44, 54, ' wi-d3'],
     ]
       .map(function (at) {
         return (
           '<g transform="translate(' +
           at[0] +
-          " " +
+          ' ' +
           at[1] +
           ')"><path class="' +
           cls +
           at[2] +
           '" ' +
           path +
-          "/></g>"
+          '/></g>'
         );
       })
-      .join("");
+      .join('');
   }
 
   function glassBehind(html) {
     return (
       '<svg x="22" y="-3" width="42" height="42" viewBox="0 0 64 64" overflow="visible">' +
       html +
-      "</svg>" +
+      '</svg>' +
       '<g transform="translate(-3 5)">' +
       GLASS_CLOUD +
-      "</g>"
+      '</g>'
     );
   }
 
@@ -272,9 +272,9 @@ var DT_weatherinfo = (function () {
     sun_cloud: glassBehind(GLASS_SUN),
     moon_cloud: glassBehind(GLASS_MOON),
     fog: [
-      [12, 18, 44, ""],
-      [6, 28, 46, " wi-d2"],
-      [14, 38, 42, " wi-d3"],
+      [12, 18, 44, ''],
+      [6, 28, 46, ' wi-d2'],
+      [14, 38, 42, ' wi-d3'],
     ]
       .map(function (bar) {
         return (
@@ -289,18 +289,18 @@ var DT_weatherinfo = (function () {
           '" height="8" rx="4" fill="url(#{id}g)" stroke="url(#{id}e)" stroke-width=".8"/>'
         );
       })
-      .join(""),
+      .join(''),
     rain_cloud:
       glassUp(GLASS_DARK) +
       glassThree(
-        "wi-fall",
-        'fill="#48b7ff" d="M0-5c-2 3-3.4 4.7-3.4 6.6a3.4 3.4 0 0 0 6.8 0c0-1.9-1.4-3.6-3.4-6.6z"',
+        'wi-fall',
+        'fill="#48b7ff" d="M0-5c-2 3-3.4 4.7-3.4 6.6a3.4 3.4 0 0 0 6.8 0c0-1.9-1.4-3.6-3.4-6.6z"'
       ),
     snow:
       glassUp(GLASS_LIGHT) +
       glassThree(
-        "wi-snowfall",
-        'stroke="#fff" stroke-width="1.4" stroke-linecap="round" d="M0-3.6V3.6M-3.1-1.8L3.1 1.8M-3.1 1.8L3.1-1.8"',
+        'wi-snowfall',
+        'stroke="#fff" stroke-width="1.4" stroke-linecap="round" d="M0-3.6V3.6M-3.1-1.8L3.1 1.8M-3.1 1.8L3.1-1.8"'
       ),
     lightning:
       glassUp(GLASS_DARK) +
@@ -309,7 +309,7 @@ var DT_weatherinfo = (function () {
   var glassCount = 0;
 
   function glassIcon(shape) {
-    var id = "wiglass" + ++glassCount;
+    var id = 'wiglass' + ++glassCount;
     return (GLASS_DEFS + GLASS_ICONS[shape]).replace(/\{id\}/g, id);
   }
 
@@ -345,8 +345,8 @@ var DT_weatherinfo = (function () {
 
   function softDot(ctx, x, y, radius, rgb, alpha) {
     var fill = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    fill.addColorStop(0, "rgba(" + rgb + "," + alpha + ")");
-    fill.addColorStop(1, "rgba(" + rgb + ",0)");
+    fill.addColorStop(0, 'rgba(' + rgb + ',' + alpha + ')');
+    fill.addColorStop(1, 'rgba(' + rgb + ',0)');
     ctx.fillStyle = fill;
     ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
   }
@@ -361,8 +361,8 @@ var DT_weatherinfo = (function () {
       var span = w + 2 * length;
       var x = mod(p.x * span + scene.way * p.z, span) - length;
       ctx.strokeStyle = gradient(ctx, x, 0, x + length, 0, [
-        "rgba(130,200,240,0)",
-        "rgba(130,200,240," + 0.6 * p.z + ")",
+        'rgba(130,200,240,0)',
+        'rgba(130,200,240,' + 0.6 * p.z + ')',
       ]);
       ctx.beginPath();
       for (var k = 0; k <= length; k += 6) {
@@ -371,7 +371,7 @@ var DT_weatherinfo = (function () {
           at,
           p.y * h +
             Math.sin(at / 70 + p.p) * 7 +
-            Math.sin(at / 31 + time / 900 + p.p * 2) * 2.5,
+            Math.sin(at / 31 + time / 900 + p.p * 2) * 2.5
         );
       }
       ctx.stroke();
@@ -389,14 +389,14 @@ var DT_weatherinfo = (function () {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(time / 6400);
-    ctx.lineCap = "round";
+    ctx.lineCap = 'round';
     ctx.lineWidth = 0.9;
     for (var n = 0; n < 30; n++) {
       var length = h * (n % 2 ? 0.55 : 0.95);
       ctx.rotate(TAU / 30);
       ctx.strokeStyle = gradient(ctx, radius * 1.45, 0, length, 0, [
-        "rgba(255,205,120,0.22)",
-        "rgba(255,180,90,0)",
+        'rgba(255,205,120,0.22)',
+        'rgba(255,180,90,0)',
       ]);
       ctx.beginPath();
       ctx.moveTo(radius * 1.45, 0);
@@ -415,11 +415,11 @@ var DT_weatherinfo = (function () {
         x + side * Math.abs(Math.cos(angle)) * distance,
         y + Math.sin(angle) * distance * 0.42 + Math.sin(time / 360 + p.p) * 3,
         2 + 4.5 * p.z,
-        "255,205,120",
-        0.75 * Math.sin(Math.PI * way),
+        '255,205,120',
+        0.75 * Math.sin(Math.PI * way)
       );
     });
-    softDot(ctx, x, y, h * 0.55, "255,165,70", 0.2 + 0.06 * pulse);
+    softDot(ctx, x, y, h * 0.55, '255,165,70', 0.2 + 0.06 * pulse);
     ctx.globalAlpha = 0.8;
     ctx.fillStyle = gradient(
       ctx,
@@ -427,7 +427,7 @@ var DT_weatherinfo = (function () {
       y - radius,
       x + radius,
       y + radius,
-      ["#ffe08a", "#ffb45c", "#f58a5a"],
+      ['#ffe08a', '#ffb45c', '#f58a5a']
     );
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, TAU);
@@ -441,21 +441,21 @@ var DT_weatherinfo = (function () {
     var radius = Math.min(h * 0.17, w * 0.05);
     PARTICLES.slice(0, 45).forEach(function (p) {
       ctx.fillStyle =
-        "rgba(255,255,255," +
+        'rgba(255,255,255,' +
         (0.2 + 0.6 * Math.abs(Math.sin((time / 1300) * p.z + p.p))) +
-        ")";
+        ')';
       ctx.beginPath();
       ctx.arc(p.x * w, p.y * h, 1.4 * p.z, 0, TAU);
       ctx.fill();
     });
-    softDot(ctx, x, y, h * 0.55, "120,130,255", 0.26);
+    softDot(ctx, x, y, h * 0.55, '120,130,255', 0.26);
     ctx.fillStyle = gradient(
       ctx,
       x - radius,
       y - radius,
       x + radius,
       y + radius,
-      ["#fff", "#c3c9ff", "#7f8cff"],
+      ['#fff', '#c3c9ff', '#7f8cff']
     );
     // The crescent: the outer edge, and the inner edge back.
     ctx.beginPath();
@@ -466,7 +466,7 @@ var DT_weatherinfo = (function () {
       radius * 0.83,
       Math.PI * 1.22,
       Math.PI * 0.28,
-      true,
+      true
     );
     ctx.fill();
   }
@@ -496,10 +496,10 @@ var DT_weatherinfo = (function () {
         [190, 104, 42],
       ],
     ].map(function (puffs) {
-      var image = document.createElement("canvas");
+      var image = document.createElement('canvas');
       image.width = 320;
       image.height = 160;
-      var ctx = image.getContext("2d");
+      var ctx = image.getContext('2d');
       puffs.forEach(function (puff) {
         var fill = ctx.createRadialGradient(
           puff[0],
@@ -507,19 +507,19 @@ var DT_weatherinfo = (function () {
           puff[2] * 0.35,
           puff[0],
           puff[1],
-          puff[2],
+          puff[2]
         );
-        fill.addColorStop(0, "rgba(255,255,255,.95)");
-        fill.addColorStop(0.6, "rgba(255,255,255,.6)");
-        fill.addColorStop(1, "rgba(255,255,255,0)");
+        fill.addColorStop(0, 'rgba(255,255,255,.95)');
+        fill.addColorStop(0.6, 'rgba(255,255,255,.6)');
+        fill.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.fillStyle = fill;
         ctx.fillRect(0, 0, 320, 160);
       });
-      ctx.globalCompositeOperation = "source-atop";
+      ctx.globalCompositeOperation = 'source-atop';
       ctx.fillStyle = gradient(ctx, 0, 15, 0, 140, [
-        "#dfe8f5",
-        "#8d9db5",
-        "#3d495e",
+        '#dfe8f5',
+        '#8d9db5',
+        '#3d495e',
       ]);
       ctx.fillRect(0, 0, 320, 160);
       return image;
@@ -531,9 +531,9 @@ var DT_weatherinfo = (function () {
   // row with an overcast sky. From WIND_LINES_BFT the wind lines are added.
   function drawClouds(ctx, w, h, time, scene) {
     var images = getClouds();
-    var overcast = scene.shape === "cloud";
-    if (!scene.icon && scene.shape === "sun_cloud") drawSun(ctx, w, h, time);
-    if (!scene.icon && scene.shape === "moon_cloud") {
+    var overcast = scene.shape === 'cloud';
+    if (!scene.icon && scene.shape === 'sun_cloud') drawSun(ctx, w, h, time);
+    if (!scene.icon && scene.shape === 'moon_cloud') {
       drawMoon(ctx, w, h, time);
     }
     var size = h * (overcast ? 2.1 : 1.7);
@@ -560,7 +560,7 @@ var DT_weatherinfo = (function () {
     var ground = h - 12;
     // 35 drops for a drizzle up to 180 for heavy rain.
     var count = Math.round(35 + Math.min(1, scene.mm / 8) * 145);
-    ctx.lineCap = "round";
+    ctx.lineCap = 'round';
     for (var n = 0; n < count; n++) {
       var p = PARTICLES[n % PARTICLES.length];
       var second = n >= PARTICLES.length ? 1 : 0;
@@ -568,7 +568,7 @@ var DT_weatherinfo = (function () {
       var x0 = mod(p.x + second * 0.37, 1) * w;
       var x = x0 + (k - 1) * slant * 4;
       var length = 15 * p.z;
-      ctx.strokeStyle = "rgba(120,205,255," + (0.2 + 0.6 * p.z) + ")";
+      ctx.strokeStyle = 'rgba(120,205,255,' + (0.2 + 0.6 * p.z) + ')';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(x, k * ground);
@@ -576,7 +576,7 @@ var DT_weatherinfo = (function () {
       ctx.stroke();
       if (k < 0.28) {
         // The ring of the drop that has just landed.
-        ctx.strokeStyle = "rgba(170,225,255," + 0.6 * (1 - k * 3.5) + ")";
+        ctx.strokeStyle = 'rgba(170,225,255,' + 0.6 * (1 - k * 3.5) + ')';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.ellipse(
@@ -586,12 +586,12 @@ var DT_weatherinfo = (function () {
           k * 9 * p.z + 0.5,
           0,
           0,
-          TAU,
+          TAU
         );
         ctx.stroke();
       }
     }
-    ctx.lineCap = "butt";
+    ctx.lineCap = 'butt';
   }
 
   function drawSnow(ctx, w, h, time, scene) {
@@ -600,13 +600,13 @@ var DT_weatherinfo = (function () {
       var x =
         mod(
           p.x * w + Math.sin(time / 1100 + p.p) * 9 + scene.way * 0.12 * p.z,
-          w + 16,
+          w + 16
         ) - 8;
       if (p.z > 0.9) {
-        softDot(ctx, x, y, 9, "225,240,255", 0.55);
+        softDot(ctx, x, y, 9, '225,240,255', 0.55);
         return;
       }
-      ctx.fillStyle = "rgba(255,255,255," + p.z + ")";
+      ctx.fillStyle = 'rgba(255,255,255,' + p.z + ')';
       ctx.beginPath();
       ctx.arc(x, y, 1 + 2.3 * p.z, 0, TAU);
       ctx.fill();
@@ -619,9 +619,7 @@ var DT_weatherinfo = (function () {
         return (
           h * (0.1 + i * 0.125) +
           Math.sin(
-            x / (90 + i * 13) +
-              (time / (2600 - i * 150)) * (i % 2 ? 1 : -1) +
-              i,
+            x / (90 + i * 13) + (time / (2600 - i * 150)) * (i % 2 ? 1 : -1) + i
           ) *
             6
         );
@@ -634,9 +632,9 @@ var DT_weatherinfo = (function () {
       }
       var light = 0.5 + 0.35 * Math.sin(time / 2400 + i * 1.8);
       ctx.fillStyle = gradient(ctx, 0, 0, w, 0, [
-        "rgba(200,212,228,.03)",
-        "rgba(200,212,228," + (0.3 * light + 0.08) + ")",
-        "rgba(200,212,228,.04)",
+        'rgba(200,212,228,.03)',
+        'rgba(200,212,228,' + (0.3 * light + 0.08) + ')',
+        'rgba(200,212,228,.04)',
       ]);
       ctx.fill();
     }
@@ -692,26 +690,26 @@ var DT_weatherinfo = (function () {
             (h - 13) * 0.74 * rain * layer[0] -
             wet *
               Math.sin(x / 38 + time / layer[2] + layer[1]) *
-              (2 + 2.5 * Math.min(1, rain * 3)),
+              (2 + 2.5 * Math.min(1, rain * 3))
         );
       }
       ctx.lineTo(w, h);
       ctx.fillStyle = gradient(ctx, 0, h * 0.25, 0, h, [
-        "rgba(79,195,247,.5)",
-        "rgba(20,80,150,.35)",
+        'rgba(79,195,247,.5)',
+        'rgba(20,80,150,.35)',
       ]);
       ctx.fill();
     });
-    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
     ctx.font = scene.font;
-    ctx.textAlign = "center";
+    ctx.textAlign = 'center';
     scene.labels.forEach(function (label, index) {
       if (label) ctx.fillText(label, w * (edge + 0.41 * index), h - 4);
     });
   }
 
   function startBackground(me, canvas) {
-    var ctx = canvas.getContext("2d");
+    var ctx = canvas.getContext('2d');
     if (!ctx) return;
     var last = 0;
     me.wiCanvas = canvas; // the canvas with a running loop
@@ -757,7 +755,7 @@ var DT_weatherinfo = (function () {
       shape: shape,
       icon: icon,
       draw:
-        icon && (shape === "sun" || shape === "moon") ? null : SCENES[shape],
+        icon && (shape === 'sun' || shape === 'moon') ? null : SCENES[shape],
       wind: Math.max(0, Number(res.weather.windBft) || 0),
       mm: rain ? rain.mmNow : 0,
       rain: null,
@@ -771,8 +769,8 @@ var DT_weatherinfo = (function () {
       // Two hours in steps of 5 minutes; a shorter forecast gets its end time.
       scene.labels =
         rows.length > 21
-          ? [texts.now, "+1 " + texts.hour, "+2 " + texts.hour]
-          : [texts.now, "", rows.length > 1 ? rows[rows.length - 1][1] : ""];
+          ? [texts.now, '+1 ' + texts.hour, '+2 ' + texts.hour]
+          : [texts.now, '', rows.length > 1 ? rows[rows.length - 1][1] : ''];
     }
     return scene.draw || scene.rain ? scene : null;
   }
@@ -786,7 +784,7 @@ var DT_weatherinfo = (function () {
   }
 
   function hasBackground(block) {
-    return isOn(block.wibackground) && block.wilayout !== "classic";
+    return isOn(block.wibackground) && block.wilayout !== 'classic';
   }
 
   function updateBackground(me, res) {
@@ -794,35 +792,35 @@ var DT_weatherinfo = (function () {
     if (!scene && !me.wiScene) return;
     me.wiScene = scene;
     var $tile = me.$mountPoint
-      .find(".weatherinfo-block")
-      .addBack(".weatherinfo-block")
+      .find('.weatherinfo-block')
+      .addBack('.weatherinfo-block')
       .first();
-    var $canvas = $tile.children(".weatherinfo-bg");
+    var $canvas = $tile.children('.weatherinfo-bg');
     if (!scene) {
       $canvas.remove();
       return;
     }
     if (!$canvas.length) {
       $canvas = $(
-        '<canvas class="weatherinfo-bg" aria-hidden="true"></canvas>',
+        '<canvas class="weatherinfo-bg" aria-hidden="true"></canvas>'
       );
       $tile.append($canvas);
     }
     scene.speed = backgroundSpeed(me.block);
-    scene.font = "12px " + window.getComputedStyle($canvas[0]).fontFamily;
+    scene.font = '12px ' + window.getComputedStyle($canvas[0]).fontFamily;
     if (me.wiCanvas !== $canvas[0]) startBackground(me, $canvas[0]);
   }
 
   return {
-    name: "weatherinfo",
+    name: 'weatherinfo',
     canHandle: function (block) {
-      return !!(block && block.wimode === "forecast");
+      return !!(block && block.wimode === 'forecast');
     },
     defaultCfg: {
       width: 4,
-      icon: "fas fa-cloud-sun-rain",
+      icon: 'fas fa-cloud-sun-rain',
       refresh: 60,
-      containerClass: "weatherinfo-block dt-widget-rows",
+      containerClass: 'weatherinfo-block dt-widget-rows',
     },
     // Mounting calls refresh() itself when block.refresh is set.
     run: function (me) {
@@ -851,17 +849,15 @@ var DT_weatherinfo = (function () {
   }
 
   function lang(block) {
-    return block.wilanguage === "en" ? "en" : "nl";
+    return block.wilanguage === 'en' ? 'en' : 'nl';
   }
 
   // block.wiparts -> the known parts, each once, in the order of the block.
   function partsList(block) {
     var parts = String(
-      block && typeof block.wiparts === "string"
-        ? block.wiparts
-        : DEFAULT_PARTS,
+      block && typeof block.wiparts === 'string' ? block.wiparts : DEFAULT_PARTS
     )
-      .split(",")
+      .split(',')
       .map(function (part) {
         return part.trim();
       })
@@ -874,7 +870,7 @@ var DT_weatherinfo = (function () {
   // One decimal, with a comma in Dutch.
   function fmt(value, language) {
     var text = value.toFixed(1);
-    return language === "nl" ? text.replace(".", ",") : text;
+    return language === 'nl' ? text.replace('.', ',') : text;
   }
 
   // Raw Buienradar value (0-255) -> mm/h.
@@ -890,11 +886,11 @@ var DT_weatherinfo = (function () {
   // A latitude or longitude from the block ("52,37" is accepted) -> number,
   // or null when it is empty or not a number.
   function parseCoordinate(value) {
-    var text = String(value === undefined || value === null ? "" : value)
+    var text = String(value === undefined || value === null ? '' : value)
       .trim()
-      .replace(",", ".");
+      .replace(',', '.');
     var number = parseFloat(text);
-    return text !== "" && isFinite(text) && !isNaN(number) ? number : null;
+    return text !== '' && isFinite(text) && !isNaN(number) ? number : null;
   }
 
   // The location of the block, else the one of Domoticz: {lat, lon} or null.
@@ -904,7 +900,7 @@ var DT_weatherinfo = (function () {
     if (lat === null || lon === null) {
       var domoticz = {};
       try {
-        domoticz = (Domoticz.getAllDevices()["_settings"] || {}).Location || {};
+        domoticz = (Domoticz.getAllDevices()['_settings'] || {}).Location || {};
       } catch (e) {
         domoticz = {};
       }
@@ -920,15 +916,15 @@ var DT_weatherinfo = (function () {
       maxNowRaw: 0,
       maxSoonRaw: 0,
       maxRaw: 0,
-      firstRainAt: "",
+      firstRainAt: '',
     };
     (rows || []).forEach(function (row, counter) {
       var raw = parseInt(row[0], 10);
       if (isNaN(raw)) return;
       if (counter <= 1 && raw > result.maxNowRaw) result.maxNowRaw = raw;
       if (counter <= 3 && raw > result.maxSoonRaw) result.maxSoonRaw = raw;
-      if (result.firstRainAt === "" && raw > 0)
-        result.firstRainAt = row[1] || "";
+      if (result.firstRainAt === '' && raw > 0)
+        result.firstRainAt = row[1] || '';
       if (raw > result.maxRaw) result.maxRaw = raw;
     });
     result.mmNow = rawToMm(result.maxNowRaw);
@@ -938,7 +934,7 @@ var DT_weatherinfo = (function () {
   }
 
   function hl(text) {
-    return '<span class="weatherinfo-hl">' + esc(text) + "</span>";
+    return '<span class="weatherinfo-hl">' + esc(text) + '</span>';
   }
 
   // "Raining now 0.8 mm/h", "Rain expected 1.2 to 2.4 mm/h", "Rain expected at
@@ -948,14 +944,14 @@ var DT_weatherinfo = (function () {
     function amount(prefix, now, max) {
       return (
         esc(prefix) +
-        " " +
+        ' ' +
         (max !== null && max > now
           ? hl(fmt(now, language)) +
-            " " +
+            ' ' +
             esc(texts.range) +
-            " " +
-            hl(fmt(max, language) + " " + texts.unit)
-          : hl(fmt(now, language) + " " + texts.unit))
+            ' ' +
+            hl(fmt(max, language) + ' ' + texts.unit)
+          : hl(fmt(now, language) + ' ' + texts.unit))
       );
     }
     if (parsed.maxNowRaw > 0) {
@@ -966,10 +962,10 @@ var DT_weatherinfo = (function () {
     }
     if (parsed.firstRainAt) {
       return (
-        hl(fmt(parsed.mmMax, language) + " " + texts.unit) +
-        " " +
+        hl(fmt(parsed.mmMax, language) + ' ' + texts.unit) +
+        ' ' +
         esc(texts.rainExpectedAt) +
-        " " +
+        ' ' +
         hl(parsed.firstRainAt)
       );
     }
@@ -979,14 +975,14 @@ var DT_weatherinfo = (function () {
   // The icon letter of the station: from the icon code of the feed (a doubled
   // letter is the night icon), else guessed from the Dutch text.
   function iconLetter(weather) {
-    var code = String(weather.icon || "").toLowerCase();
+    var code = String(weather.icon || '').toLowerCase();
     if (/^[a-z]{1,2}$/.test(code) && ICONS[code.charAt(0)]) {
       return code.charAt(0);
     }
     for (var i = 0; i < KEYWORDS.length; i++) {
-      if (KEYWORDS[i][0].test(weather.description || "")) return KEYWORDS[i][1];
+      if (KEYWORDS[i][0].test(weather.description || '')) return KEYWORDS[i][1];
     }
-    return "";
+    return '';
   }
 
   // The icon: [shape, colour], day or night. While Buienradar reports rain
@@ -998,7 +994,7 @@ var DT_weatherinfo = (function () {
       icon = NIGHT_ICONS[icon[0]];
     }
     return raining && DRY_SHAPES.indexOf(icon[0]) > -1
-      ? ["rain_cloud", "#4FC3F7"]
+      ? ['rain_cloud', '#4FC3F7']
       : icon;
   }
 
@@ -1010,24 +1006,24 @@ var DT_weatherinfo = (function () {
     if (rainMm > 0 && (!letter || DRY_LETTERS.indexOf(letter) > -1)) {
       var level = rainMm < 2.5 ? 0 : rainMm < 7.6 ? 1 : 2;
       return (
-        language === "en"
-          ? ["Light rain", "Rain", "Heavy rain"]
-          : ["Lichte regen", "Regen", "Zware regen"]
+        language === 'en'
+          ? ['Light rain', 'Rain', 'Heavy rain']
+          : ['Lichte regen', 'Regen', 'Zware regen']
       )[level];
     }
-    if (language === "en" && DESCRIPTIONS_EN[letter]) {
+    if (language === 'en' && DESCRIPTIONS_EN[letter]) {
       return DESCRIPTIONS_EN[letter];
     }
-    return weather.description || "";
+    return weather.description || '';
   }
 
   // Direction and force: "NW4"; empty when one of the two is unknown.
   function windText(weather, language) {
     if (
-      typeof weather.windBft !== "number" ||
-      typeof weather.windDirection !== "number"
+      typeof weather.windBft !== 'number' ||
+      typeof weather.windDirection !== 'number'
     ) {
-      return "";
+      return '';
     }
     return compass(weather.windDirection, language) + weather.windBft;
   }
@@ -1036,33 +1032,33 @@ var DT_weatherinfo = (function () {
   function partHtml(part, res, block) {
     var language = lang(block);
     var weather = res.weather;
-    if (part === "status") {
-      return res.rain ? rainStatus(parseRain(res.rain), language) : "";
+    if (part === 'status') {
+      return res.rain ? rainStatus(parseRain(res.rain), language) : '';
     }
-    if (!weather) return "";
+    if (!weather) return '';
     var rain = res.rain ? parseRain(res.rain) : null;
     var rainMm = rain ? rain.mmNow : 0;
-    if (part === "temp") {
-      return typeof weather.temperature === "number"
-        ? esc(fmt(weather.temperature, language) + "°C")
-        : "";
+    if (part === 'temp') {
+      return typeof weather.temperature === 'number'
+        ? esc(fmt(weather.temperature, language) + '°C')
+        : '';
     }
-    if (part === "desc") return esc(description(weather, language, rainMm));
-    if (part === "wind") return esc(windText(weather, language));
-    if (part === "logo") {
+    if (part === 'desc') return esc(description(weather, language, rainMm));
+    if (part === 'wind') return esc(windText(weather, language));
+    if (part === 'logo') {
       var icon = weatherIcon(weather, rainMm > 0);
-      if (block.wiicons !== "emoji") {
-        var glass = block.wiicons === "glass";
+      if (block.wiicons !== 'emoji') {
+        var glass = block.wiicons === 'glass';
         return (
           '<svg class="weatherinfo-svg' +
-          (glass ? " weatherinfo-glass" : "") +
+          (glass ? ' weatherinfo-glass' : '') +
           '" viewBox="0 0 64 64" role="img" aria-label="' +
           esc(description(weather, language, rainMm)) +
           '"><title>' +
           esc(description(weather, language, rainMm)) +
-          "</title>" +
+          '</title>' +
           (glass ? glassIcon(icon[0]) : SVG_ICONS[icon[0]]) +
-          "</svg>"
+          '</svg>'
         );
       }
       return (
@@ -1072,10 +1068,10 @@ var DT_weatherinfo = (function () {
         icon[1] +
         '">' +
         SHAPES[icon[0]] +
-        "</span>"
+        '</span>'
       );
     }
-    return "";
+    return '';
   }
 
   // The text: all parts after each other on one row, in the order of the
@@ -1089,8 +1085,8 @@ var DT_weatherinfo = (function () {
     return texts.length
       ? '<div class="weatherinfo-row weatherinfo-weather">' +
           texts.join('<span class="weatherinfo-dot"> ● </span>') +
-          "</div>"
-      : "";
+          '</div>'
+      : '';
   }
 
   // Height of a bar in percent of the bars area, from the raw Buienradar
@@ -1102,13 +1098,13 @@ var DT_weatherinfo = (function () {
   // The rain part of the card: bars while rain is in the forecast, else the
   // droplet and the status text.
   function rainCardHtml(res, block) {
-    if (!res.rain || !res.rain.length) return "";
+    if (!res.rain || !res.rain.length) return '';
     var language = lang(block);
     var parsed = parseRain(res.rain);
     var status =
       '<div class="weatherinfo-status">' +
       rainStatus(parsed, language) +
-      "</div>";
+      '</div>';
     if (!parsed.maxRaw || hasBackground(block)) {
       // Dry, or the wave in the background shows the forecast: only the
       // droplet and the status, without a timeline.
@@ -1116,7 +1112,7 @@ var DT_weatherinfo = (function () {
         '<div class="weatherinfo-rain weatherinfo-rain-dry"><div class="weatherinfo-dry">' +
         DROPLET +
         status +
-        "</div></div>"
+        '</div></div>'
       );
     }
     var rows = res.rain.slice(0, BAR_COUNT_MAX);
@@ -1125,25 +1121,25 @@ var DT_weatherinfo = (function () {
         var raw = parseInt(row[0], 10) || 0;
         return (
           '<i class="weatherinfo-bar' +
-          (raw > 0 ? " weatherinfo-bar-wet" : "") +
+          (raw > 0 ? ' weatherinfo-bar-wet' : '') +
           '" style="height:' +
           barHeight(raw) +
           '%"></i>'
         );
       })
-      .join("");
-    var last = rows[rows.length - 1][1] || "";
+      .join('');
+    var last = rows[rows.length - 1][1] || '';
     return (
       '<div class="weatherinfo-rain">' +
       '<div class="weatherinfo-timeline"><span>' +
-      esc(DT_function.t("weatherinfo_now", language === "en" ? "now" : "nu")) +
+      esc(DT_function.t('weatherinfo_now', language === 'en' ? 'now' : 'nu')) +
       '</span><div class="weatherinfo-bars">' +
       bars +
-      "</div><span>" +
+      '</div><span>' +
       esc(last) +
-      "</span></div>" +
+      '</span></div>' +
       status +
-      "</div>"
+      '</div>'
     );
   }
 
@@ -1152,92 +1148,92 @@ var DT_weatherinfo = (function () {
   function cardHtml(res, block) {
     var language = lang(block);
     var weather = res.weather;
-    var main = "";
+    var main = '';
     if (weather) {
       var rain = res.rain ? parseRain(res.rain) : null;
       var rainMm = rain ? rain.mmNow : 0;
       main =
         '<div class="weatherinfo-main">' +
-        (showIcon(block) ? partHtml("logo", res, block) : "") +
+        (showIcon(block) ? partHtml('logo', res, block) : '') +
         '<div class="weatherinfo-now">' +
-        (typeof weather.temperature === "number"
+        (typeof weather.temperature === 'number'
           ? '<div class="weatherinfo-temp">' +
-            esc(fmt(weather.temperature, language) + "°") +
-            "</div>"
-          : "") +
+            esc(fmt(weather.temperature, language) + '°') +
+            '</div>'
+          : '') +
         '<div class="weatherinfo-sub"><div>' +
         esc(description(weather, language, rainMm)) +
-        "</div><div>" +
+        '</div><div>' +
         esc(windText(weather, language)) +
-        "</div></div></div></div>";
+        '</div></div></div></div>';
     }
     var rainHtml = rainCardHtml(res, block);
     return main || rainHtml
       ? '<div class="weatherinfo-row weatherinfo-card' +
           (hasBackground(block) && res.rain && parseRain(res.rain).maxRaw
-            ? " weatherinfo-wave"
-            : "") +
+            ? ' weatherinfo-wave'
+            : '') +
           '">' +
           main +
           rainHtml +
-          "</div>"
-      : "";
+          '</div>'
+      : '';
   }
 
   function render(me, res) {
     var block = me.block;
     var language = lang(block);
     var html =
-      block.wilayout === "classic"
+      block.wilayout === 'classic'
         ? partsHtml(res, block)
         : cardHtml(res, block);
     if (res.rain && showRainfall(block)) {
       var texts = TEXTS[language];
       html +=
         '<div class="weatherinfo-row weatherinfo-rainfall"><span class="weatherinfo-label">' +
-        esc(DT_function.t("weatherinfo_rainfall", "Rainfall")) +
+        esc(DT_function.t('weatherinfo_rainfall', 'Rainfall')) +
         '</span><span class="weatherinfo-value">' +
-        esc(fmt(parseRain(res.rain).mmNow, language) + " " + texts.unit) +
-        "</span></div>";
+        esc(fmt(parseRain(res.rain).mmNow, language) + ' ' + texts.unit) +
+        '</span></div>';
     }
     if (res.errors && res.errors.length) {
-      DT_function.widgetLog("Weather info", res.errors.join(" "));
+      DT_function.widgetLog('Weather info', res.errors.join(' '));
       html +=
         '<div class="weatherinfo-row weatherinfo-error">' +
-        esc(res.errors.join(" ")) +
-        "</div>";
+        esc(res.errors.join(' ')) +
+        '</div>';
     }
     me.$mountPoint
-      .find(".dt_state")
-      .html('<div class="weatherinfo-rows">' + html + "</div>");
+      .find('.dt_state')
+      .html('<div class="weatherinfo-rows">' + html + '</div>');
     updateBackground(me, res);
   }
 
   function isOn(value) {
-    return value === true || value === 1 || String(value) === "true";
+    return value === true || value === 1 || String(value) === 'true';
   }
 
   // On unless it is switched off.
   function showIcon(block) {
-    return String(block.wishowicon) !== "false" && block.wishowicon !== 0;
+    return String(block.wishowicon) !== 'false' && block.wishowicon !== 0;
   }
 
   function showRainfall(block) {
     return isOn(
-      typeof block.wishowrainfall === "string"
+      typeof block.wishowrainfall === 'string'
         ? block.wishowrainfall.toLowerCase()
-        : block.wishowrainfall,
+        : block.wishowrainfall
     );
   }
 
   function showError(me, text) {
-    DT_function.widgetLog("Weather info", text, "error");
+    DT_function.widgetLog('Weather info', text, 'error');
     me.$mountPoint
-      .find(".dt_state")
+      .find('.dt_state')
       .html(
         '<div class="weatherinfo-rows"><div class="weatherinfo-row weatherinfo-error">' +
           esc(text) +
-          "</div></div>",
+          '</div></div>'
       );
   }
 
@@ -1246,21 +1242,21 @@ var DT_weatherinfo = (function () {
     // Set on every refresh; empty removes the override.
     var fontSize = parseInt(block.wifontsize, 10);
     me.$mountPoint.css(
-      "--font-device-title",
-      fontSize >= 8 && fontSize <= 60 ? fontSize + "px" : "",
+      '--font-device-title',
+      fontSize >= 8 && fontSize <= 60 ? fontSize + 'px' : ''
     );
     var where = location(block);
     if (!where) {
       showError(
         me,
         DT_function.t(
-          "weatherinfo_nolocation",
-          "No location found. Enter the latitude and longitude in the widget settings.",
-        ),
+          'weatherinfo_nolocation',
+          'No location found. Enter the latitude and longitude in the widget settings.'
+        )
       );
       return;
     }
-    DT_function.bridge("weatherinfo/index.php", {
+    DT_function.bridge('weatherinfo/index.php', {
       lat: where.lat,
       lon: where.lon,
       pollMinutes: DT_function.clampNumber(block.wipollminutes, 5, 1, 60, true),
@@ -1273,10 +1269,10 @@ var DT_weatherinfo = (function () {
           me,
           DT_function.bridgeError(
             jqXHR,
-            DT_function.t("weatherinfo_error", "Unable to fetch the weather."),
-          ),
+            DT_function.t('weatherinfo_error', 'Unable to fetch the weather.')
+          )
         );
-      },
+      }
     );
   }
 })();
