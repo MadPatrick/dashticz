@@ -8409,20 +8409,12 @@ canvas {
 .trashcard-row.today .trashcard-kliko {
   animation: trashcard-bob 1.8s ease-in-out infinite;
 }
-.trashcard-row.tomorrow .trashcard-arrow {
-  animation: trashcard-nudge 1.6s ease-in-out infinite;
-}
 .trashcard-row.emptied .trashcard-kliko {
   opacity: 0.9;
 }
 @keyframes trashcard-bob {
   50% {
     transform: translateY(-3px);
-  }
-}
-@keyframes trashcard-nudge {
-  50% {
-    transform: translateX(4px);
   }
 }
 
@@ -8451,10 +8443,10 @@ canvas {
   padding: 0 8px;
 }
 .trash.trash-card .trashcard-kliko {
-  height: 88cqh;
+  height: 100cqh;
   max-height: 240px;
   width: auto;
-  aspect-ratio: 76 / 96;
+  aspect-ratio: 60 / 86;
 }
 .trash.trash-card .trashcard-line {
   font-size: clamp(14px, 20cqh, 36px);
@@ -8494,6 +8486,10 @@ canvas {
 .trash.trash-card .trashcard-check {
   width: clamp(26px, 30cqh, 64px);
   height: clamp(26px, 30cqh, 64px);
+}
+.trash.trash-card .dt_content {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
 /*end garbage layout 2*/
 

@@ -772,7 +772,9 @@ SENSOR_LOCATIONS_TO_URL = {
     return (
       '<svg class="trashcard-kliko ' +
       state +
-      '" viewBox="-6 -6 76 96" aria-hidden="true">' +
+      '" viewBox="' +
+      (state === 'emptied' ? '-4 -8 76 98' : '2 4 60 86') +
+      '" aria-hidden="true">' +
       '<defs><linearGradient id="kb' +
       id +
       '" x1="0" x2="1"><stop offset="0" stop-color="' +
@@ -808,7 +810,7 @@ SENSOR_LOCATIONS_TO_URL = {
   }
 
   function arrowSvg() {
-    return '<svg class="trashcard-arrow" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 18C8 4 20 2 30 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M31 10l-9-1 5-6z" fill="currentColor" transform="rotate(14 28 8)"/></svg>';
+    return '<svg class="trashcard-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 7v7M12 16.8v.6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
   }
 
   function checkSvg() {

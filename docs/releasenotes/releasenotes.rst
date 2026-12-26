@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2195 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the bin uses the full height of the tile, and the moving arrow is replaced by a still exclamation badge next to Put out.
+
 v4.2194 (26-12-2026)
 ----------------------
 

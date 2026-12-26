@@ -1,4 +1,4 @@
 {
-    "version": "4.2194",
-    "last_changes": "Garbage widget layout 2: bigger bin and text limits, so the card also fills larger tiles such as 8x5."
+    "version": "4.2195",
+    "last_changes": "Garbage widget layout 2: the bin uses the full height of the tile, and the moving arrow is replaced by a still exclamation badge next to Put out."
 }
