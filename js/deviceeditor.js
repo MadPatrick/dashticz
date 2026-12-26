@@ -1473,6 +1473,7 @@ var DashticzDeviceEditor = (function () {
         needle: definition.needle === true,
         // Selector Switch "Compact" layout (js/blocks.js getSelectorSwitch()).
         compactSelector: definition.compactSelector === true,
+        compactStyle: _compactStyle(definition.compactStyle),
         // Reverse icon dimming (js/blocks.js applyBlockIconStyle()).
         reverseicon: definition.reverseicon === true,
         fontsizeTitle: _parseTextFontSize(definition.fontsize_title, true),
@@ -2029,6 +2030,13 @@ var DashticzDeviceEditor = (function () {
         .appendTo($button);
       $grid.append($button);
     });
+  }
+
+  // How a compact Selector Switch shows two to four levels (js/blocks.js
+  // getSelectorSwitch()): '' = buttons next to each other.
+  var COMPACT_STYLES = ['', 'slide', 'shutter'];
+  function _compactStyle(value) {
+    return COMPACT_STYLES.indexOf(value) > 0 ? value : '';
   }
 
   // Per-device text style (Device Config -> Text): title/value font size in
@@ -2730,6 +2738,7 @@ var DashticzDeviceEditor = (function () {
         needle: configured.needle === true,
         // Selector Switch "Compact" layout (js/blocks.js getSelectorSwitch()).
         compactSelector: configured.compactSelector === true,
+        compactStyle: _compactStyle(configured.compactStyle),
         reverseicon: configured.reverseicon === true,
         fontsizeTitle: _parseTextFontSize(configured.fontsize_title, true),
         fontsizeValue: _parseTextFontSize(configured.fontsize_value, true),
@@ -12056,6 +12065,9 @@ var DashticzDeviceEditor = (function () {
         return String(row.field || '').toLowerCase() === 'compacticons';
       });
       if (compactIconsRowIndex > -1) customRows.splice(compactIconsRowIndex, 1);
+      customRows = customRows.filter(function (row) {
+        return String(row.field || '').toLowerCase() !== 'compactstyle';
+      });
     }
 
     var visualMode =
@@ -12271,10 +12283,41 @@ var DashticzDeviceEditor = (function () {
       html +=
         '<div class="form-text">' + _esc(t.compact_selector_help) + '</div>';
       var compactLevels = _selectorLevels(barLiveDevice);
+      // The styles are for two to four levels; keep a saved one editable when
+      // the live device is not available.
+      if (
+        (compactLevels.length >= 2 && compactLevels.length <= 4) ||
+        (!compactLevels.length && options.compactStyle)
+      ) {
+        html +=
+          '<div class="mt-2 de-compact-style' +
+          (options.compactSelector === true ? '' : ' d-none') +
+          '"><label class="form-label small" for="de-config-compact-style">' +
+          _esc(t.compact_style) +
+          '</label><select class="form-select" id="de-config-compact-style">' +
+          COMPACT_STYLES.map(function (style) {
+            return (
+              '<option value="' +
+              style +
+              '"' +
+              (style === _compactStyle(options.compactStyle)
+                ? ' selected'
+                : '') +
+              '>' +
+              _esc(t['compact_style_' + (style || 'buttons')]) +
+              '</option>'
+            );
+          }).join('') +
+          '</select></div>';
+      }
       if (compactLevels.length) {
+        // The shutter pictures take the place of the icons.
         html +=
           '<div class="mt-2 de-compact-icons' +
-          (options.compactSelector === true ? '' : ' d-none') +
+          (options.compactSelector === true &&
+          _compactStyle(options.compactStyle) !== 'shutter'
+            ? ''
+            : ' d-none') +
           '"><div class="form-label small">' +
           _esc(t.compact_icons) +
           '</div>' +
@@ -12805,11 +12848,20 @@ var DashticzDeviceEditor = (function () {
         return;
       closeCustomImagePickers();
     });
-    $popup.on('change', '#de-config-compact-selector', function () {
-      $popup
-        .find('.de-compact-icons')
-        .toggleClass('d-none', !$(this).prop('checked'));
-    });
+    $popup.on(
+      'change',
+      '#de-config-compact-selector, #de-config-compact-style',
+      function () {
+        var on = $('#de-config-compact-selector').prop('checked');
+        $popup.find('.de-compact-style').toggleClass('d-none', !on);
+        $popup
+          .find('.de-compact-icons')
+          .toggleClass(
+            'd-none',
+            !on || $('#de-config-compact-style').val() === 'shutter'
+          );
+      }
+    );
     $popup.on('click', '.de-compact-icon-toggle', function () {
       var $panel = $(this)
         .closest('.de-compact-icon-row')
@@ -13170,6 +13222,10 @@ var DashticzDeviceEditor = (function () {
         updated.compactSelector = $('#de-config-compact-selector').prop(
           'checked'
         );
+        if ($('#de-config-compact-style').length)
+          updated.compactStyle = _compactStyle(
+            $('#de-config-compact-style').val()
+          );
         if ($popup.find('.de-compact-icon-row').length) {
           var pendingCompactIcons = {};
           $popup.find('.de-compact-icon-row').each(function () {
@@ -14783,8 +14839,11 @@ var DashticzDeviceEditor = (function () {
           // Selector Switch Compact layout, same as for a plain device below.
           delete specialCustomFields.compactSelector;
           delete specialCustomFields.compactIcons;
+          delete specialCustomFields.compactStyle;
           if (specialOptions.compactSelector === true) {
             specialCustomFields.compactSelector = true;
+            if (specialOptions.compactStyle)
+              specialCustomFields.compactStyle = specialOptions.compactStyle;
             if (
               specialOptions.compactIcons &&
               Object.keys(specialOptions.compactIcons).length
@@ -14988,8 +15047,11 @@ var DashticzDeviceEditor = (function () {
       // props). Written only when on; unchecking removes it.
       delete customFields.compactSelector;
       delete customFields.compactIcons;
+      delete customFields.compactStyle;
       if (options.compactSelector === true) {
         customFields.compactSelector = true;
+        if (options.compactStyle)
+          customFields.compactStyle = options.compactStyle;
         if (options.compactIcons && Object.keys(options.compactIcons).length)
           customFields.compactIcons = options.compactIcons;
       }

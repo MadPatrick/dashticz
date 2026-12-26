@@ -4,21 +4,26 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// The compact Selector Switch with two to four levels is a switch with a
-// sliding knob (js/blocks.js selectorKnob(), themes/modern-dark).
+// The compact Selector Switch with two to four levels as a switch with a
+// sliding knob (js/blocks.js selectorKnob(), themes/modern-dark) and as pictures
+// of a roller shutter (shutterPicture()).
 
 const baseUrl = process.env.DASHTICZ_TEST_URL || 'http://build:8082';
 const root = path.join(__dirname, '..');
 
 const SECTION = `
 config['theme'] = 'modern-dark';
-blocks['shutter'] = {idx: 9001, width: 3, hide_data: false, last_update: false, image: 'custom/blinds.png', compactSelector: true};
-blocks['scene'] = {idx: 9002, width: 3, last_update: false, compactSelector: true};
+// [grid-layout-editor-start]
+blocks['shutter'] = {idx: 9001, width: 3, hide_data: false, last_update: false, image: 'custom/blinds.png', compactSelector: true, compactStyle: 'slide'};
+blocks['scene'] = {idx: 9002, width: 3, last_update: false, compactSelector: true, compactStyle: 'slide'};
+blocks['device_9001'] = {idx: 9001, width: 3, last_update: false, image: 'custom/blinds.png', compactSelector: true, compactStyle: 'shutter'};
 if (typeof screens === 'undefined') var screens = {}
 screens[1] = {layout: 'grid', gridColumns: 12, rowHeight: 10, gap: 5, mobileLayout: 'stack', blocks: [
   {key: 'shutter', grid: {x: 1, y: 1, w: 4, h: 9}},
   {key: 'scene', grid: {x: 5, y: 1, w: 4, h: 9}},
+  {key: 'device_9001', grid: {x: 9, y: 1, w: 4, h: 9}},
 ]};
+// [grid-layout-editor-end]
 `;
 
 let cfgName = '';
@@ -45,7 +50,8 @@ test.beforeEach(async ({ request }, testInfo) => {
 
 test.afterEach(async ({ page }) => {
   await page.goto('about:blank').catch(() => {});
-  fs.rmSync(cfgPath, { force: true });
+  for (const file of [cfgPath, cfgPath + '.lock'])
+    fs.rmSync(file, { force: true });
 });
 
 const setDevice = (page, idx, Name, names, Level) =>
@@ -121,10 +127,56 @@ test('the knob slides to the level that is tapped', async ({ browser }) => {
     await knobAt(2);
     await expect(buttons.nth(2)).toHaveClass(/active/);
 
+    // The same device as pictures: 0, 4 and 8 slats, closed is chosen.
+    const pictures = page.locator('.mh.dt-sc-shutter');
+    await expect(pictures).toHaveCount(1);
+    const slats = [];
+    for (const button of await pictures.locator('.btn').all()) {
+      slats.push(await button.locator('.dt-shutter-slat').count());
+      const size = await button.boundingBox();
+      expect(size.height).toBeGreaterThanOrEqual(60);
+      expect(size.width).toBeGreaterThanOrEqual(60);
+    }
+    expect(slats).toEqual([0, 4, 8]);
+    await expect(pictures.locator('.btn.active')).toHaveText('Dicht');
+    await pictures.locator('.btn').nth(1).tap();
+    await expect(pictures.locator('.btn.active')).toHaveText('Half');
+
     // A level that is none of the buttons has no knob.
     await setDevice(page, 9001, 'Bay 1', 'Open|Half|Dicht', 55);
     await expect(tile.locator('.dt-sc-knob')).toHaveCount(0);
   } finally {
     await context.close();
   }
+});
+
+test('the style is saved from Device Config', async ({ page }) => {
+  test.setTimeout(60000);
+  page.on('dialog', (dialog) => dialog.accept().catch(() => {}));
+  await page.goto(`${baseUrl}/?cfg=${cfgName}`);
+  await page
+    .locator('#loaderHolder')
+    .waitFor({ state: 'hidden', timeout: 30000 });
+  await setDevice(page, 9001, 'Bay 1', 'Open|Half|Dicht', 0);
+  const tile = page.locator('.screen1 [data-grid-block="device_9001"]');
+  await expect(tile.locator('.dt-shutter')).toHaveCount(3);
+
+  await page.locator('.screen1 .layouteditoricon').click();
+  await expect(page.locator('body')).toHaveClass(/dle-active/);
+  await tile.locator('.dle-config-button').first().click();
+  const style = page.locator('#de-config-compact-style');
+  const icons = page.locator('.de-compact-icons');
+  await expect(style).toHaveValue('shutter');
+  await expect(icons).toBeHidden(); // the pictures replace the icons
+  await page.locator('#de-config-compact-selector').uncheck();
+  await expect(style).toBeHidden();
+  await page.locator('#de-config-compact-selector').check();
+  await style.selectOption('slide');
+  await expect(icons).toBeVisible();
+  const saved = page.waitForResponse(/\/js\/saveblocks\.php/);
+  await page.locator('#de-config-ok').click();
+  expect((await saved).status()).toBe(200);
+  expect(fs.readFileSync(cfgPath, 'utf8')).toMatch(
+    /blocks\['device_9001'\] = \{[^\n]*compactSelector:true[^\n]*compactStyle:'slide'/
+  );
 });

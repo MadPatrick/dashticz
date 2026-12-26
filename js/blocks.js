@@ -1944,7 +1944,9 @@ function getSelectorSwitch(block) {
       typeof device['SelectorStyle'] !== 'undefined' &&
       device['SelectorStyle'] == 1
     ) {
-      block.$mountPoint.find('.mh').removeClass('dt-selector-compact');
+      block.$mountPoint
+        .find('.mh')
+        .removeClass('dt-selector-compact dt-sc-shutter');
       html += '<div class="col-xs-8 col-data">';
       if (!hideTitle(block))
         html += '<strong class="title">' + block.title + '</strong><br />';
@@ -2006,9 +2008,16 @@ function getSelectorSwitch(block) {
         'fas fa-chevron-down',
       ];
       block.$mountPoint.find('.mh').toggleClass('dt-selector-compact', compact);
-      // Two to four levels are one switch: a knob slides to the chosen level.
-      var slide =
-        compact && visibleLevels.length >= 2 && visibleLevels.length <= 4;
+      // Two to four levels can also be shown as one switch with a knob that
+      // slides to the chosen level (compactStyle 'slide'), or as buttons with
+      // a picture of the roller shutter in that position ('shutter').
+      var style =
+        compact && visibleLevels.length >= 2 && visibleLevels.length <= 4
+          ? block.compactStyle
+          : '';
+      var slide = style === 'slide';
+      var shutter = style === 'shutter';
+      block.$mountPoint.find('.mh').toggleClass('dt-sc-shutter', shutter);
       var knob = slide
         ? selectorKnob(
             block,
@@ -2036,7 +2045,7 @@ function getSelectorSwitch(block) {
           if (nv.value * 10 == parseFloat(device['Level'])) st = 'active';
           var checked = st ? ' checked' : '';
           var levelIcon = '';
-          if (compact) {
+          if (compact && !shutter) {
             levelIcon = String(
               (block.compactIcons && block.compactIcons[nv.value]) ||
                 (visibleLevels.length === 3
@@ -2069,7 +2078,12 @@ function getSelectorSwitch(block) {
             '>';
           if (levelIcon)
             html += '<i class="' + levelIcon + '" aria-hidden="true"></i>';
-          html += nv.name;
+          html += shutter
+            ? shutterPicture(visibleLevels, visibleLevels.indexOf(nv)) +
+              '<span>' +
+              nv.name +
+              '</span>'
+            : nv.name;
           html += '</label>';
         }
       }
@@ -2098,6 +2112,39 @@ function getSelectorSwitch(block) {
     }
   }
   return html;
+}
+
+/* A window with a roller shutter for the level at this position. The first
+   level is open and the last one closed, unless the names say otherwise. */
+var shutterCount = 0;
+function shutterPicture(levels, position) {
+  var id = 'dt-shutter-' + ++shutterCount;
+  var last = levels.length - 1;
+  var reversed =
+    /dicht|clos|gesloten|ferm|geschlossen|\bzu\b|down|neer/i.test(
+      levels[0].name
+    ) || /open|ouvert|offen|\bup\b/i.test(levels[last].name);
+  var slats = Math.round(((reversed ? last - position : position) / last) * 8);
+  var html =
+    '<svg class="dt-shutter" viewBox="0 0 60 58" width="46" height="45" aria-hidden="true">' +
+    '<linearGradient id="' +
+    id +
+    '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#29507f"/><stop offset="1" stop-color="#92704f"/></linearGradient>' +
+    '<rect x="6" y="8" width="48" height="44" fill="url(#' +
+    id +
+    ')"/>' +
+    '<path class="dt-shutter-bars" d="M30 8v44M6 30h48"/>';
+  for (var i = 0; i < slats; i++) {
+    html +=
+      '<rect class="dt-shutter-slat" x="6" y="' +
+      (9 + i * 5.4) +
+      '" width="48" height="4.6" rx="1"/>';
+  }
+  return (
+    html +
+    '<rect class="dt-shutter-frame" x="5" y="7" width="50" height="46" rx="2"/>' +
+    '<rect class="dt-shutter-box" x="2" y="2" width="56" height="7" rx="2"/></svg>'
+  );
 }
 
 /* The knob of the compact Selector Switch, at the level with this position

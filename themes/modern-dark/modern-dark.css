@@ -791,8 +791,8 @@
   color: var(--sc-btn-icon-on) !important;
 }
 
-/* Two to four levels are one switch: a rounded track with a knob that slides
-   to the chosen level (js/blocks.js selectorKnob()). */
+/* Style 'slide': a rounded track with a knob that slides to the chosen level
+   (js/blocks.js selectorKnob()). */
 .transbg.mh.dt-selector-compact .selector-buttons.dt-sc-slide {
   --sc-text-size: clamp(11px, 17cqh, 16px);
   --sc-pad: 3px;
@@ -874,5 +874,96 @@
 @container (min-width: 230px) {
   .transbg.mh.dt-selector-compact .dt-sc-slide .btn.dt-sc-default > i {
     display: none;
+  }
+}
+
+/* Style 'shutter': every level is a button with a picture of the roller
+   shutter in that position. The pictures replace the icon of the block, so
+   the buttons get the full width below the title. */
+.transbg.mh.dt-selector-compact.dt-sc-shutter > .col-icon {
+  display: none;
+}
+
+.transbg.mh.dt-selector-compact.dt-sc-shutter > .col-data {
+  position: static;
+  width: 100%;
+}
+
+.transbg.mh.dt-selector-compact.dt-sc-shutter .selector-buttons {
+  position: absolute;
+  top: 38px;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  max-width: none;
+  margin: 0;
+  gap: 8px;
+  transform: none;
+}
+
+.transbg.mh.dt-selector-compact.dt-sc-shutter .selector-buttons .btn {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+  padding: 4px !important;
+  overflow: hidden;
+  border-radius: 10px !important;
+  font-size: clamp(11px, 13cqh, 15px) !important;
+  line-height: 1.2;
+}
+
+.transbg.mh.dt-selector-compact.dt-sc-shutter .selector-buttons .btn.active {
+  color: var(--sc-btn-icon-on);
+  font-weight: 600;
+}
+
+.dt-sc-shutter .dt-shutter {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  height: calc(100% - 22px);
+  opacity: 0.55;
+}
+
+.dt-sc-shutter .btn.active .dt-shutter {
+  opacity: 1;
+}
+
+.dt-shutter-bars {
+  fill: none;
+  stroke: #14202f;
+  stroke-width: 2;
+}
+
+.dt-shutter-slat {
+  fill: #8dbdf6;
+}
+
+.dt-shutter-frame {
+  fill: none;
+  stroke: #6f9cd3;
+  stroke-width: 2;
+}
+
+.dt-shutter-box {
+  fill: #5b8fd0;
+}
+
+/* A low block has no room for the name below the picture. */
+@container (max-height: 94px) {
+  .transbg.mh.dt-selector-compact.dt-sc-shutter .selector-buttons {
+    top: 32px;
+    bottom: 6px;
+  }
+
+  .transbg.mh.dt-selector-compact.dt-sc-shutter .selector-buttons .btn {
+    flex-direction: row;
+    padding: 2px 4px !important;
+  }
+
+  .dt-sc-shutter .dt-shutter {
+    height: 100%;
   }
 }
