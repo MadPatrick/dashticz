@@ -814,9 +814,9 @@ SENSOR_LOCATIONS_TO_URL = {
     );
   }
 
-  // Still arrow to the right: the bin goes out to the curb.
+  // Arrow in a circle with a soft ring that pulses: the bin goes out to the curb.
   function arrowSvg() {
-    return '<svg class="trashcard-check trashcard-arrow" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12h22M17 4l9 8l-9 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<svg class="trashcard-check trashcard-arrow" viewBox="0 0 40 28" aria-hidden="true"><circle class="trashcard-ring" cx="20" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="14" r="11" fill="currentColor"/><path d="M13 14h13M21 9l5 5l-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
   }
 
   function checkSvg() {

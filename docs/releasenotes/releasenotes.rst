@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2200 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the arrow on the day before is an arrow in a circle with a soft ring that pulses.
+
 v4.2199 (26-12-2026)
 ----------------------
 
