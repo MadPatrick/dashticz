@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2212 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget layout 2: larger ON/OFF pill, and the title and artist line is 2 px larger.
+
 v4.2211 (26-12-2026)
 ----------------------
 
