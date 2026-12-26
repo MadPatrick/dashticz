@@ -8473,6 +8473,28 @@ canvas {
 .trash.trash-card .trashcard-swoosh {
   height: 45%;
 }
+.trash.trash-card .trashcard-text {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 2px;
+}
+.trash.trash-card .trashcard-line {
+  font-size: clamp(14px, min(30cqh, 6.5cqw), 48px);
+  white-space: nowrap;
+}
+.trash.trash-card .trashcard-second {
+  font-size: clamp(12px, min(22cqh, 4.6cqw), 34px);
+  white-space: nowrap;
+}
+.trash.trash-card .trashcard-arrow {
+  width: clamp(34px, 30cqh, 60px);
+}
+.trash.trash-card .trashcard-check {
+  width: clamp(26px, 30cqh, 48px);
+  height: clamp(26px, 30cqh, 48px);
+}
 /*end garbage layout 2*/
 
 /*battery level*/

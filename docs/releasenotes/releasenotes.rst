@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2193 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the line (Tomorrow : GFT) and the status (Put out or the check mark) now sit next to each other, so the text can be bigger. The status moves below only when the tile is too narrow.
+
 v4.2192 (26-12-2026)
 ----------------------
 
