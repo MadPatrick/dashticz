@@ -8341,33 +8341,79 @@ canvas {
   text-align: right;
 }
 /*end garbage*/
-/*garbage layout 1: bins side by side*/
+/*garbage layout 1: bins side by side, scaled to the space below the title*/
+.trash.trash-cols .dt_content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.trash.trash-cols .dt_state {
+  container-type: size;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 110px;
+  margin: 0 !important;
+}
+.trash.trash-cols .dt_title {
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+.dt-grid-layout:not(.dt-grid-mobile-stack)
+  > .dt-grid-item
+  > .trash.trash-cols
+  .dt_state {
+  min-height: 0;
+}
+.trash.trash-cols .state {
+  float: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
 .trashcols {
   display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
+  height: 100%;
 }
+/* A borderless panel per pickup. Its own container, so that the text also
+   fits when there are more pickups next to each other. */
 .trashcol {
+  container-type: inline-size;
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  text-align: center;
+  height: 100%;
+  padding: 3cqh 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
 }
-.trashcol .trashtype {
+.trash .trashcol .trashtype,
+.trash .trashcol .trashdate {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(9px, min(19cqh, 16cqw), 34px);
+  line-height: 1.2;
+  text-align: center !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trash .trashcol .trashtype {
   font-weight: 800;
-  white-space: nowrap;
 }
-.trashcol .trashcan {
-  margin: 4px 0;
-  max-width: 48px;
+.trash .trashcol .trashcan {
+  flex: 1 1 0;
   width: 100%;
-  height: auto;
-}
-.trashcol .trashdate {
-  white-space: nowrap;
+  max-width: 100% !important;
+  height: 0;
+  min-height: 0;
+  margin: 2cqh 0;
+  object-fit: contain;
 }
 /*end garbage layout 1*/
 /*garbage layout 2: card with a 3D bin*/

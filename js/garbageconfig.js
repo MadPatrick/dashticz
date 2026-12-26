@@ -527,14 +527,24 @@
         image.style.removeProperty('left');
       }
 
+      // Layout 1 with the bins side by side centers each bin in its own panel.
+      var inColumn = !!image.closest('.trashcol');
+      if (inColumn) image.style.removeProperty('left');
+
       var scale = positiveNumber(definition[SCALE_FIELD]);
+      // At 100% the bin already fills its panel, so there it can only shrink.
+      if (scale && inColumn) scale = Math.min(scale, 100);
       if (scale) {
         image.style.setProperty(
           'transform',
           'scale(' + scale / 100 + ')',
           'important'
         );
-        image.style.setProperty('transform-origin', 'left center', 'important');
+        image.style.setProperty(
+          'transform-origin',
+          inColumn ? 'center' : 'left center',
+          'important'
+        );
       } else {
         image.style.removeProperty('transform');
         image.style.removeProperty('transform-origin');

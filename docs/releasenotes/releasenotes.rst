@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2207 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 1: the bins and the text scale with the tile, so they also fit a low tile, and each pickup has its own borderless panel. The theme offset and a Bin scale above 100% no longer push the bins over the text.
+
 v4.2206 (26-12-2026)
 ----------------------
 

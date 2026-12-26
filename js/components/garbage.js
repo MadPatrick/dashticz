@@ -662,21 +662,19 @@ SENSOR_LOCATIONS_TO_URL = {
             ? garbage.summary.charAt(0).toUpperCase() + garbage.summary.slice(1)
             : name),
       color: styles.length ? ' style="' + styles.join(';') + '"' : '',
-      // Layout 1: each pickup gets its own 3D bin in the waste type color,
-      // and a readable text color for the type.
-      binUri: klikoUri(
-        parseHex(
-          me.block.use_colors || me.block.icon_use_colors
-            ? me.block.garbage[garbage.garbageType].code
-            : '#8a8f98'
-        ),
-        garbage.garbageType
-      ),
-      accent: me.block.use_colors
-        ? 'rgb(' +
-          visibleColor(me.block.garbage[garbage.garbageType].code).join(',') +
-          ')'
-        : '#cfd6df',
+      // Layout 1: each pickup has its own 3D bin and type name in the waste
+      // type color, like layout 2. The row color applies to the day.
+      binUri: me.block.hideicon
+        ? ''
+        : klikoUri(
+            parseHex(me.block.garbage[garbage.garbageType].code),
+            garbage.garbageType
+          ),
+      accent:
+        'rgb(' +
+        visibleColor(me.block.garbage[garbage.garbageType].code).join(',') +
+        ')',
+      dateColor: rowColor || '',
     };
     if (garbage.date.isSame(moment(), 'day')) {
       result.trashDate = language.weekdays.today;
@@ -865,8 +863,7 @@ SENSOR_LOCATIONS_TO_URL = {
     return Math.min(Math.max(parseInt(me.block.daysahead, 10) || 1, 1), 14);
   }
 
-  // The bin as an image, so the existing icon column and the Bin scale
-  // setting keep working in layout 1.
+  // The bin as an image, so the Bin scale setting keeps working in layout 1.
   function klikoUri(rgb, type) {
     return (
       'data:image/svg+xml;charset=utf-8,' +
@@ -996,6 +993,12 @@ SENSOR_LOCATIONS_TO_URL = {
       me.cardDates = returnDates;
       return renderCard(me);
     }
+
+    // Layout 1 with the bins side by side fills the whole tile.
+    $(me.mountPoint + ' .trash').toggleClass(
+      'trash-cols',
+      parseInt(me.block.layout, 10) === 1
+    );
 
     var templateName = 'garbage_' + me.block.layout;
 

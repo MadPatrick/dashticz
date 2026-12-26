@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2207": "Garbage widget layout 1: the bins and the text scale with the tile, so they also fit a low tile, and each pickup has its own borderless panel. The theme offset and a Bin scale above 100% no longer push the bins over the text.",
     "4.2206": "Garbage widget layout 1: the pickups are shown side by side, each with its own 3D bin in the color of the waste type, the type above the bin and the day below it.",
     "4.2205": "Garbage widget layout 1: each pickup is a calendar block (day and month in the color of the waste type) with the type and the day to the right, next to the 3D bin.",
     "4.2204": "Garbage widget layout 1: the bin icon is now the same 3D bin as in layout 2, in the color of the first pickup (grey when Use icon colors is off). The Bin scale setting still works.",
