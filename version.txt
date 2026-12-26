@@ -1,4 +1,4 @@
 {
-    "version": "4.2205",
-    "last_changes": "Garbage widget layout 1: each pickup is a calendar block (day and month in the color of the waste type) with the type and the day to the right, next to the 3D bin."
+    "version": "4.2206",
+    "last_changes": "Garbage widget layout 1: the pickups are shown side by side, each with its own 3D bin in the color of the waste type, the type above the bin and the day below it."
 }

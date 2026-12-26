@@ -8341,44 +8341,33 @@ canvas {
   text-align: right;
 }
 /*end garbage*/
-/*garbage layout 1: calendar blocks*/
-.trashlist {
+/*garbage layout 1: bins side by side*/
+.trashcols {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+.trashcol {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-.trashline {
-  display: flex;
   align-items: center;
-  gap: 10px;
+  min-width: 0;
+  text-align: center;
 }
-.trashcal {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.3em;
-  padding: 2px 4px;
-  border: 2px solid;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  line-height: 1.05;
-}
-.trashcal b {
-  font-size: 1.1em;
-}
-.trashcal i {
-  font-style: normal;
-  font-size: 0.6em;
-  text-transform: uppercase;
-  color: #9aa6b4;
-}
-.trashline .trashtype {
+.trashcol .trashtype {
   font-weight: 800;
+  white-space: nowrap;
 }
-.trashline .trashdate {
-  margin-left: auto;
-  text-align: right;
+.trashcol .trashcan {
+  margin: 4px 0;
+  max-width: 48px;
+  width: 100%;
+  height: auto;
+}
+.trashcol .trashdate {
+  white-space: nowrap;
 }
 /*end garbage layout 1*/
 /*garbage layout 2: card with a 3D bin*/

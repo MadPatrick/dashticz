@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2206 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 1: the pickups are shown side by side, each with its own 3D bin in the color of the waste type, the type above the bin and the day below it.
+
 v4.2205 (26-12-2026)
 ----------------------
 

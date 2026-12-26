@@ -88,7 +88,11 @@ var DT_garbage = (function () {
 
   function renderTemplate(me) {
     var html = '';
-    if (me.block.hideicon || me.block.glayout === 2) {
+    if (
+      me.block.hideicon ||
+      me.block.glayout === 2 ||
+      parseInt(me.block.layout, 10) === 1
+    ) {
       html += '<div class="col-xs-12 col-data state">';
     } else {
       html += '<div class="col-xs-4 col-icon">';
@@ -658,15 +662,21 @@ SENSOR_LOCATIONS_TO_URL = {
             ? garbage.summary.charAt(0).toUpperCase() + garbage.summary.slice(1)
             : name),
       color: styles.length ? ' style="' + styles.join(';') + '"' : '',
-      // Calendar block of layout 1: day number, short month and the color of
-      // the waste type (neutral when Use colors is off).
-      dayNum: localizedDate.format('D'),
-      monthShort: localizedDate.format('MMM').replace('.', ''),
+      // Layout 1: each pickup gets its own 3D bin in the waste type color,
+      // and a readable text color for the type.
+      binUri: klikoUri(
+        parseHex(
+          me.block.use_colors || me.block.icon_use_colors
+            ? me.block.garbage[garbage.garbageType].code
+            : '#8a8f98'
+        ),
+        garbage.garbageType
+      ),
       accent: me.block.use_colors
         ? 'rgb(' +
           visibleColor(me.block.garbage[garbage.garbageType].code).join(',') +
           ')'
-        : '#8a96a5',
+        : '#cfd6df',
     };
     if (garbage.date.isSame(moment(), 'day')) {
       result.trashDate = language.weekdays.today;
@@ -976,7 +986,6 @@ SENSOR_LOCATIONS_TO_URL = {
   function addToContainer(me, returnDates) {
     var $div = me.$mountPoint;
     var $divState = $div.find('.state');
-    var $divImg = $div.find('img.trashcan');
     returnDates = filterReturnDates(me, returnDates);
     if (!returnDates.length) {
       $divState.text(garbageText('no_data', 'No collection data found'));
@@ -987,16 +996,6 @@ SENSOR_LOCATIONS_TO_URL = {
       me.cardDates = returnDates;
       return renderCard(me);
     }
-
-    // Same 3D bin as layout 2, in the color of the first pickup (grey when
-    // Use icon colors is off).
-    var firstType = returnDates[0].garbageType;
-    var binColor = me.block.icon_use_colors
-      ? me.block.garbage[firstType].code
-      : '#8a8f98';
-    $divImg
-      .attr('src', klikoUri(parseHex(binColor), firstType))
-      .css('opacity', '1');
 
     var templateName = 'garbage_' + me.block.layout;
 

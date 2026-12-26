@@ -1,8 +1,8 @@
-<div class="trashlist">
+<div class="trashcols">
 	{{#each items as | item |}}
-		<div class="{{item.rowClass}} trashline">
-			<span class="trashcal" style="border-color:{{item.accent}}"><b>{{item.dayNum}}</b><i>{{item.monthShort}}</i></span>
+		<div class="{{item.rowClass}} trashcol">
 			<span class="trashtype" style="color:{{item.accent}}">{{item.trashType}}</span>
+			<img class="trashcan" src="{{item.binUri}}" />
 			<span class="trashdate">{{item.trashDate}}</span>
 		</div>
 	{{/each}}

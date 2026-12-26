@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2206": "Garbage widget layout 1: the pickups are shown side by side, each with its own 3D bin in the color of the waste type, the type above the bin and the day below it.",
     "4.2205": "Garbage widget layout 1: each pickup is a calendar block (day and month in the color of the waste type) with the type and the day to the right, next to the 3D bin.",
     "4.2204": "Garbage widget layout 1: the bin icon is now the same 3D bin as in layout 2, in the color of the first pickup (grey when Use icon colors is off). The Bin scale setting still works.",
     "4.2203": "Garbage widget layout 2: the pulse of the arrow is twice as slow.",
