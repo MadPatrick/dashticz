@@ -2152,6 +2152,22 @@ function configwriter_extract_screen_block_owners($config, $excludeScreenNumber 
     return $owners;
 }
 
+/** Point the grid of one screen at another block key. */
+function configwriter_rename_grid_ref($config, $screenNumber, $from, $to)
+{
+    list($start, $end) = configwriter_editor_markers('grid-layout', $screenNumber);
+    $section = configwriter_extract_wrapped_section($config, $start, $end);
+    if ($section === '') {
+        return $config;
+    }
+    $renamed = preg_replace(
+        '/(\{\s*[\'"]?key[\'"]?\s*:\s*)([\'"])' . preg_quote($from, '/') . '\2/',
+        '${1}${2}' . $to . '${2}',
+        $section
+    );
+    return $renamed === null ? $config : str_replace($section, $renamed, $config);
+}
+
 /** Stable, readable prefix used when a key must be cloned for a screen. */
 function configwriter_screen_key_prefix($screenNumber)
 {

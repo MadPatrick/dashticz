@@ -2137,7 +2137,20 @@ var DashticzDeviceEditor = (function () {
     if (widgetTitleVisible[orderKey] === false) entry.hide_title = true;
     if (widget.id === 'garbage') {
       entry.displayTitle = widget.title;
-      _copyDefinedWidgetProperties(entry, definition, ['maxitems', 'maxdays']);
+      _copyDefinedWidgetProperties(entry, definition, [
+        'maxitems',
+        'maxdays',
+        'glayout',
+        'switchtime',
+        'daysahead',
+        'pickuptime',
+        'background',
+        'bgspeed',
+        'hideicon',
+        'icon_use_colors',
+        'use_colors',
+        'use_names',
+      ]);
     }
 
     if (widget.id === 'weather') {

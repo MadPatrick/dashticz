@@ -25,7 +25,17 @@ test('Garbage layout 2 setting is saved and rendered as a card', () => {
   );
   const editor = read('js/widgeteditor.js');
   assert.match(editor, /garbage_layout: _s\('garbage_layout', '1'\)/);
-  assert.match(editor, /'garbage_bgspeed',\n\s*\]/);
+  // The tile options are saved with the tile, not as a global setting.
+  assert.match(editor, /glayout: 'garbage_layout'/);
+  assert.match(editor, /_hydrateGarbageTile\(definition\)/);
+  assert.doesNotMatch(
+    editor,
+    /'garbage_use_cors_prefix',\n\s*'garbage_layout'/
+  );
+  assert.match(read('js/savewidgets.php'), /\$widget\['garbageTile'\]/);
+  for (const file of ['js/layouteditor.js', 'js/deviceeditor.js']) {
+    assert.match(read(file), /'maxdays',\s*'glayout',\s*'switchtime'/);
+  }
   const garbage = read('js/components/garbage.js');
   assert.match(
     garbage,
@@ -35,6 +45,8 @@ test('Garbage layout 2 setting is saved and rendered as a card', () => {
   assert.match(garbage, /function truckBackground\(me\)/);
   assert.match(read('js/savewidgets.php'), /'garbage_bgspeed'\s*=>\s*'number'/);
   assert.match(garbage, /function klikoUri\(rgb, type\)/);
+  assert.match(garbage, /function fillsTile\(me\)/);
+  assert.match(read('tpl/garbage_3.tpl'), /trashcal-day/);
   assert.match(garbage, /function renderCard\(me\)/);
   assert.match(css + read('css/creative.css'), /\.trashcard-kliko/);
 });

@@ -441,7 +441,20 @@ var DashticzWidgetEditor = (function () {
       icons: true,
     },
     calendar: { icalurl: true, calendars: true, maxitems: true },
-    garbage: { maxitems: true, maxdays: true },
+    garbage: {
+      maxitems: true,
+      maxdays: true,
+      glayout: true,
+      switchtime: true,
+      daysahead: true,
+      pickuptime: true,
+      background: true,
+      bgspeed: true,
+      hideicon: true,
+      icon_use_colors: true,
+      use_colors: true,
+      use_names: true,
+    },
     clock: {
       scale: true,
       showSeconds: true,
@@ -517,6 +530,49 @@ var DashticzWidgetEditor = (function () {
       values: true,
     },
   };
+
+  // Garbage options that every tile keeps for itself (block property: editor
+  // key). The global garbage_* settings are the start value of a tile that has
+  // none of its own; address and company stay global.
+  var garbageTileOptions = {
+    glayout: 'garbage_layout',
+    switchtime: 'garbage_switchtime',
+    daysahead: 'garbage_daysahead',
+    pickuptime: 'garbage_pickuptime',
+    background: 'garbage_background',
+    bgspeed: 'garbage_bgspeed',
+    hideicon: 'garbage_hideicon',
+    icon_use_colors: 'garbage_icon_use_colors',
+    use_colors: 'garbage_use_colors',
+    use_names: 'garbage_use_names',
+  };
+  var garbageTileSwitches = {
+    background: true,
+    hideicon: true,
+    icon_use_colors: true,
+    use_colors: true,
+    use_names: true,
+  };
+
+  function _garbageSwitch(value) {
+    return value === true || Number(value) ? 1 : 0;
+  }
+
+  function _hydrateGarbageTile(definition) {
+    var cfg = widgetConfigs.garbage;
+    if (typeof definition.maxitems !== 'undefined') {
+      cfg.garbage_maxitems = String(definition.maxitems);
+    }
+    if (typeof definition.maxdays !== 'undefined') {
+      cfg.garbage_maxdays = String(definition.maxdays);
+    }
+    Object.keys(garbageTileOptions).forEach(function (property) {
+      if (typeof definition[property] === 'undefined') return;
+      cfg[garbageTileOptions[property]] = garbageTileSwitches[property]
+        ? _garbageSwitch(definition[property])
+        : String(definition[property]);
+    });
+  }
 
   function _isManagedWidgetProperty(item, property) {
     if (commonManagedWidgetProperties[property]) return true;
@@ -1351,16 +1407,7 @@ var DashticzWidgetEditor = (function () {
             definition.maxitems
           );
         }
-        if (item.id === 'garbage') {
-          if (typeof definition.maxitems !== 'undefined') {
-            widgetConfigs.garbage.garbage_maxitems = String(
-              definition.maxitems
-            );
-          }
-          if (typeof definition.maxdays !== 'undefined') {
-            widgetConfigs.garbage.garbage_maxdays = String(definition.maxdays);
-          }
-        }
+        if (item.id === 'garbage') _hydrateGarbageTile(definition);
         if (
           item.id === 'clock' &&
           /^(basicclock|stationclock|flipclock|haymanclock|glassclock|miniclock)$/.test(
@@ -1906,12 +1953,7 @@ var DashticzWidgetEditor = (function () {
         widgetConfigs.calendar.calendar_maxitems = String(definition.maxitems);
       }
     } else if (item.id === 'garbage') {
-      if (typeof definition.maxitems !== 'undefined') {
-        widgetConfigs.garbage.garbage_maxitems = String(definition.maxitems);
-      }
-      if (typeof definition.maxdays !== 'undefined') {
-        widgetConfigs.garbage.garbage_maxdays = String(definition.maxdays);
-      }
+      _hydrateGarbageTile(definition);
     } else if (item.id === 'clock') {
       widgetConfigs.clock.clockType = definition.type || 'basicclock';
       [
@@ -4218,8 +4260,9 @@ var DashticzWidgetEditor = (function () {
         'select',
         gcfg.garbage_layout,
         {
-          1: lg.garbage_layout_1 || '1: List',
+          1: lg.garbage_layout_1 || '1: Bins side by side',
           2: lg.garbage_layout_2 || '2: Next container card',
+          3: lg.garbage_layout_3 || '3: Calendar blocks',
         }
       );
       fields += _cfgField(
@@ -4338,7 +4381,8 @@ var DashticzWidgetEditor = (function () {
         'garbage_row1_color',
         lg.garbage_row1_color || 'Row 1 color',
         'color',
-        gcfg.garbage_row1_color
+        gcfg.garbage_row1_color,
+        { default: '#ffffff' }
       );
       fields += _cfgField(
         'garbage_row2_fontsize',
@@ -4351,7 +4395,8 @@ var DashticzWidgetEditor = (function () {
         'garbage_row2_color',
         lg.garbage_row2_color || 'Row 2+ color',
         'color',
-        gcfg.garbage_row2_color
+        gcfg.garbage_row2_color,
+        { default: '#cccccc' }
       );
     } else if (item.id === 'postnl') {
       var pncfg = widgetConfigs.postnl || {};
@@ -6385,21 +6430,11 @@ var DashticzWidgetEditor = (function () {
         'garbage_maxitems',
         'garbage_maxdays',
         'garbage_width',
-        'garbage_hideicon',
-        'garbage_icon_use_colors',
-        'garbage_use_colors',
         'garbage_row1_fontsize',
         'garbage_row1_color',
         'garbage_row2_fontsize',
         'garbage_row2_color',
-        'garbage_use_names',
         'garbage_use_cors_prefix',
-        'garbage_layout',
-        'garbage_switchtime',
-        'garbage_daysahead',
-        'garbage_pickuptime',
-        'garbage_background',
-        'garbage_bgspeed',
       ],
       sonarr: ['sonarr_url', 'sonarr_apikey', 'sonarr_maxitems'],
       postnl: [
@@ -6524,6 +6559,13 @@ var DashticzWidgetEditor = (function () {
       entry.maxitems =
         parseInt(widgetConfigs.garbage.garbage_maxitems, 10) || 4;
       entry.maxdays = parseInt(widgetConfigs.garbage.garbage_maxdays, 10) || 32;
+      Object.keys(garbageTileOptions).forEach(function (property) {
+        var value = widgetConfigs.garbage[garbageTileOptions[property]];
+        if (typeof value === 'undefined' || value === '') return;
+        entry[property] = garbageTileSwitches[property]
+          ? _garbageSwitch(value)
+          : value;
+      });
     }
     if (item.id === 'weather') entry.provider = widgetConfigs.weather.provider;
     if (item.id === 'weather' && widgetConfigs.weather) {
@@ -6751,6 +6793,26 @@ var DashticzWidgetEditor = (function () {
     };
   }
 
+  // The page is not reloaded after a save from the Layout Editor. Without this,
+  // a next save there would send the old options of the Garbage tile again.
+  function _rememberGarbageTile(payload, result) {
+    if (typeof blocks === 'undefined') return;
+    payload.forEach(function (entry, index) {
+      if (entry.id !== 'garbage') return;
+      var key = (result && result.blockKeys && result.blockKeys[index]) || '';
+      if (!key) return;
+      var definition = $.extend({}, blocks[key] || blocks[entry.key]);
+      Object.keys(garbageTileOptions)
+        .concat('maxitems', 'maxdays')
+        .forEach(function (property) {
+          if (typeof entry[property] !== 'undefined') {
+            definition[property] = entry[property];
+          }
+        });
+      blocks[key] = definition;
+    });
+  }
+
   function _saveConfigOnly() {
     var payload = [];
     catalog.forEach(function (item) {
@@ -6769,7 +6831,10 @@ var DashticzWidgetEditor = (function () {
             gridMode: gridMode,
           },
           data.token
-        );
+        ).then(function (result) {
+          _rememberGarbageTile(payload, result);
+          return result;
+        });
       }
     );
   }

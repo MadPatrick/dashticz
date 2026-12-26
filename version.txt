@@ -1,4 +1,4 @@
 {
-    "version": "4.2209",
-    "last_changes": "Garbage widget layout 1: the panels no longer run past the bottom of the tile on screens with the stacked mobile layout, and there is equal space around them and more room around the text."
+    "version": "4.2211",
+    "last_changes": "Garbage widget: new layout 3 with one bin and a calendar block (day and month) per pickup. Garbage widget: the layout and the other display options (switch time, days ahead, collection time, background, icon and color switches) are now saved per tile, so a Garbage tile on another screen can look different. Address and company stay shared. A tile without its own options follows the global settings as before. Saving a new tile without choosing row colors no longer makes its text black."
 }

@@ -55,7 +55,7 @@ var DT_garbage = (function () {
       mapping: settings['garbage_mapping'],
       date_separator: ': ',
       layout: 1,
-      glayout: parseInt(settings['garbage_layout'], 10) === 2 ? 2 : 1,
+      glayout: parseInt(settings['garbage_layout'], 10) || 1,
       switchtime: settings['garbage_switchtime'] || '16:00',
       daysahead: parseInt(settings['garbage_daysahead'], 10) || 1,
       pickuptime: settings['garbage_pickuptime'] || '12:00',
@@ -86,13 +86,21 @@ var DT_garbage = (function () {
     },
   };
 
+  // The layout of this tile: 1 (bins side by side), 2 (card of the next
+  // container) or 3 (calendar blocks next to one bin).
+  function tileLayout(me) {
+    return parseInt(me.block.glayout, 10) || 1;
+  }
+
+  // Layout 1 and 3 fill the whole tile. The older templates (block option
+  // layout 0 and 2) keep the column with the bin.
+  function fillsTile(me) {
+    return tileLayout(me) === 3 || parseInt(me.block.layout, 10) === 1;
+  }
+
   function renderTemplate(me) {
     var html = '';
-    if (
-      me.block.hideicon ||
-      me.block.glayout === 2 ||
-      parseInt(me.block.layout, 10) === 1
-    ) {
+    if (me.block.hideicon || tileLayout(me) === 2 || fillsTile(me)) {
       html += '<div class="col-xs-12 col-data state">';
     } else {
       html += '<div class="col-xs-4 col-icon">';
@@ -675,6 +683,9 @@ SENSOR_LOCATIONS_TO_URL = {
         visibleColor(me.block.garbage[garbage.garbageType].code).join(',') +
         ')',
       dateColor: rowColor || '',
+      // Calendar block of layout 3.
+      dayNum: localizedDate.format('D'),
+      monthShort: localizedDate.format('MMM').replace('.', ''),
     };
     if (garbage.date.isSame(moment(), 'day')) {
       result.trashDate = language.weekdays.today;
@@ -989,16 +1000,12 @@ SENSOR_LOCATIONS_TO_URL = {
       return;
     }
 
-    if (me.block.glayout === 2) {
+    if (tileLayout(me) === 2) {
       me.cardDates = returnDates;
       return renderCard(me);
     }
 
-    // Layout 1 with the bins side by side fills the whole tile.
-    $(me.mountPoint + ' .trash').toggleClass(
-      'trash-cols',
-      parseInt(me.block.layout, 10) === 1
-    );
+    $(me.mountPoint + ' .trash').toggleClass('trash-fill', fillsTile(me));
 
     // The other templates (block option layout 0 and 2) keep one bin next to
     // the text, in the color of the first pickup (grey when Use icon colors
@@ -1019,16 +1026,19 @@ SENSOR_LOCATIONS_TO_URL = {
       )
       .css('opacity', '1');
 
-    var templateName = 'garbage_' + me.block.layout;
+    var templateName =
+      'garbage_' + (tileLayout(me) === 3 ? 3 : me.block.layout);
 
     return templateEngine.load(templateName).then(function (template) {
       var data = {
         trashSep: me.block.date_separator,
+        rowCount: returnDates.length,
       };
 
       data.items = returnDates.map(function (el, index) {
         return mapReturnDates(me, el, index === 0);
       });
+      data.binUri = data.items[0].binUri;
 
       $divState.html(template(data));
     });

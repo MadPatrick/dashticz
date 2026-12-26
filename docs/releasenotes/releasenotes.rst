@@ -1,6 +1,20 @@
 Release Notes
 =============
 
+v4.2211 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget: new layout 3 with one bin and a calendar block (day and month) per pickup.
+
+v4.2210 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget: the layout and the other display options (switch time, days ahead, collection time, background, icon and color switches) are now saved per tile, so a Garbage tile on another screen can look different. Address and company stay shared. A tile without its own options follows the global settings as before. Saving a new tile without choosing row colors no longer makes its text black.
+
 v4.2209 (26-12-2026)
 ----------------------
 

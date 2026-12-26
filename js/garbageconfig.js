@@ -527,12 +527,12 @@
         image.style.removeProperty('left');
       }
 
-      // Layout 1 with the bins side by side centers each bin in its own panel.
-      var inColumn = !!image.closest('.trashcol');
+      // Layout 1 and 3 place and size the bin themselves.
+      var inColumn = !!image.closest('.trashcol, .trashcal');
       if (inColumn) image.style.removeProperty('left');
 
       var scale = positiveNumber(definition[SCALE_FIELD]);
-      // At 100% the bin already fills its panel, so there it can only shrink.
+      // At 100% the bin already fills its space, so there it can only shrink.
       if (scale && inColumn) scale = Math.min(scale, 100);
       if (scale) {
         image.style.setProperty(
