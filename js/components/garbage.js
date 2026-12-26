@@ -55,6 +55,8 @@ var DT_garbage = (function () {
       mapping: settings['garbage_mapping'],
       date_separator: ': ',
       layout: 1,
+      glayout: parseInt(settings['garbage_layout'], 10) === 2 ? 2 : 1,
+      switchtime: settings['garbage_switchtime'] || '16:00',
       maxdays: settings['garbage_maxdays'] || 32,
       ignoressl: false,
       defaultGarbage: 'kerstboom',
@@ -79,7 +81,7 @@ var DT_garbage = (function () {
 
   function renderTemplate(me) {
     var html = '';
-    if (me.block.hideicon) {
+    if (me.block.hideicon || me.block.glayout === 2) {
       html += '<div class="col-xs-12 col-data state">';
     } else {
       html += '<div class="col-xs-4 col-icon">';
@@ -665,6 +667,127 @@ SENSOR_LOCATIONS_TO_URL = {
     return result;
   }
 
+  // ---- Layout 2: one card for the next container ----
+  // The card shows the container of tomorrow from the switch time (default
+  // 16:00) the day before, until the same time on the collection day. After
+  // that time the bin has been emptied and the next pickup is shown quietly.
+
+  function parseSwitchTime(value) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(value || '').trim());
+    if (m && +m[1] < 24 && +m[2] < 60) return { h: +m[1], m: +m[2] };
+    return { h: 16, m: 0 };
+  }
+
+  // Draws the bin as an SVG in the colour of the waste type.
+  function klikoSvg(color, state) {
+    var c = $('<div>')
+      .text(color || '#43a047')
+      .html();
+    return (
+      '<svg class="trashcard-kliko ' +
+      state +
+      '" viewBox="0 0 64 80" aria-hidden="true">' +
+      '<defs><linearGradient id="kg' +
+      state +
+      '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/>' +
+      '<stop offset=".45" stop-color="#fff" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>' +
+      '<path class="kl-body" d="M12 20h40l-4 52a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5z" fill="' +
+      c +
+      '"/>' +
+      '<path d="M12 20h40l-4 52a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5z" fill="url(#kg' +
+      state +
+      ')"/>' +
+      '<rect x="27" y="30" width="10" height="3" rx="1.5" fill="#fff" opacity=".35"/>' +
+      '<rect x="27" y="38" width="10" height="3" rx="1.5" fill="#fff" opacity=".2"/>' +
+      '<rect class="kl-lid" x="7" y="9" width="50" height="12" rx="4" fill="' +
+      c +
+      '" style="filter:brightness(.78)"/>' +
+      '<circle cx="20" cy="76" r="4" fill="#111"/><circle cx="44" cy="76" r="4" fill="#111"/>' +
+      '</svg>'
+    );
+  }
+
+  function renderCard(me) {
+    var dates = me.cardDates || [];
+    var now = moment();
+    var sw = parseSwitchTime(me.block.switchtime);
+    var $divState = me.$mountPoint.find('.state');
+    var focus = null;
+    var nextTick = null;
+
+    for (var i = 0; i < dates.length; i++) {
+      var end = dates[i].date.clone().hour(sw.h).minute(sw.m).second(0);
+      if (end.isAfter(now)) {
+        focus = dates[i];
+        var start = end.clone().subtract(1, 'days');
+        nextTick = start.isAfter(now) ? start : end;
+        break;
+      }
+    }
+    me.trashToday = false;
+    me.trashTomorrow = false;
+    if (me.cardTimer) clearTimeout(me.cardTimer);
+    if (!focus) {
+      $divState.text(garbageText('no_data', 'No collection data found'));
+      return;
+    }
+    // Several containers on the same day are shown together, one line each.
+    var sameDay = dates.filter(function (d) {
+      return d.date.isSame(focus.date, 'day');
+    });
+    var daysAhead = focus.date
+      .clone()
+      .startOf('day')
+      .diff(now.clone().startOf('day'), 'days');
+    var end2 = focus.date.clone().hour(sw.h).minute(sw.m).second(0);
+    // Inside the window: from switch time the day before until switch time
+    // on the collection day.
+    var active = !end2.clone().subtract(1, 'days').isAfter(now);
+    var state = !active ? 'idle' : daysAhead === 0 ? 'today' : 'tomorrow';
+
+    var rows = sameDay.map(function (el) {
+      var item = mapReturnDates(me, el, true);
+      var def = me.block.garbage[el.garbageType];
+      var color = def.code || '#43a047';
+      var label = !active
+        ? focus.date.clone().locale(settings['language']).format('dd D MMM')
+        : state === 'today'
+          ? language.weekdays.today
+          : language.weekdays.tomorrow;
+      return (
+        '<div class="trashcard-row ' +
+        state +
+        '" style="--trash-color:' +
+        $('<div>').text(color).html() +
+        '">' +
+        klikoSvg(color, state) +
+        '<span class="trashcard-text"><span class="trashcard-when">' +
+        $('<div>').text(label).html() +
+        '</span><span class="trashsep">' +
+        (me.block.date_separator || ': ') +
+        '</span><span class="trashtype">' +
+        $('<div>').text(item.trashType).html() +
+        '</span></span></div>'
+      );
+    });
+    me.trashToday = active && state === 'today';
+    me.trashTomorrow = active && state === 'tomorrow';
+    $divState.html('<div class="trashcard">' + rows.join('') + '</div>');
+    $(me.mountPoint + ' .trash')
+      .toggleClass('trashtoday', me.trashToday)
+      .toggleClass('trashtomorrow', me.trashTomorrow);
+
+    // Render again at the next moment the card changes.
+    var wait = Math.min(nextTick.diff(now) + 1000, 2147000000);
+    me.cardTimer = setTimeout(
+      function () {
+        renderCard(me);
+      },
+      Math.max(wait, 1000)
+    );
+  }
+
   function addToContainer(me, returnDates) {
     var $div = me.$mountPoint;
     var $divState = $div.find('.state');
@@ -673,6 +796,11 @@ SENSOR_LOCATIONS_TO_URL = {
     if (!returnDates.length) {
       $divState.text(garbageText('no_data', 'No collection data found'));
       return;
+    }
+
+    if (me.block.glayout === 2) {
+      me.cardDates = returnDates;
+      return renderCard(me);
     }
 
     if (me.block.icon_use_colors) {

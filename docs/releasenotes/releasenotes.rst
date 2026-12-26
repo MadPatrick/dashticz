@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2188 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget: new layout 2 shows only the next container as a card with a graphic bin in the color of the waste type. It shows tomorrow's container from 16:00 the day before until 16:00 on the collection day, after that the next pickup in a quiet style. The switch time is a setting (Layout and Layout 2: switch time in the Garbage widget settings).
+
 v4.2187 (26-12-2026)
 ----------------------
 

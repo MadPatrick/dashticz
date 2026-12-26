@@ -15,3 +15,22 @@ test('Garbage Kliko settings are forced below the text styling section', () => {
   assert.match(css, /width:\s*100%/);
   assert.match(index, /'css\/garbageconfig\.css\?t=' \+ bust/);
 });
+
+test('Garbage layout 2 setting is saved and rendered as a card', () => {
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  assert.match(read('js/savewidgets.php'), /'garbage_layout'\s*=>\s*'number'/);
+  assert.match(
+    read('js/savewidgets.php'),
+    /'garbage_switchtime'\s*=>\s*'string'/
+  );
+  const editor = read('js/widgeteditor.js');
+  assert.match(editor, /garbage_layout: _s\('garbage_layout', '1'\)/);
+  assert.match(editor, /'garbage_switchtime',\n\s*\]/);
+  const garbage = read('js/components/garbage.js');
+  assert.match(
+    garbage,
+    /glayout: parseInt\(settings\['garbage_layout'\], 10\)/
+  );
+  assert.match(garbage, /function renderCard\(me\)/);
+  assert.match(css + read('css/creative.css'), /\.trashcard-kliko/);
+});

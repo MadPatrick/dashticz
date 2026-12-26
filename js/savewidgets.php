@@ -74,6 +74,8 @@ $allowedSettings = [
     'garbage_row2_color'     => 'hex_color',
     'garbage_use_names'      => 'bool',
     'garbage_use_cors_prefix'=> 'bool',
+    'garbage_layout'         => 'number',
+    'garbage_switchtime'     => 'string',
     // sonarr
     'sonarr_url'             => 'string',
     'sonarr_apikey'          => 'string',

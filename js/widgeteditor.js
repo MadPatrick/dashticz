@@ -1108,6 +1108,8 @@ var DashticzWidgetEditor = (function () {
         garbage_row2_color: _s('garbage_row2_color'),
         garbage_use_names: _n('garbage_use_names', 1),
         garbage_use_cors_prefix: _n('garbage_use_cors_prefix', 1),
+        garbage_layout: _s('garbage_layout', '1'),
+        garbage_switchtime: _s('garbage_switchtime', '16:00'),
       },
       sonarr: {
         sonarr_url: _s('sonarr_url'),
@@ -4205,6 +4207,27 @@ var DashticzWidgetEditor = (function () {
           'Maximum number of days ahead to search. Default: 32.'
       );
       fields += '</div>';
+      fields += '<div class="we-cfg-cols">';
+      fields += _cfgField(
+        'garbage_layout',
+        lg.garbage_layout || 'Layout',
+        'select',
+        gcfg.garbage_layout,
+        {
+          1: lg.garbage_layout_1 || '1: List',
+          2: lg.garbage_layout_2 || '2: Next container card',
+        }
+      );
+      fields += _cfgField(
+        'garbage_switchtime',
+        lg.garbage_switchtime || 'Layout 2: switch time',
+        'text',
+        gcfg.garbage_switchtime,
+        null,
+        lg.garbage_switchtime_help ||
+          'Layout 2 shows the next container from this time the day before until this time on the collection day (HH:MM). Default: 16:00.'
+      );
+      fields += '</div>';
       fields += _cfgHeading(_t('ical_google', 'iCal / Google'));
       fields += '<div class="we-cfg-cols">';
       fields += _cfgField(
@@ -6332,6 +6355,8 @@ var DashticzWidgetEditor = (function () {
         'garbage_row2_color',
         'garbage_use_names',
         'garbage_use_cors_prefix',
+        'garbage_layout',
+        'garbage_switchtime',
       ],
       sonarr: ['sonarr_url', 'sonarr_apikey', 'sonarr_maxitems'],
       postnl: [

@@ -8341,6 +8341,56 @@ canvas {
   text-align: right;
 }
 /*end garbage*/
+/*garbage layout 2: card with a graphic bin*/
+.trashcard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  min-height: 56px;
+}
+.trashcard-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.trashcard-kliko {
+  width: 34px;
+  height: 42px;
+  flex: none;
+  filter: drop-shadow(
+    0 0 6px color-mix(in srgb, var(--trash-color) 55%, transparent)
+  );
+}
+.trashcard-text {
+  font-size: calc(var(--font-small) + 2px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.trashcard-row.idle {
+  opacity: 0.55;
+}
+.trashcard-row.idle .trashcard-kliko {
+  filter: none;
+}
+.trashcard-row.idle .trashcard-text {
+  font-weight: 400;
+}
+.trashcard-row.today .trashcard-kliko {
+  animation: trashcard-bob 1.6s ease-in-out infinite;
+}
+.trashcard-row.today .trashcard-when {
+  color: #ef5350;
+}
+.trashcard-row.tomorrow .trashcard-when {
+  color: #f5a623;
+}
+@keyframes trashcard-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+/*end garbage layout 2*/
 
 /*battery level*/
 
