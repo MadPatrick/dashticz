@@ -8453,7 +8453,7 @@ canvas {
   width: clamp(24px, 20cqh, 40px);
   height: clamp(24px, 20cqh, 40px);
 }
-.trash.trash-card .trash.trash-card .trashcard-text {
+.trash.trash-card .trashcard-text {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -8518,6 +8518,33 @@ canvas {
 }
 .trash.trash-card .trashcard-right {
   margin-left: auto;
+}
+/* all text on one line; the size follows the room left next to the bin */
+.trash.trash-card {
+  --tc-font: clamp(
+    12px,
+    min(30cqh, calc((100cqw - min(72cqh, 168px) - 40px) / 12.5)),
+    64px
+  );
+}
+.trash.trash-card .trashcard-text {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  column-gap: 16px;
+  min-width: 0;
+}
+.trash.trash-card .trashcard-line {
+  font-size: var(--tc-font);
+  white-space: nowrap;
+}
+.trash.trash-card .trashcard-second {
+  font-size: calc(var(--tc-font) * 0.7);
+  white-space: nowrap;
+}
+.trash.trash-card .trashcard-check {
+  width: calc(var(--tc-font) * 0.95);
+  height: calc(var(--tc-font) * 0.95);
 }
 /*end garbage layout 2*/
 

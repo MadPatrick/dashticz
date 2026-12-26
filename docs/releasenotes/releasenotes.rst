@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2197 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: all text on one line (Tomorrow : GFT and Put out), with a size that follows the room next to the bin.
+
 v4.2196 (26-12-2026)
 ----------------------
 

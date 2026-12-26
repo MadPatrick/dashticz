@@ -1,4 +1,4 @@
 {
-    "version": "4.2196",
-    "last_changes": "Garbage widget layout 2: moving background with a garbage truck that slowly drives by (settings: Layout 2: moving background and background speed), the wavy line and the exclamation icon are gone, and the Put out text is aligned to the right."
+    "version": "4.2197",
+    "last_changes": "Garbage widget layout 2: all text on one line (Tomorrow : GFT and Put out), with a size that follows the room next to the bin."
 }

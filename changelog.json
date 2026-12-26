@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2197": "Garbage widget layout 2: all text on one line (Tomorrow : GFT and Put out), with a size that follows the room next to the bin.",
     "4.2196": "Garbage widget layout 2: moving background with a garbage truck that slowly drives by (settings: Layout 2: moving background and background speed), the wavy line and the exclamation icon are gone, and the Put out text is aligned to the right.",
     "4.2195": "Garbage widget layout 2: the bin uses the full height of the tile, and the moving arrow is replaced by a still exclamation badge next to Put out.",
     "4.2194": "Garbage widget layout 2: bigger bin and text limits, so the card also fills larger tiles such as 8x5.",
