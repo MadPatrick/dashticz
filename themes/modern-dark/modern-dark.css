@@ -686,6 +686,7 @@
   --sc-btn-bg-on: var(--button-active);
   --sc-btn-border-on: var(--border-color-active);
   --sc-btn-icon-on: #fff;
+  position: relative;
   height: var(--sc-block-h) !important;
   min-height: 0;
   border-radius: var(--sc-block-radius) !important;
@@ -788,4 +789,90 @@
 .transbg.mh.dt-selector-compact .selector-buttons .btn.active > i,
 .transbg.mh.dt-selector-compact .selector-buttons .btn:active > i {
   color: var(--sc-btn-icon-on) !important;
+}
+
+/* Two to four levels are one switch: a rounded track with a knob that slides
+   to the chosen level (js/blocks.js selectorKnob()). */
+.transbg.mh.dt-selector-compact .selector-buttons.dt-sc-slide {
+  --sc-text-size: clamp(11px, 17cqh, 16px);
+  --sc-pad: 3px;
+  position: relative;
+  isolation: isolate;
+  gap: 0;
+  box-sizing: border-box;
+  height: var(--sc-btn-h);
+  padding: var(--sc-pad);
+  border: 1px solid var(--sc-btn-border);
+  border-radius: calc(var(--sc-btn-h) / 2);
+  background-color: var(--sc-btn-bg);
+}
+
+/* In a block that is high enough the track gets the full width of the block,
+   at the bottom, below the icon and the title. */
+@container (min-height: 95px) {
+  .transbg.mh.dt-selector-compact > .col-data:has(> .dt-sc-slide) {
+    position: static;
+  }
+
+  .transbg.mh.dt-selector-compact .selector-buttons.dt-sc-slide {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    max-width: none;
+    margin: 0;
+    transform: none;
+  }
+}
+
+.transbg.mh.dt-selector-compact .selector-buttons.dt-sc-slide .btn {
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+  padding: 0 4px !important;
+  overflow: hidden;
+  border-color: transparent !important;
+  border-radius: calc(var(--sc-btn-h) / 2) !important;
+  background-color: transparent !important;
+}
+
+.transbg.mh.dt-selector-compact .selector-buttons.dt-sc-slide .btn.active {
+  color: var(--sc-btn-icon-on);
+  font-weight: 600;
+}
+
+.dt-sc-knob {
+  display: none;
+}
+
+.transbg.mh.dt-selector-compact .dt-sc-knob {
+  position: absolute;
+  z-index: -1;
+  top: var(--sc-pad);
+  bottom: var(--sc-pad);
+  left: var(--sc-pad);
+  display: block;
+  box-sizing: border-box;
+  width: calc((100% - 2 * var(--sc-pad)) / var(--sc-n));
+  border: 1px solid var(--sc-btn-border-on);
+  border-radius: calc(var(--sc-btn-h) / 2);
+  background-color: var(--sc-btn-bg-on);
+  transform: translateX(calc(var(--sc-i) * 100%));
+}
+
+.transbg.mh.dt-selector-compact .dt-sc-knob.dt-sc-move {
+  animation: dt-sc-move 0.35s ease-out;
+}
+
+@keyframes dt-sc-move {
+  from {
+    transform: translateX(calc(var(--sc-from) * 100%));
+  }
+}
+
+/* With room for the names, the standard up/minus/down icons are not needed. */
+@container (min-width: 230px) {
+  .transbg.mh.dt-selector-compact .dt-sc-slide .btn.dt-sc-default > i {
+    display: none;
+  }
 }

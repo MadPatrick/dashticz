@@ -2006,10 +2006,24 @@ function getSelectorSwitch(block) {
         'fas fa-chevron-down',
       ];
       block.$mountPoint.find('.mh').toggleClass('dt-selector-compact', compact);
+      // Two to four levels are one switch: a knob slides to the chosen level.
+      var slide =
+        compact && visibleLevels.length >= 2 && visibleLevels.length <= 4;
+      var knob = slide
+        ? selectorKnob(
+            block,
+            visibleLevels.findIndex(function (nv) {
+              return nv.value * 10 == parseFloat(device['Level']);
+            })
+          )
+        : '';
       html += '<div class="col-xs-8 col-data">';
       if (!hideTitle(block))
         html += '<strong class="title">' + block.title + '</strong><br />';
-      html += '<div class="btn-group selector-buttons" data-toggle="buttons">';
+      html +=
+        '<div class="btn-group selector-buttons' +
+        (slide ? ' dt-sc-slide" style="--sc-n:' + visibleLevels.length : '') +
+        '" data-toggle="buttons">';
       for (idx in nameValues) {
         nv = nameValues[idx];
         if (
@@ -2035,6 +2049,9 @@ function getSelectorSwitch(block) {
             '<label class="btn btn-default ' +
             st +
             (levelIcon ? ' dt-sc-icon' : '') +
+            (levelIcon && levelIcon === defaultIcons[visibleLevels.indexOf(nv)]
+              ? ' dt-sc-default'
+              : '') +
             '"';
           // The level name is hidden visually behind an icon; keep it
           // available as tooltip and accessible name.
@@ -2056,7 +2073,7 @@ function getSelectorSwitch(block) {
           html += '</label>';
         }
       }
-      html += '</div>';
+      html += knob + '</div>';
       html += nowPlaying;
       html += '</div>';
       block.$mountPoint
@@ -2068,11 +2085,46 @@ function getSelectorSwitch(block) {
           '.btn-group input[type="radio"]',
           function () {
             var value = $(this).val();
+            var $group = $(this).closest('.dt-sc-slide');
+            if ($group.length) {
+              $group.children('.dt-sc-knob').remove();
+              $group.append(
+                selectorKnob(block, $(this).closest('.btn').index())
+              );
+            }
             slideDevice(block, value);
           }
         );
     }
   }
   return html;
+}
+
+/* The knob of the compact Selector Switch, at the level with this position
+   (-1: the device is at no level, so no knob). The block is rendered again as
+   soon as Domoticz confirms the new level; the start of the move is kept on
+   the block, so the knob goes on sliding instead of jumping. */
+var SELECTOR_KNOB_MS = 350;
+function selectorKnob(block, position) {
+  var last = block.selectorKnob;
+  if (!last || last.position !== position) {
+    last = block.selectorKnob = {
+      position: position,
+      from: last && last.position >= 0 ? last.position : position,
+      start: Date.now(),
+    };
+  }
+  if (position < 0) return '';
+  var elapsed = Date.now() - last.start;
+  var moving = last.from !== position && elapsed < SELECTOR_KNOB_MS;
+  return (
+    '<span class="dt-sc-knob' +
+    (moving ? ' dt-sc-move' : '') +
+    '" style="--sc-i:' +
+    position +
+    (moving ? ';--sc-from:' + last.from : '') +
+    (moving ? ';animation-delay:-' + elapsed + 'ms' : '') +
+    '"></span>'
+  );
 }
 //# sourceURL=js/blocks.js

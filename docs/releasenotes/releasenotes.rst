@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2213 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Compact Selector Switch (Modern Dark): two to four levels, such as Open/Half/Dicht of a roller shutter, are one switch over the full width of the tile, with a knob that slides to the chosen level.
+
 v4.2212 (26-12-2026)
 ----------------------
 

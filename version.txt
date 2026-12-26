@@ -1,4 +1,4 @@
 {
-    "version": "4.2212",
-    "last_changes": "LMS widget layout 2: larger ON/OFF pill, and the title and artist line is 2 px larger."
+    "version": "4.2213",
+    "last_changes": "Compact Selector Switch (Modern Dark): two to four levels, such as Open/Half/Dicht of a roller shutter, are one switch over the full width of the tile, with a knob that slides to the chosen level."
 }
