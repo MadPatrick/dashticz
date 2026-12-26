@@ -8582,6 +8582,9 @@ canvas {
     transform: scale(1.14);
   }
 }
+.trash.trash-card .trashcard-right {
+  margin-right: calc(var(--tc-font) * 0.6);
+}
 /*end garbage layout 2*/
 
 /*battery level*/

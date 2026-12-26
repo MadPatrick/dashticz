@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2202 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: a little room at the right edge, so the pulse rings of the arrow are not cut off.
+
 v4.2201 (26-12-2026)
 ----------------------
 
