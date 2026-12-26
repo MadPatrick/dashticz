@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2219 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the rain wave reaches its full height at 20 mm/h (was about 27 mm/h).
+
 v4.2218 (26-12-2026)
 ----------------------
 

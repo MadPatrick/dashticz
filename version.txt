@@ -1,4 +1,4 @@
 {
-    "version": "4.2218",
-    "last_changes": "Weather Info: the rain wave is drawn at 60% of its former height."
+    "version": "4.2219",
+    "last_changes": "Weather Info: the rain wave reaches its full height at 20 mm/h (was about 27 mm/h)."
 }
