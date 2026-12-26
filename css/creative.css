@@ -8553,19 +8553,33 @@ canvas {
 .trashcard-arrow {
   overflow: visible;
 }
-.trashcard-ring {
+.trashcard-ring,
+.trashcard-dot {
   transform-box: fill-box;
   transform-origin: center;
-  animation: trashcard-ring 2s ease-out infinite;
+}
+.trashcard-ring {
+  animation: trashcard-ring 1.6s ease-out infinite;
+}
+.trashcard-ring2 {
+  animation-delay: 0.8s;
+}
+.trashcard-dot {
+  animation: trashcard-dot 1.6s ease-in-out infinite;
 }
 @keyframes trashcard-ring {
   from {
-    transform: scale(0.7);
-    opacity: 0.7;
+    transform: scale(0.9);
+    opacity: 1;
   }
   to {
-    transform: scale(1.5);
+    transform: scale(2.3);
     opacity: 0;
+  }
+}
+@keyframes trashcard-dot {
+  50% {
+    transform: scale(1.14);
   }
 }
 /*end garbage layout 2*/

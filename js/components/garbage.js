@@ -816,7 +816,7 @@ SENSOR_LOCATIONS_TO_URL = {
 
   // Arrow in a circle with a soft ring that pulses: the bin goes out to the curb.
   function arrowSvg() {
-    return '<svg class="trashcard-check trashcard-arrow" viewBox="0 0 40 28" aria-hidden="true"><circle class="trashcard-ring" cx="20" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="14" r="11" fill="currentColor"/><path d="M13 14h13M21 9l5 5l-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+    return '<svg class="trashcard-check trashcard-arrow" viewBox="0 0 40 28" aria-hidden="true"><circle class="trashcard-ring" cx="20" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle class="trashcard-ring trashcard-ring2" cx="20" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle class="trashcard-dot" cx="20" cy="14" r="11" fill="currentColor"/><path d="M13 14h13M21 9l5 5l-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
   }
 
   function checkSvg() {
