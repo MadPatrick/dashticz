@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2221": "LMS widget layout 2: the background of the favorites list is 50% transparent.",
     "4.2220": "Weather Info: the height of the rain wave is linear in the rain intensity: full height at 20 mm/h, half height at 10 mm/h.",
     "4.2219": "Weather Info: the rain wave reaches its full height at 20 mm/h (was about 27 mm/h).",
     "4.2218": "Weather Info: the rain wave is drawn at 60% of its former height.",

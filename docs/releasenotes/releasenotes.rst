@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2221 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * LMS widget layout 2: the background of the favorites list is 50% transparent.
+
 v4.2220 (26-12-2026)
 ----------------------
 

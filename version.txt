@@ -1,4 +1,4 @@
 {
-    "version": "4.2220",
-    "last_changes": "Weather Info: the height of the rain wave is linear in the rain intensity: full height at 20 mm/h, half height at 10 mm/h."
+    "version": "4.2221",
+    "last_changes": "LMS widget layout 2: the background of the favorites list is 50% transparent."
 }

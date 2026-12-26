@@ -227,9 +227,22 @@
   padding: 0 8px;
   border: 1px solid var(--border-color-block, rgba(112, 160, 218, 0.3));
   border-radius: var(--border-radius, 10px);
-  background-color: var(--selector-bg, rgb(29, 43, 63));
   color: var(--text-normal, #fff);
   font-size: var(--font-small);
+}
+
+/* Half transparent, so the moving background shows through. The themes set the
+   background of every select with !important. The opened list stays solid. */
+.lms-block .lms-l2 .lms-l2-fav {
+  background-color: color-mix(
+    in srgb,
+    var(--selector-bg, rgb(29, 43, 63)) 50%,
+    transparent
+  ) !important;
+}
+
+.lms-block .lms-l2-fav option {
+  background-color: var(--selector-bg, rgb(29, 43, 63));
 }
 
 .lms-l2 button:disabled,
