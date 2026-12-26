@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2190 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: new setting Days ahead to show the container more than one day before the collection day (default 1). Days further away show the weekday name.
+
 v4.2189 (26-12-2026)
 ----------------------
 

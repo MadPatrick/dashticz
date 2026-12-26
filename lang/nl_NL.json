@@ -1213,6 +1213,8 @@
       "garbage_layout_2": "2: Kaart volgende container",
       "garbage_switchtime": "Layout 2: omschakeltijd",
       "garbage_switchtime_help": "Layout 2 toont de volgende container vanaf dit tijdstip de dag ervoor tot dit tijdstip op de ophaaldag (UU:MM). Standaard: 16:00.",
+      "garbage_daysahead": "Layout 2: dagen vooruit",
+      "garbage_daysahead_help": "Layout 2 toont de container zoveel dagen voor de ophaaldag, vanaf de omschakeltijd. Standaard: 1 (morgen en vandaag).",
       "garbage_use_cors_prefix": "CORS-prefix gebruiken",
       "garbage_use_names": "Aangepaste namen",
       "garbage_use_prefix_help": "De CORS-prefix kan soms fouten veroorzaken.",

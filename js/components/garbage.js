@@ -57,6 +57,7 @@ var DT_garbage = (function () {
       layout: 1,
       glayout: parseInt(settings['garbage_layout'], 10) === 2 ? 2 : 1,
       switchtime: settings['garbage_switchtime'] || '16:00',
+      daysahead: parseInt(settings['garbage_daysahead'], 10) || 1,
       maxdays: settings['garbage_maxdays'] || 32,
       ignoressl: false,
       defaultGarbage: 'kerstboom',
@@ -709,6 +710,10 @@ SENSOR_LOCATIONS_TO_URL = {
     );
   }
 
+  function daysAheadMax(me) {
+    return Math.min(Math.max(parseInt(me.block.daysahead, 10) || 1, 1), 14);
+  }
+
   function renderCard(me) {
     var dates = me.cardDates || [];
     var now = moment();
@@ -721,7 +726,7 @@ SENSOR_LOCATIONS_TO_URL = {
       var end = dates[i].date.clone().hour(sw.h).minute(sw.m).second(0);
       if (end.isAfter(now)) {
         focus = dates[i];
-        var start = end.clone().subtract(1, 'days');
+        var start = end.clone().subtract(daysAheadMax(me), 'days');
         nextTick = start.isAfter(now) ? start : end;
         break;
       }
@@ -744,7 +749,7 @@ SENSOR_LOCATIONS_TO_URL = {
     var end2 = focus.date.clone().hour(sw.h).minute(sw.m).second(0);
     // Inside the window: from switch time the day before until switch time
     // on the collection day.
-    var active = !end2.clone().subtract(1, 'days').isAfter(now);
+    var active = !end2.clone().subtract(daysAheadMax(me), 'days').isAfter(now);
     var state = daysAhead === 0 ? 'today' : 'tomorrow';
     var wait0 = Math.min(nextTick.diff(now) + 1000, 2147000000);
     if (!active) {
@@ -765,9 +770,11 @@ SENSOR_LOCATIONS_TO_URL = {
       var def = me.block.garbage[el.garbageType];
       var color = def.code || '#43a047';
       var label =
-        state === 'today'
+        daysAhead === 0
           ? language.weekdays.today
-          : language.weekdays.tomorrow;
+          : daysAhead === 1
+            ? language.weekdays.tomorrow
+            : focus.date.clone().locale(settings['language']).format('dddd');
       return (
         '<div class="trashcard-row ' +
         state +

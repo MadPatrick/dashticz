@@ -1110,6 +1110,7 @@ var DashticzWidgetEditor = (function () {
         garbage_use_cors_prefix: _n('garbage_use_cors_prefix', 1),
         garbage_layout: _s('garbage_layout', '1'),
         garbage_switchtime: _s('garbage_switchtime', '16:00'),
+        garbage_daysahead: _s('garbage_daysahead', '1'),
       },
       sonarr: {
         sonarr_url: _s('sonarr_url'),
@@ -4228,6 +4229,17 @@ var DashticzWidgetEditor = (function () {
           'Layout 2 shows the next container from this time the day before until this time on the collection day (HH:MM). Default: 16:00.'
       );
       fields += '</div>';
+      fields += '<div class="we-cfg-cols">';
+      fields += _cfgField(
+        'garbage_daysahead',
+        lg.garbage_daysahead || 'Layout 2: days ahead',
+        'number',
+        gcfg.garbage_daysahead,
+        { min: 1, max: 14, step: 1 },
+        lg.garbage_daysahead_help ||
+          'Layout 2 shows the container this many days before the collection day, from the switch time. Default: 1 (tomorrow and today).'
+      );
+      fields += '</div>';
       fields += _cfgHeading(_t('ical_google', 'iCal / Google'));
       fields += '<div class="we-cfg-cols">';
       fields += _cfgField(
@@ -6357,6 +6369,7 @@ var DashticzWidgetEditor = (function () {
         'garbage_use_cors_prefix',
         'garbage_layout',
         'garbage_switchtime',
+        'garbage_daysahead',
       ],
       sonarr: ['sonarr_url', 'sonarr_apikey', 'sonarr_maxitems'],
       postnl: [

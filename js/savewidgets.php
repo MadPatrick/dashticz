@@ -76,6 +76,7 @@ $allowedSettings = [
     'garbage_use_cors_prefix'=> 'bool',
     'garbage_layout'         => 'number',
     'garbage_switchtime'     => 'string',
+    'garbage_daysahead'      => 'number',
     // sonarr
     'sonarr_url'             => 'string',
     'sonarr_apikey'          => 'string',

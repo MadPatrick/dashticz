@@ -1,4 +1,4 @@
 {
-    "version": "4.2189",
-    "last_changes": "Garbage widget layout 2: outside the window the tile stays empty (no next pickup is shown any more)."
+    "version": "4.2190",
+    "last_changes": "Garbage widget layout 2: new setting Days ahead to show the container more than one day before the collection day (default 1). Days further away show the weekday name."
 }

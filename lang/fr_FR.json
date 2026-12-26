@@ -1209,6 +1209,8 @@
       "garbage_layout_2": "2 : Carte du prochain bac",
       "garbage_switchtime": "Disposition 2 : heure de bascule",
       "garbage_switchtime_help": "La disposition 2 affiche le prochain bac à partir de cette heure la veille jusqu'à cette heure le jour de la collecte (HH:MM). Par défaut : 16:00.",
+      "garbage_daysahead": "Disposition 2 : jours à l'avance",
+      "garbage_daysahead_help": "La disposition 2 affiche le bac ce nombre de jours avant la collecte, à partir de l'heure de bascule. Par défaut : 1 (demain et aujourd'hui).",
       "garbage_use_cors_prefix": "Utiliser le préfixe CORS",
       "garbage_use_names": "Noms personnalisés",
       "garbage_use_prefix_help": "Le préfixe CORS peut parfois causer des erreurs",
