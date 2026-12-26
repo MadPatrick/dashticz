@@ -1,4 +1,4 @@
 {
-    "version": "4.2221",
-    "last_changes": "LMS widget layout 2: the background of the favorites list is 50% transparent."
+    "version": "4.2223",
+    "last_changes": "Merged the dependency updates of master (4.2222) into the artifact branch."
 }

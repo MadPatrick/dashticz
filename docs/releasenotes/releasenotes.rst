@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2223 (26-12-2026)
+----------------------
+
+* **Code**
+
+  * Merged the dependency updates of master (4.2222) into the artifact branch.
+
 v4.2221 (26-12-2026)
 ----------------------
 
@@ -245,6 +252,12 @@ v4.2187 (26-12-2026)
 * **Enhancements**
 
   * LMS widget: choose a moving background for the tile, in both layouts: nine equalizer styles or none. Speed, brightness, number of bars and yellow/red peaks are settings in Device Config. Layout 2 tiles that had the moving background now show the thin lines.
+v4.2222 (26-12-2026)
+----------------------
+
+* **Code**
+
+  * Dependencies: updated @babel/core, @playwright/test, globals, sass-loader and webpack (minor and patch updates).
 
 v4.2186 (25-12-2026)
 ----------------------
