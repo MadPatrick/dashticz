@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2198 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the check mark and a new still arrow to the right (replacing the Put out text) are aligned to the right of the tile.
+
 v4.2197 (26-12-2026)
 ----------------------
 

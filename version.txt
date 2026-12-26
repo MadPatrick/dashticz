@@ -1,4 +1,4 @@
 {
-    "version": "4.2197",
-    "last_changes": "Garbage widget layout 2: all text on one line (Tomorrow : GFT and Put out), with a size that follows the room next to the bin."
+    "version": "4.2198",
+    "last_changes": "Garbage widget layout 2: the check mark and a new still arrow to the right (replacing the Put out text) are aligned to the right of the tile."
 }

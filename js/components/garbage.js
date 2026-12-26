@@ -814,6 +814,11 @@ SENSOR_LOCATIONS_TO_URL = {
     );
   }
 
+  // Still arrow to the right: the bin goes out to the curb.
+  function arrowSvg() {
+    return '<svg class="trashcard-check trashcard-arrow" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 12h22M17 4l9 8l-9 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
   function checkSvg() {
     return '<svg class="trashcard-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.8 3.8l7.2-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
@@ -914,7 +919,7 @@ SENSOR_LOCATIONS_TO_URL = {
         state === 'emptied'
           ? checkSvg()
           : state === 'tomorrow'
-            ? '<span>' + esc(garbageText('put_out', 'Put out')) + '</span>'
+            ? arrowSvg()
             : '';
       return (
         '<div class="trashcard-row ' +
@@ -932,7 +937,7 @@ SENSOR_LOCATIONS_TO_URL = {
         '</span></span>' +
         (second
           ? '<span class="trashcard-second ' +
-            (state === 'tomorrow' ? 'trashcard-right' : '') +
+            'trashcard-right' +
             '">' +
             second +
             '</span>'
