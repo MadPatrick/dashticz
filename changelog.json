@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2218": "Weather Info: the rain wave is drawn at 60% of its former height.",
     "4.2217": "Weather Info: the rain wave stays out of sight while it is still dry and only rises from the moment rain is expected, so it no longer looks like it is already raining.",
     "4.2216": "Weather Info: the full rain text (for example 'rain expected at ...') is no longer cut off with an ellipsis when the tile has room; the rain block now follows the text width when there are no bars.",
     "4.2215": "Compact Selector Switch (Modern Dark): a Layout setting for two to four levels, replacing Style: 1 = a picture of the roller shutter per level (icon off by default), 2 = sliding switch, 3 = one bar with the state as a pill, 4 = roller shutter as moving background, or separate buttons.",

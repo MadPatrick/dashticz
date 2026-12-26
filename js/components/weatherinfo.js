@@ -659,6 +659,9 @@ var DT_weatherinfo = (function () {
     return raw > 0 ? Math.max(0.05, Math.min(1, (raw - 60) / 95)) : 0;
   }
 
+  // The wave is drawn at 60% of its full height.
+  var WAVE_SCALE = 0.6;
+
   // The rain forecast from now (left) to the last value (right).
   function drawWave(ctx, w, h, time, scene) {
     var last = scene.rain.length - 1;
@@ -687,7 +690,7 @@ var DT_weatherinfo = (function () {
           x,
           h -
             wet * 13 -
-            (h - 13) * 0.74 * rain * layer[0] -
+            (h - 13) * 0.74 * WAVE_SCALE * rain * layer[0] -
             wet *
               Math.sin(x / 38 + time / layer[2] + layer[1]) *
               (2 + 2.5 * Math.min(1, rain * 3))

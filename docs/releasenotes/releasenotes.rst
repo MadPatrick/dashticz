@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2218 (26-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the rain wave is drawn at 60% of its former height.
+
 v4.2217 (26-12-2026)
 ----------------------
 
