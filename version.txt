@@ -1,4 +1,4 @@
 {
-    "version": "4.2216",
-    "last_changes": "Weather Info: the full rain text (for example 'rain expected at ...') is no longer cut off with an ellipsis when the tile has room; the rain block now follows the text width when there are no bars."
+    "version": "4.2217",
+    "last_changes": "Weather Info: the rain wave stays out of sight while it is still dry and only rises from the moment rain is expected, so it no longer looks like it is already raining."
 }

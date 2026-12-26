@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2217 (26-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Weather Info: the rain wave stays out of sight while it is still dry and only rises from the moment rain is expected, so it no longer looks like it is already raining.
+
 v4.2216 (26-12-2026)
 ----------------------
 
