@@ -245,6 +245,33 @@ function dashticz_log_parse_config($text)
     return array($keyed, $other);
 }
 
+/* config['logLevel'] -> "setting logLevel", blocks['device_492'] -> "block device_492". */
+function dashticz_log_item_name($name)
+{
+    $kinds = array('config' => 'setting', 'blocks' => 'block', 'screens' => 'screen', 'standby_screen' => 'standby screen');
+    if (preg_match("/^([A-Za-z_]+)\['([^']+)'\]$/", $name, $m) && isset($kinds[$m[1]])) {
+        return $kinds[$m[1]] . ' ' . $m[2];
+    }
+    return $name;
+}
+
+/* The screen that wrote the file. */
+function dashticz_log_screen_name($script)
+{
+    $names = array(
+        'savesettings.php' => 'Settings',
+        'saveblocks.php' => 'Device Config',
+        'savewidgets.php' => 'Widget Config',
+        'savegridlayout.php' => 'Layout Editor',
+        'savelayout.php' => 'Layout Editor',
+        'savescreens.php' => 'Screens',
+        'savecustomcss.php' => 'Theme / custom CSS',
+        'savedevicerules.php' => 'Device Rules',
+        'saveconfigmode.php' => 'Config mode',
+    );
+    return isset($names[$script]) ? $names[$script] : $script;
+}
+
 function dashticz_log_short_value($value)
 {
     $value = (string) $value;
@@ -269,7 +296,7 @@ function dashticz_log_file_change($label, $old, $new)
     $items = array();
     foreach ($newKeyed as $name => $value) {
         if (!array_key_exists($name, $oldKeyed)) {
-            $items[] = $name . ' added';
+            $items[] = dashticz_log_item_name($name) . ' added';
             continue;
         }
         $before = $oldKeyed[$name];
@@ -279,7 +306,7 @@ function dashticz_log_file_change($label, $old, $new)
         $isObject = $value !== '' && $value[0] === '{' && $before !== '' && $before[0] === '{';
         if (!$isObject) {
             $hidden = dashticz_log_sensitive_name($name);
-            $items[] = $name . ': ' . ($hidden ? 'changed (value hidden)' : dashticz_log_short_value($before) . ' -> ' . dashticz_log_short_value($value));
+            $items[] = dashticz_log_item_name($name) . ': ' . ($hidden ? 'changed (value hidden)' : 'was ' . dashticz_log_short_value($before) . ', now ' . dashticz_log_short_value($value));
             continue;
         }
         $oldProps = dashticz_log_split_props(substr($before, 1, -1));
@@ -287,11 +314,11 @@ function dashticz_log_file_change($label, $old, $new)
         $changes = array();
         foreach ($newProps as $prop => $propValue) {
             if (!array_key_exists($prop, $oldProps)) {
-                $changes[] = $prop . ' added' . (dashticz_log_sensitive_name($prop) ? '' : ' ' . dashticz_log_short_value($propValue));
+                $changes[] = $prop . ' added' . (dashticz_log_sensitive_name($prop) ? '' : ' (' . dashticz_log_short_value($propValue) . ')');
             } elseif ($oldProps[$prop] !== $propValue) {
                 $changes[] = dashticz_log_sensitive_name($prop)
                     ? $prop . ' changed (value hidden)'
-                    : $prop . ' ' . dashticz_log_short_value($oldProps[$prop]) . ' -> ' . dashticz_log_short_value($propValue);
+                    : $prop . ' was ' . dashticz_log_short_value($oldProps[$prop]) . ', now ' . dashticz_log_short_value($propValue);
             }
         }
         foreach ($oldProps as $prop => $propValue) {
@@ -299,21 +326,21 @@ function dashticz_log_file_change($label, $old, $new)
                 $changes[] = $prop . ' removed';
             }
         }
-        $items[] = $name . ': ' . ($changes ? implode(', ', $changes) : 'reformatted');
+        $items[] = dashticz_log_item_name($name) . ': ' . ($changes ? implode('; ', $changes) : 'reformatted');
     }
     foreach ($oldKeyed as $name => $value) {
         if (!array_key_exists($name, $newKeyed)) {
-            $items[] = $name . ' removed';
+            $items[] = dashticz_log_item_name($name) . ' removed';
         }
     }
     // Lines that are not a setting (CSS, comments, rules): the changed lines.
     $removed = array_values(array_diff($oldOther, $newOther));
     $added = array_values(array_diff($newOther, $oldOther));
     foreach (array_slice($removed, 0, 3) as $line) {
-        $items[] = '- ' . dashticz_log_short_value($line);
+        $items[] = 'line removed: ' . dashticz_log_short_value($line);
     }
     foreach (array_slice($added, 0, 3) as $line) {
-        $items[] = '+ ' . dashticz_log_short_value($line);
+        $items[] = 'line added: ' . dashticz_log_short_value($line);
     }
     // A pure reformat (the same settings, other layout) is not a change.
     $items = array_values(array_filter($items, function ($item) {
@@ -325,9 +352,9 @@ function dashticz_log_file_change($label, $old, $new)
         if ($script === 'savegridlayout.php') {
             return true;
         }
-        return dashticz_log_write('action', 'php', $script . ': saved ' . $label . ', no changes');
+        return dashticz_log_write('action', 'php', 'Saved ' . dashticz_log_screen_name($script) . ' (' . $label . '): nothing changed');
     }
     $more = count($items) - 10;
-    $message = $script . ': saved ' . $label . ' - ' . implode(' | ', array_slice($items, 0, 10)) . ($more > 0 ? ' | ... +' . $more . ' more' : '');
+    $message = 'Saved ' . dashticz_log_screen_name($script) . ' (' . $label . ') - ' . implode(' | ', array_slice($items, 0, 10)) . ($more > 0 ? ' | ... +' . $more . ' more' : '');
     return dashticz_log_write('action', 'php', $message);
 }

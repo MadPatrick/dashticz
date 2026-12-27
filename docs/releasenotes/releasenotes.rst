@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2240 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Log: a saved configuration is described in plain words: Saved Device Config (CONFIG.js) - block device_492: compactLayout was 4, now 2. It names the screen that saved it instead of the PHP script.
+
 v4.2239 (27-12-2026)
 ----------------------
 
