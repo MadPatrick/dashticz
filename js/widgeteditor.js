@@ -1201,6 +1201,9 @@ var DashticzWidgetEditor = (function () {
         postnl_showdelivered: _n('postnl_showdelivered', 1),
         postnl_iconstyle: _s('postnl_iconstyle', 'fa'),
         postnl_valign: _s('postnl_valign', 'top'),
+        postnl_scene: _s('postnl_scene', 'none'),
+        postnl_scene_transparency: _s('postnl_scene_transparency', '0'),
+        postnl_van_transparency: _s('postnl_van_transparency', '0'),
         postnl_date_color: _s('postnl_date_color'),
         postnl_time_color: _s('postnl_time_color'),
         postnl_text_color: _s('postnl_text_color'),
@@ -4587,6 +4590,43 @@ var DashticzWidgetEditor = (function () {
         { default: '#2e9e5b' }
       );
       fields += '</div>';
+      // The transparencies only count with a background
+      // (togglePostnlScene).
+      fields += _cfgHeading(lp.postnl_section_scene || 'Delivery background');
+      fields += '<div class="we-cfg-inline">';
+      fields += _cfgField(
+        'postnl_scene',
+        lp.postnl_scene || 'Background',
+        'select',
+        pncfg.postnl_scene || 'none',
+        {
+          none: lp.postnl_scene_none || 'None',
+          street: lp.postnl_scene_street || 'Evening street',
+          line: lp.postnl_scene_line || 'Line drawing',
+          landscape: lp.postnl_scene_landscape || 'Landscape',
+        },
+        lp.postnl_scene_help ||
+          'A delivery van drives by while a package is on its way.'
+      );
+      fields += _cfgField(
+        'postnl_scene_transparency',
+        lp.postnl_scene_transparency || 'Background transparency (%)',
+        'number',
+        pncfg.postnl_scene_transparency || '0',
+        { min: 0, max: 100, step: 5 },
+        lp.postnl_scene_transparency_help ||
+          '0 = fully visible, 100 = invisible.'
+      );
+      fields += _cfgField(
+        'postnl_van_transparency',
+        lp.postnl_van_transparency || 'Van transparency (%)',
+        'number',
+        pncfg.postnl_van_transparency || '0',
+        { min: 0, max: 100, step: 5 },
+        lp.postnl_van_transparency_help ||
+          'Also counts for the package after delivery.'
+      );
+      fields += '</div>';
     } else if (item.id === 'hpilo') {
       var hcfg = widgetConfigs.hpilo || {};
       fields += _cfgField(
@@ -5466,6 +5506,18 @@ var DashticzWidgetEditor = (function () {
         );
       });
     });
+
+    // Parcel Tracker: the transparencies do nothing without a background.
+    var togglePostnlScene = function () {
+      $cfgModal
+        .find(
+          '#we-cfg-postnl-scene-transparency, #we-cfg-postnl-van-transparency'
+        )
+        .closest('.we-cfg-field')
+        .toggle($cfgModal.find('#we-cfg-postnl-scene').val() !== 'none');
+    };
+    $cfgModal.on('change', '#we-cfg-postnl-scene', togglePostnlScene);
+    togglePostnlScene();
 
     $cfgModal.on('change', '#we-cfg-clock-type', function () {
       var type = $(this).val() || 'basicclock';
@@ -6525,6 +6577,9 @@ var DashticzWidgetEditor = (function () {
         'postnl_showdelivered',
         'postnl_iconstyle',
         'postnl_valign',
+        'postnl_scene',
+        'postnl_scene_transparency',
+        'postnl_van_transparency',
         'postnl_date_color',
         'postnl_time_color',
         'postnl_text_color',

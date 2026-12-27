@@ -124,3 +124,150 @@
     display: none;
   }
 }
+
+/* Delivery scene (postnl_scene), behind the content of the whole tile. The
+   drawing is 100 units high and stands at the bottom; it is as high as the
+   tile, up to 110px. The van stands right, the surroundings pass by. */
+.postnl-block:has(> .postnl-scene) {
+  isolation: isolate;
+}
+
+.postnl-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.postnl-scene-in {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: min(100%, 110px);
+}
+
+.postnl-surroundings {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 25%), #000 60%);
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 25%), #000 60%);
+}
+
+.postnl-ground {
+  position: absolute;
+  right: 0;
+  bottom: 5%;
+  left: 0;
+  height: 1px;
+  background: rgb(90 100 114 / 60%);
+}
+
+.postnl-layer,
+.postnl-moon,
+.postnl-subject {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+/* One drawing of 240 units is a ninth of the layer. */
+.postnl-layer {
+  left: 0;
+  aspect-ratio: 2160 / 100;
+  max-width: none;
+  animation: postnl-pass 26s linear infinite;
+  will-change: transform;
+}
+
+.postnl-layer-far {
+  animation-duration: 60s;
+}
+
+.postnl-layer-road {
+  animation-duration: 11s;
+}
+
+.postnl-moon {
+  right: 36%;
+  aspect-ratio: 44 / 100;
+}
+
+.postnl-subject {
+  right: 0;
+  aspect-ratio: 158 / 100;
+  overflow: visible;
+}
+
+.postnl-bob {
+  animation: postnl-bob 1.7s ease-in-out infinite;
+}
+
+.postnl-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: postnl-wheel 2.4s linear infinite;
+}
+
+.postnl-beam {
+  animation: postnl-beam 4s ease-in-out infinite;
+}
+
+.postnl-run {
+  stroke-dasharray: 14 86;
+  animation: postnl-run 6s linear infinite;
+}
+
+/* The van is gone: the surroundings stand still. */
+.postnl-scene-delivered .postnl-layer {
+  animation-play-state: paused;
+}
+
+/* Text over the scene stays readable. */
+.postnl-block:has(> .postnl-scene) .postnl-carrier,
+.postnl-block:has(> .postnl-scene) .postnl-status {
+  background: rgb(0 0 0 / 70%);
+}
+
+.postnl-block:has(> .postnl-scene) .postnl-when {
+  background: color-mix(in srgb, var(--postnl-tone) 16%, rgb(0 0 0 / 85%));
+}
+
+@keyframes postnl-pass {
+  to {
+    transform: translateX(-11.1111%);
+  }
+}
+
+@keyframes postnl-bob {
+  50% {
+    transform: translateY(-0.8px);
+  }
+}
+
+@keyframes postnl-wheel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes postnl-beam {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes postnl-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postnl-scene * {
+    animation: none !important;
+  }
+}

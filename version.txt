@@ -1,4 +1,4 @@
 {
-    "version": "4.2244",
-    "last_changes": "Traffic information: the font size setting now also applies to the road number (it stayed at 12px)."
+    "version": "4.2245",
+    "last_changes": "Parcel Tracker: a moving background while a package is on its way, chosen in the Widget Config: a delivery van in an evening street, as a line drawing, or in a landscape. The transparency of the background and of the van can be set separately. After delivery the tile shows a package with a check mark for the rest of the day."
 }

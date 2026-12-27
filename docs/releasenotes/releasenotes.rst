@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2245 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Parcel Tracker: a moving background while a package is on its way, chosen in the Widget Config: a delivery van in an evening street, as a line drawing, or in a landscape. The transparency of the background and of the van can be set separately. After delivery the tile shows a package with a check mark for the rest of the day.
+
 v4.2244 (27-12-2026)
 ----------------------
 
