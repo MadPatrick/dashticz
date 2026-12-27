@@ -233,6 +233,9 @@ function dashticz_log_parse_config($text)
         if ($line === '') {
             continue;
         }
+        if (strpos($line, '//') === 0) {
+            continue; // a comment, such as the device-editor markers
+        }
         if (preg_match('/^([A-Za-z_]+(?:\[[^\]]+\])+)\s*=\s*(.*?);?$/s', $line, $m)) {
             $keyed[str_replace('"', "'", $m[1])] = $m[2];
         } else {
@@ -318,6 +321,10 @@ function dashticz_log_file_change($label, $old, $new)
     }));
     $script = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
     if (!$items) {
+        // savegridlayout.php follows every block save and only moves blocks.
+        if ($script === 'savegridlayout.php') {
+            return true;
+        }
         return dashticz_log_write('action', 'php', $script . ': saved ' . $label . ', no changes');
     }
     $more = count($items) - 10;

@@ -1,4 +1,4 @@
 {
-    "version": "4.2237",
-    "last_changes": "Log: a saved configuration now lists each changed setting or block by name with the old and new value (for example blocks['device_492']: width 3 -> 4); passwords, tokens and keys are hidden. Reading data from Domoticz (getdevices, getscenes, ...) is only logged at level debug, so the log is no longer flooded at level action."
+    "version": "4.2238",
+    "last_changes": "Log: the device-editor comment lines and the block move after a save are no longer logged as changes, so a Device Config save shows only the changed property (blocks['device_492']: compactLayout 4 -> 2)."
 }

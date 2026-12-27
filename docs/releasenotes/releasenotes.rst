@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2238 (27-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Log: the device-editor comment lines and the block move after a save are no longer logged as changes, so a Device Config save shows only the changed property (blocks['device_492']: compactLayout 4 -> 2).
+
 v4.2237 (27-12-2026)
 ----------------------
 
