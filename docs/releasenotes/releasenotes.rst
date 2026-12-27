@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2233 (27-12-2026)
+----------------------
+
+* **Fixes**
+
+  * 112 Meldingen and Traffic information: the font size is now saved by the Widget Config and applied to the messages.
+
 v4.2232 (27-12-2026)
 ----------------------
 
