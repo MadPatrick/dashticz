@@ -2174,30 +2174,56 @@ function hasShutterIcon(block, levels) {
   });
 }
 
-/* A window with a roller shutter for the level at this position. */
+/* A window with a sun screen for the level at this position: a translucent
+   cloth, with the view (hills and a sun) blurred behind it. */
 var shutterCount = 0;
 function shutterPicture(levels, position) {
   var id = 'dt-shutter-' + ++shutterCount;
-  var slats = Math.round(shutterClosed(levels, position) * 8);
+  var height = Math.round(shutterClosed(levels, position) * 54);
+  var view =
+    '<rect x="9" y="11" width="66" height="54" fill="url(#' +
+    id +
+    's)"/><circle cx="58" cy="25.6" r="10.8" fill="#fff3b0" opacity=".35"/><circle cx="58" cy="25.6" r="6.2" fill="#ffd95a"/>' +
+    '<path d="M9 49.9q16.5-13 34.3-1.1t31.7-3.2V65H9z" fill="#4f9a63"/>' +
+    '<path d="M9 57.4q23.1-8.6 66 1.1V65H9z" fill="#2f7a50"/>';
   var html =
-    '<svg class="dt-shutter" viewBox="0 0 60 58" width="46" height="45" aria-hidden="true">' +
+    '<svg class="dt-shutter" viewBox="0 0 84 72" width="54" height="46" aria-hidden="true"><defs>' +
     '<linearGradient id="' +
     id +
-    '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#29507f"/><stop offset="1" stop-color="#92704f"/></linearGradient>' +
-    '<rect x="6" y="8" width="48" height="44" fill="url(#' +
+    's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa5e6"/><stop offset="1" stop-color="#bfe6fa"/></linearGradient>' +
+    '<filter id="' +
     id +
-    ')"/>' +
-    '<path class="dt-shutter-bars" d="M30 8v44M6 30h48"/>';
-  for (var i = 0; i < slats; i++) {
+    'b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.6"/></filter>' +
+    '<clipPath id="' +
+    id +
+    'c"><rect x="9" y="11" width="66" height="' +
+    height +
+    '"/></clipPath></defs>' +
+    view +
+    '<rect x="41" y="11" width="2" height="54" fill="#eef2f6"/>' +
+    '<path d="M12.3 65L36.7 11H26.2L9 40.7V65z" fill="#fff" opacity=".13"/>';
+  if (height) {
     html +=
-      '<rect class="dt-shutter-slat" x="6" y="' +
-      (9 + i * 5.4) +
-      '" width="48" height="4.6" rx="1"/>';
+      '<rect x="9" y="11" width="66" height="' +
+      Math.min(54, height + 3) +
+      '" opacity=".22"/><g clip-path="url(#' +
+      id +
+      'c)"><g filter="url(#' +
+      id +
+      'b)">' +
+      view +
+      '</g><rect class="dt-shutter-cloth" x="9" y="11" width="66" height="' +
+      height +
+      '" fill="#27303c" opacity=".66"/><circle cx="58" cy="25.6" r="16" fill="#ffe08a" opacity=".16"/></g>' +
+      '<rect x="9" y="' +
+      (8.6 + height) +
+      '" width="66" height="2.4" fill="#c4ccd6"/>';
   }
   return (
     html +
-    '<rect class="dt-shutter-frame" x="5" y="7" width="50" height="46" rx="2"/>' +
-    '<rect class="dt-shutter-box" x="2" y="2" width="56" height="7" rx="2"/></svg>'
+    '<rect x="9" y="11" width="66" height="54" rx="2" fill="none" stroke="#eef2f6" stroke-width="2.4"/>' +
+    '<rect x="5" y="4" width="74" height="8" rx="3" fill="#4a5565"/>' +
+    '<rect x="6" y="66" width="72" height="3" rx="1.5" fill="#d5dce4"/></svg>'
   );
 }
 
@@ -2248,7 +2274,6 @@ function selectorLivePart(block, layout, levels, position) {
       '"></span>'
     );
   }
-  var id = 'dt-shutter-' + ++shutterCount;
   return (
     '<span class="dt-sc-live dt-sc-roll" aria-hidden="true"><span class="' +
     move +
@@ -2257,11 +2282,7 @@ function selectorLivePart(block, layout, levels, position) {
     ';--sc-from:' +
     (moving ? shutterClosed(levels, last.from) : closed) +
     style +
-    '"><svg width="100%" height="100%"><pattern id="' +
-    id +
-    '" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#16263d"/><rect width="13" height="11" fill="#223b5d"/><rect width="13" height="10" fill="#2c4a72"/></pattern><rect width="100%" height="100%" fill="url(#' +
-    id +
-    ')"/></svg></span></span><span class="dt-sc-live dt-sc-state">' +
+    '"></span></span><span class="dt-sc-live dt-sc-state">' +
     state +
     '</span>'
   );

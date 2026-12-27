@@ -131,17 +131,21 @@ test('the knob slides to the level that is tapped', async ({ browser }) => {
     await knobAt(2);
     await expect(buttons.nth(2)).toHaveClass(/active/);
 
-    // The same device as pictures: 0, 4 and 8 slats, closed is chosen.
+    // The same device as pictures: no cloth, half and closed.
     const pictures = page.locator('.mh.dt-sc-l1');
     await expect(pictures).toHaveCount(1);
-    const slats = [];
+    const cloth = [];
     for (const button of await pictures.locator('.btn').all()) {
-      slats.push(await button.locator('.dt-shutter-slat').count());
+      cloth.push(
+        await button
+          .locator('.dt-shutter-cloth')
+          .evaluateAll((all) => all.map((one) => one.getAttribute('height')))
+      );
       const size = await button.boundingBox();
       expect(size.height).toBeGreaterThanOrEqual(60);
       expect(size.width).toBeGreaterThanOrEqual(60);
     }
-    expect(slats).toEqual([0, 4, 8]);
+    expect(cloth).toEqual([[], ['27'], ['54']]);
     await expect(pictures.locator('.btn.active')).toHaveText('Dicht');
     // Layout 3 and 4 show the state at once, and the shutter comes down.
     const bar = page.locator('.mh.dt-sc-l3');
@@ -152,12 +156,12 @@ test('the knob slides to the level that is tapped', async ({ browser }) => {
     const barBox = await bar.locator('.dt-sc-track').boundingBox();
     expect(pill.y + pill.height).toBeLessThan(barBox.y);
     // No icon chosen: a picture of the shutter that follows the position.
-    const iconSlats = bar.locator('.col-icon .dt-shutter-slat');
-    await expect(iconSlats).toHaveCount(8);
+    const iconCloth = bar.locator('.col-icon .dt-shutter-cloth');
+    await expect(iconCloth).toHaveAttribute('height', '54');
     await expect(bar.locator('.fa-question')).toHaveCount(0);
     await expect(tile.locator('.col-icon img')).toHaveCount(1); // own image
     await bar.locator('.btn').nth(1).tap();
-    await expect(iconSlats).toHaveCount(4);
+    await expect(iconCloth).toHaveAttribute('height', '27');
     await expect(bar.locator('.state-pill')).toHaveText('Half');
     await expect(bar.locator('.state-pill')).toHaveClass(/mixed/);
     await expect(roll.locator('.dt-sc-state')).toHaveText('Dicht');

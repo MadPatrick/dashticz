@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2225 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Compact Selector Switch: a new picture of the roller shutter: a window with a view and a translucent sun screen in front of it. Layout 4 has the same cloth instead of slats.
+
 v4.2224 (27-12-2026)
 ----------------------
 
