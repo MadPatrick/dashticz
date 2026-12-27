@@ -684,3 +684,40 @@
 .dt-cfg .we-widget-icon {
   color: var(--cl-icon);
 }
+
+/* Layout Editor toolbar: the same light glass as the dialogs. */
+.dle-toolbar.dt-cfg {
+  background: linear-gradient(160deg, #f4f6fb 0%, #e6e9f2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 36px rgba(15, 23, 42, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--cl-text);
+}
+
+.dle-toolbar.dt-cfg .dle-toolbar-title {
+  color: var(--cl-text);
+}
+
+.dle-toolbar.dt-cfg .dle-toolbar-title i,
+.dle-toolbar.dt-cfg .dle-toolbar-title .fas {
+  color: var(--cl-icon);
+}
+
+.dle-toolbar.dt-cfg .dle-toolbar-help {
+  color: var(--cl-muted);
+}
+
+/* Add items popup: the tiles are the same raised glass tiles. */
+.dt-cfg .dt-screeneditor-add-tile {
+  background: var(--cl-tile);
+  border: var(--cl-tile-border);
+  box-shadow: var(--cl-tile-shadow);
+  border-radius: 12px;
+  color: var(--cl-icon);
+}
+
+.dt-cfg .dt-screeneditor-add-tile:hover {
+  background: #fff;
+}

@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2228 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Layout Editor toolbar and the Add items tiles use the same light glass look as the other configuration dialogs.
+
 v4.2227 (27-12-2026)
 ----------------------
 
