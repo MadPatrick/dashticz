@@ -896,6 +896,13 @@
   opacity: 1;
 }
 
+/* The same picture as the icon of layout 2, 3 and 4. */
+.col-icon > .dt-shutter {
+  width: 48px;
+  height: 46px;
+  margin: 0 0 0 2px;
+}
+
 .dt-shutter-bars {
   fill: none;
   stroke: #14202f;

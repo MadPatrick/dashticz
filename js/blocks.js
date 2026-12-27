@@ -2024,14 +2024,24 @@ function getSelectorSwitch(block) {
         .find('.mh')
         .removeClass(SELECTOR_LAYOUT_CLASSES)
         .addClass(layout ? 'dt-sc-l' + layout : '');
+      var levelPosition = visibleLevels.findIndex(function (nv) {
+        return nv.value * 10 == parseFloat(device['Level']);
+      });
       var livePart = selectorLivePart(
         block,
         layout,
         visibleLevels,
-        visibleLevels.findIndex(function (nv) {
-          return nv.value * 10 == parseFloat(device['Level']);
-        })
+        levelPosition
       );
+      // Without an icon of its own, a roller shutter gets a picture that
+      // follows its position.
+      var shutterIcon =
+        layout > 1 && !coverHtml && hasShutterIcon(block, visibleLevels);
+      if (shutterIcon)
+        html =
+          '<div class="col-xs-4 col-icon">' +
+          shutterPicture(visibleLevels, Math.max(0, levelPosition)) +
+          '</div>';
       html += '<div class="col-xs-8 col-data">';
       if (!hideTitle(block))
         html += '<strong class="title">' + block.title + '</strong><br />';
@@ -2119,6 +2129,15 @@ function getSelectorSwitch(block) {
               );
               if (layout === 2) $data.find('.dt-sc-track').append(newPart);
               else $data.append(newPart);
+              if (shutterIcon)
+                $data
+                  .siblings('.col-icon')
+                  .html(
+                    shutterPicture(
+                      visibleLevels,
+                      $(this).closest('.btn').index()
+                    )
+                  );
             }
             slideDevice(block, value);
           }
@@ -2140,6 +2159,19 @@ function shutterClosed(levels, position) {
       levels[0].name
     ) || /open|ouvert|offen|\bup\b/i.test(levels[last].name);
   return (reversed ? last - position : position) / last;
+}
+
+/* No icon or image is chosen (Device Config saves its question mark for that),
+   and the level names are those of a roller shutter or screen. */
+function hasShutterIcon(block, levels) {
+  if (block.image) return false;
+  if (block.icon === '' || (block.icon && block.icon !== 'fas fa-question'))
+    return false;
+  return levels.some(function (level) {
+    return /^(open|dicht|closed?|gesloten|ouvert|ferm\u00e9|offen|geschlossen|zu)$/i.test(
+      String(level.name).trim()
+    );
+  });
 }
 
 /* A window with a roller shutter for the level at this position. */

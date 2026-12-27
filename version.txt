@@ -1,4 +1,4 @@
 {
-    "version": "4.2223",
-    "last_changes": "Merged the dependency updates of master (4.2222) into the artifact branch."
+    "version": "4.2224",
+    "last_changes": "Compact Selector Switch layouts 2, 3 and 4: a roller shutter without a chosen icon shows a picture that follows its position, instead of a question mark."
 }

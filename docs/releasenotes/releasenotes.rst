@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2224 (27-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Compact Selector Switch layouts 2, 3 and 4: a roller shutter without a chosen icon shows a picture that follows its position, instead of a question mark.
+
 v4.2223 (26-12-2026)
 ----------------------
 

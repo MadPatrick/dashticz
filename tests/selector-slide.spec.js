@@ -16,7 +16,7 @@ config['theme'] = 'modern-dark';
 // [grid-layout-editor-start]
 blocks['shutter'] = {idx: 9001, width: 3, hide_data: false, last_update: false, image: 'custom/blinds.png', compactSelector: true, compactLayout: 2};
 blocks['scene'] = {idx: 9002, width: 3, last_update: false, compactSelector: true, compactLayout: 2};
-blocks['bar'] = {idx: 9001, width: 3, last_update: false, image: 'custom/blinds.png', compactSelector: true, compactLayout: 3};
+blocks['bar'] = {idx: 9001, width: 3, last_update: false, icon: 'fas fa-question', compactSelector: true, compactLayout: 3};
 blocks['roll'] = {idx: 9001, width: 3, last_update: false, icon: '', compactSelector: true, compactLayout: 4};
 blocks['device_9001'] = {idx: 9001, width: 3, last_update: false, image: 'custom/blinds.png', compactSelector: true, compactLayout: 1};
 if (typeof screens === 'undefined') var screens = {}
@@ -151,7 +151,13 @@ test('the knob slides to the level that is tapped', async ({ browser }) => {
     const pill = await bar.locator('.state-pill').boundingBox();
     const barBox = await bar.locator('.dt-sc-track').boundingBox();
     expect(pill.y + pill.height).toBeLessThan(barBox.y);
+    // No icon chosen: a picture of the shutter that follows the position.
+    const iconSlats = bar.locator('.col-icon .dt-shutter-slat');
+    await expect(iconSlats).toHaveCount(8);
+    await expect(bar.locator('.fa-question')).toHaveCount(0);
+    await expect(tile.locator('.col-icon img')).toHaveCount(1); // own image
     await bar.locator('.btn').nth(1).tap();
+    await expect(iconSlats).toHaveCount(4);
     await expect(bar.locator('.state-pill')).toHaveText('Half');
     await expect(bar.locator('.state-pill')).toHaveClass(/mixed/);
     await expect(roll.locator('.dt-sc-state')).toHaveText('Dicht');

@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2224": "Compact Selector Switch layouts 2, 3 and 4: a roller shutter without a chosen icon shows a picture that follows its position, instead of a question mark.",
     "4.2223": "Merged the dependency updates of master (4.2222) into the artifact branch.",
     "4.2221": "LMS widget layout 2: the background of the favorites list is 50% transparent.",
     "4.2220": "Weather Info: the height of the rain wave is linear in the rain intensity: full height at 20 mm/h, half height at 10 mm/h.",
