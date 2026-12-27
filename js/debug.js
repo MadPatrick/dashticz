@@ -214,6 +214,25 @@ var Debug = (function () {
     return parts[0] + (type ? '?type=' + type[2] : '');
   }
 
+  // Address of a data request without query values and without long path
+  // segments (those can be a key or token).
+  function fetchUrl(url) {
+    return String(url || '')
+      .split(/[?#]/)[0]
+      .replace(/\/\/[^/@]*@/, '//')
+      .replace(/\/[A-Za-z0-9_-]{20,}(?=\/|$)/g, '/***');
+  }
+
+  // A widget that fetches data: a bridge (vendor/dashticz/*) or another
+  // site. Domoticz API calls (every refresh), local files and the log itself
+  // are left out. Level debug; the same address is written once per 5 minutes.
+  function isDataFetch(url) {
+    url = String(url || '');
+    if (isLogRequest(url) || /info\.php\?get=csrf/.test(url)) return false;
+    if (/json\.htm|\/json\.htm/.test(url)) return false;
+    return /^https?:\/\//i.test(url) || /vendor\/dashticz\//.test(url);
+  }
+
   // console.error goes to the log as an error, console.warn as a debug line.
   function hookConsole() {
     ['error', 'warn'].forEach(function (method) {
@@ -287,6 +306,18 @@ var Debug = (function () {
           'Bridge error: ' + plainUrl(options.url) + ': ' + data.error
         );
       }
+    });
+    // Widgets that fetch information (debug level).
+    $(document).ajaxSuccess(function (event, xhr, options) {
+      if (
+        String(options.type).toUpperCase() !== 'GET' ||
+        !isDataFetch(options.url)
+      )
+        return;
+      log(
+        Debug.INFO,
+        'Fetched: ' + fetchUrl(options.url) + ' (' + xhr.status + ')'
+      );
     });
     // Saving settings, layout, devices, configurations: every POST to js/*.php.
     $(document).ajaxSuccess(function (event, xhr, options) {

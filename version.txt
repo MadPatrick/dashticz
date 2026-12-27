@@ -1,4 +1,4 @@
 {
-    "version": "4.2234",
-    "last_changes": "Log: every save of a configuration screen (Settings, Device Config, Widget Config, Layout Editor, custom CSS, Device Rules) is written to the log with the lines that changed. Passwords, tokens and keys stay masked."
+    "version": "4.2235",
+    "last_changes": "Log: widgets that fetch information (a bridge or another site) are written to the log at level debug, once per address per 5 minutes, without query values, keys or tokens."
 }

@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2235 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Log: widgets that fetch information (a bridge or another site) are written to the log at level debug, once per address per 5 minutes, without query values, keys or tokens.
+
 v4.2234 (27-12-2026)
 ----------------------
 
