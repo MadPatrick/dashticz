@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2232 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Device Config: the Text options come right under the display options, before the layout settings, and the icon per level of the Selector Switch is shown three per line.
+
 v4.2231 (27-12-2026)
 ----------------------
 

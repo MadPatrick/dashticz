@@ -779,3 +779,36 @@
 .dt-cfg .modal-footer {
   flex: 0 0 auto;
 }
+
+/* Selector Switch: the icon per level, three per line and close together
+   (the level name directly next to its icon button). */
+.dt-cfg .de-compact-icons:not(.d-none) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 2px;
+}
+
+.dt-cfg .de-compact-icon-row {
+  margin-bottom: 4px !important;
+}
+
+.dt-cfg .de-compact-icon-row > .d-flex {
+  justify-content: flex-start;
+  gap: 8px !important;
+}
+
+.dt-cfg .de-compact-icon-row .flex-grow-1 {
+  flex: 0 1 auto !important;
+  min-width: 3.2em;
+}
+
+.dt-cfg .de-compact-icon-toggle {
+  min-width: 3.4em !important;
+  padding: 2px 8px;
+}
+
+@media (max-width: 575px) {
+  .dt-cfg .de-compact-icons:not(.d-none) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

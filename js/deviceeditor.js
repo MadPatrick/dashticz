@@ -12218,6 +12218,15 @@ var DashticzDeviceEditor = (function () {
     if (isWeatherinfoBlock)
       html += _weatherinfoFontsizeHtml('de-config', weatherinfoValues);
 
+    // The text options come straight under the display options, before the
+    // layout settings of the block (same place in every Device Config).
+    if (supportsTextStyle) {
+      html += _textStyleHtml(options, t);
+    } else if (isTitle || isSlideButtonConfig) {
+      // Separator and Slide button: title size and horizontal alignment only.
+      html += _textStyleHtml(options, t, true);
+    }
+
     if (hasDial) {
       var currentBarSteps =
         parseInt(options.barsteps, 10) > 0
@@ -12328,12 +12337,6 @@ var DashticzDeviceEditor = (function () {
       html += '</div>';
     }
 
-    if (supportsTextStyle) {
-      html += _textStyleHtml(options, t);
-    } else if (isTitle || isSlideButtonConfig) {
-      // Separator and Slide button: title size and horizontal alignment only.
-      html += _textStyleHtml(options, t, true);
-    }
     if (supportsHeight) {
       html +=
         '<div class="mb-3"><label class="form-label" for="de-config-height">' +
