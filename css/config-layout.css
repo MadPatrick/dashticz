@@ -721,3 +721,18 @@
 .dt-cfg .dt-screeneditor-add-tile:hover {
   background: #fff;
 }
+
+/* The small label under a tile icon takes the colour of the tile (white on
+   the blue active tile), not the muted help-text colour. */
+.dt-cfg .btn .small,
+.dt-cfg .btn small {
+  color: inherit;
+  font-weight: 500;
+}
+
+.dt-cfg .de-config-option.active .small,
+.dt-cfg .de-visual-mode-button.active .small,
+.dt-cfg .we-block-option.active .small {
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(15, 23, 42, 0.35);
+}

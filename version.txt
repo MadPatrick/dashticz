@@ -1,4 +1,4 @@
 {
-    "version": "4.2228",
-    "last_changes": "Layout Editor toolbar and the Add items tiles use the same light glass look as the other configuration dialogs."
+    "version": "4.2229",
+    "last_changes": "Configuration dialogs: the label on an active (blue) icon tile is white and readable."
 }

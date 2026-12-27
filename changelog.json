@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2229": "Configuration dialogs: the label on an active (blue) icon tile is white and readable.",
     "4.2228": "Layout Editor toolbar and the Add items tiles use the same light glass look as the other configuration dialogs.",
     "4.2227": "Configuration dialogs: icon buttons are raised light glass tiles with a dark solid glyph; the active one uses the blue gradient (SOGo look).",
     "4.2226": "Configuration dialogs: one uniform, compact glass look for Settings, Device Config, Widget Config and all Add dialogs (css/config-layout.css): labels above fields, rounded fields, blue switches, checkboxes and icon buttons, and soft blue/red add/remove buttons.",

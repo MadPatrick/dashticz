@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2229 (27-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Configuration dialogs: the label on an active (blue) icon tile is white and readable.
+
 v4.2228 (27-12-2026)
 ----------------------
 
