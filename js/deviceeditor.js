@@ -15541,7 +15541,22 @@ var DashticzDeviceEditor = (function () {
     return layoutItems.concat(preserved);
   }
 
+  // Device names for the log (saveblocks.php writes "Woonkamer Blok" instead
+  // of device_492 in the log line of a save).
+  function _logNames() {
+    var names = {};
+    Object.keys(deviceNames)
+      .slice(0, 500)
+      .forEach(function (ck) {
+        names[ck] = String(deviceNames[ck] || '').slice(0, 80);
+      });
+    return names;
+  }
+
   function _postEditorData(url, payload, token) {
+    if (payload && typeof payload === 'object' && !payload.logNames) {
+      payload.logNames = _logNames();
+    }
     return $.ajax({
       url: configEditorUrl(url),
       method: 'POST',

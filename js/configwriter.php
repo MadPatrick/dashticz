@@ -78,6 +78,21 @@ function configwriter_css_name($cfgFile)
     return 'custom' . preg_replace('/\.js$/i', '', preg_replace('/^CONFIG/i', '', $cfgFile)) . '.css';
 }
 
+/* Device names sent by the editor (logNames: {"492": "Woonkamer Blok"}), for
+   the log line of a save. */
+function configwriter_set_log_names($names)
+{
+    $clean = array();
+    if (is_array($names)) {
+        foreach (array_slice($names, 0, 500, true) as $key => $name) {
+            if (is_string($name) && preg_match('/^[A-Za-z0-9_.-]{1,40}$/', (string) $key)) {
+                $clean[(string) $key] = mb_substr($name, 0, 80);
+            }
+        }
+    }
+    $GLOBALS['dashticz_log_names'] = $clean;
+}
+
 /* Writes the changed lines of a saved file to the Dashticz log. */
 function configwriter_log_change($label, $old, $new)
 {

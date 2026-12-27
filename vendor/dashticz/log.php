@@ -250,7 +250,12 @@ function dashticz_log_item_name($name)
 {
     $kinds = array('config' => 'setting', 'blocks' => 'block', 'screens' => 'screen', 'standby_screen' => 'standby screen');
     if (preg_match("/^([A-Za-z_]+)\['([^']+)'\]$/", $name, $m) && isset($kinds[$m[1]])) {
-        return $kinds[$m[1]] . ' ' . $m[2];
+        $label = $kinds[$m[1]] . ' ' . $m[2];
+        $names = isset($GLOBALS['dashticz_log_names']) ? $GLOBALS['dashticz_log_names'] : array();
+        if ($m[1] === 'blocks' && strpos($m[2], 'device_') === 0 && isset($names[substr($m[2], 7)]) && $names[substr($m[2], 7)] !== '') {
+            $label = 'device "' . $names[substr($m[2], 7)] . '" [' . substr($m[2], 7) . ']';
+        }
+        return $label;
     }
     return $name;
 }
@@ -270,6 +275,17 @@ function dashticz_log_screen_name($script)
         'saveconfigmode.php' => 'Config mode',
     );
     return isset($names[$script]) ? $names[$script] : $script;
+}
+
+/* How a block property is called on the screen. */
+function dashticz_log_prop_label($prop)
+{
+    $labels = array(
+        'width' => 'Width', 'title' => 'Title', 'icon' => 'Icon', 'compactLayout' => 'Layout',
+        'compactIcons' => 'Icons per level', 'hide_data' => 'Hide data', 'last_update' => 'Last update',
+        'hide_title' => 'Hide title', 'switch' => 'Switch',
+    );
+    return isset($labels[$prop]) ? $labels[$prop] : $prop;
 }
 
 function dashticz_log_short_value($value)
@@ -314,16 +330,16 @@ function dashticz_log_file_change($label, $old, $new)
         $changes = array();
         foreach ($newProps as $prop => $propValue) {
             if (!array_key_exists($prop, $oldProps)) {
-                $changes[] = $prop . ' added' . (dashticz_log_sensitive_name($prop) ? '' : ' (' . dashticz_log_short_value($propValue) . ')');
+                $changes[] = dashticz_log_prop_label($prop) . ' added' . (dashticz_log_sensitive_name($prop) ? '' : ' (' . dashticz_log_short_value($propValue) . ')');
             } elseif ($oldProps[$prop] !== $propValue) {
                 $changes[] = dashticz_log_sensitive_name($prop)
-                    ? $prop . ' changed (value hidden)'
-                    : $prop . ' was ' . dashticz_log_short_value($oldProps[$prop]) . ', now ' . dashticz_log_short_value($propValue);
+                    ? dashticz_log_prop_label($prop) . ' changed (value hidden)'
+                    : dashticz_log_prop_label($prop) . ' was ' . dashticz_log_short_value($oldProps[$prop]) . ', now ' . dashticz_log_short_value($propValue);
             }
         }
         foreach ($oldProps as $prop => $propValue) {
             if (!array_key_exists($prop, $newProps)) {
-                $changes[] = $prop . ' removed';
+                $changes[] = dashticz_log_prop_label($prop) . ' removed';
             }
         }
         $items[] = dashticz_log_item_name($name) . ': ' . ($changes ? implode('; ', $changes) : 'reformatted');

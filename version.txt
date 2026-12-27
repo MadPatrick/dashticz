@@ -1,4 +1,4 @@
 {
-    "version": "4.2240",
-    "last_changes": "Log: a saved configuration is described in plain words: Saved Device Config (CONFIG.js) - block device_492: compactLayout was 4, now 2. It names the screen that saved it instead of the PHP script."
+    "version": "4.2241",
+    "last_changes": "Log: a Device Config save names the device and uses the screen labels: Saved Device Config (CONFIG.js) - device \"Woonkamer Blok\" [492]: Layout was 4, now 2."
 }

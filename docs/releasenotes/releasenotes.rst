@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2241 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Log: a Device Config save names the device and uses the screen labels: Saved Device Config (CONFIG.js) - device "Woonkamer Blok" [492]: Layout was 4, now 2.
+
 v4.2240 (27-12-2026)
 ----------------------
 
