@@ -1,4 +1,4 @@
 {
-    "version": "4.2229",
-    "last_changes": "Configuration dialogs: the label on an active (blue) icon tile is white and readable."
+    "version": "4.2230",
+    "last_changes": "Configuration dialogs stay within the screen: the footer is always visible, only the body scrolls, and there is no empty strip at the bottom. Active tiles use a slightly darker blue."
 }

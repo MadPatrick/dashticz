@@ -1,6 +1,6 @@
 {
   "name": "dashticz",
-  "version": "4.2229.0",
+  "version": "4.2230.0",
   "description": "Alternative dashboard for Domoticz",
   "main": "index.js",
   "directories": {

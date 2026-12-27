@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2230 (27-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Configuration dialogs stay within the screen: the footer is always visible, only the body scrolls, and there is no empty strip at the bottom. Active tiles use a slightly darker blue.
+
 v4.2229 (27-12-2026)
 ----------------------
 

@@ -580,7 +580,7 @@
   --cl-tile: linear-gradient(180deg, #fafbfd, #e4e7ee);
   --cl-tile-border: 1px solid rgba(255, 255, 255, 0.9);
   --cl-tile-shadow: 0 2px 5px rgba(15, 23, 42, 0.18), inset 0 1px 0 #fff;
-  --cl-active: linear-gradient(180deg, #8aa6de, #5b7fcc);
+  --cl-active: linear-gradient(180deg, #6384d0, #4468b8);
   --cl-active-shadow: 0 2px 5px rgba(79, 116, 196, 0.45);
   --cl-icon: #1b2430;
 }
@@ -735,4 +735,47 @@
 .dt-cfg .we-block-option.active .small {
   color: #fff;
   text-shadow: 0 1px 1px rgba(15, 23, 42, 0.35);
+}
+
+/* ---- Height ------------------------------------------------------------
+   A dialog is only as high as its content and never higher than the
+   screen: the header and footer stay in view and only the body scrolls,
+   when the content really does not fit. creative.css gives .modal-body
+   height: 100% and Bootstrap gives scrollable dialogs a fixed height,
+   which left an empty strip at the bottom and pushed the footer out of
+   sight. */
+.dt-cfg .modal-dialog {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+}
+
+.dt-cfg .modal-dialog.modal-dialog-scrollable {
+  height: auto;
+}
+
+.dt-cfg .modal-dialog-centered {
+  min-height: 0;
+  height: auto;
+}
+
+.dt-cfg .modal-dialog .modal-content {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+}
+
+.dt-cfg .modal-dialog .modal-body {
+  height: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dt-cfg .modal-header,
+.dt-cfg .modal-footer {
+  flex: 0 0 auto;
 }
