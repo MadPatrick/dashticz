@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2237": "Log: a saved configuration now lists each changed setting or block by name with the old and new value (for example blocks['device_492']: width 3 -> 4); passwords, tokens and keys are hidden. Reading data from Domoticz (getdevices, getscenes, ...) is only logged at level debug, so the log is no longer flooded at level action.",
     "4.2236": "Log: a widget that fetches information (a bridge or another site, also a POST such as LMS) writes one short line at level action (Fetched [name]: address, once per 5 minutes); level debug adds a detail line with method, status, duration and size. No query values, keys or tokens.",
     "4.2235": "Log: widgets that fetch information (a bridge or another site) are written to the log at level debug, once per address per 5 minutes, without query values, keys or tokens.",
     "4.2234": "Log: every save of a configuration screen (Settings, Device Config, Widget Config, Layout Editor, custom CSS, Device Rules) is written to the log with the lines that changed. Passwords, tokens and keys stay masked.",

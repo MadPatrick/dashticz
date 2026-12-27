@@ -144,7 +144,9 @@ var Debug = (function () {
     else if (item.type === Debug.REQUEST) {
       // Only the commands that change something are an action.
       if (!/(^|[?&])type=command(&|$)/.test(item.text)) return;
-      level = 'action';
+      // Reading data (param=getdevices, getscenes, ...) happens at every
+      // refresh: debug level only, a change is an action.
+      level = /(^|[?&])param=get/.test(item.text) ? 'debug' : 'action';
       text = 'Domoticz command: ' + commandSummary(item.text);
     } else return;
     if (LOG_LEVELS[level] > serverLogLevel()) return;

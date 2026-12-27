@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2237 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Log: a saved configuration now lists each changed setting or block by name with the old and new value (for example blocks['device_492']: width 3 -> 4); passwords, tokens and keys are hidden. Reading data from Domoticz (getdevices, getscenes, ...) is only logged at level debug, so the log is no longer flooded at level action.
+
 v4.2236 (27-12-2026)
 ----------------------
 

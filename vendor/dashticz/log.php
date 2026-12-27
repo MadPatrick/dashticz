@@ -185,50 +185,142 @@ function dashticz_log_clear()
     }
 }
 
-/* Logs which lines of a saved file changed ("action" level, written always:
-   the browser log level only filters browser messages). $label names the
-   file, for example CONFIG.js. Only changed lines are listed (at most 8 per
-   side, 160 characters each) and masked like every log message. */
+/* Splits "a:1, b:'x,y', c:[1,2]" on the commas outside quotes and brackets. */
+function dashticz_log_split_props($body)
+{
+    $parts = array();
+    $depth = 0;
+    $quote = '';
+    $start = 0;
+    $length = strlen($body);
+    for ($i = 0; $i < $length; $i++) {
+        $c = $body[$i];
+        if ($quote !== '') {
+            if ($c === '\\') {
+                $i++;
+            } elseif ($c === $quote) {
+                $quote = '';
+            }
+        } elseif ($c === '"' || $c === "'") {
+            $quote = $c;
+        } elseif ($c === '{' || $c === '[' || $c === '(') {
+            $depth++;
+        } elseif ($c === '}' || $c === ']' || $c === ')') {
+            $depth--;
+        } elseif ($c === ',' && $depth === 0) {
+            $parts[] = substr($body, $start, $i - $start);
+            $start = $i + 1;
+        }
+    }
+    $parts[] = substr($body, $start);
+    $props = array();
+    foreach ($parts as $part) {
+        if (preg_match('/^\s*["\']?([A-Za-z0-9_.-]+)["\']?\s*:\s*(.*?)\s*$/s', $part, $m)) {
+            $props[$m[1]] = $m[2];
+        }
+    }
+    return $props;
+}
+
+/* Settings and blocks of a config file by name: config["x"] = 1; and
+   blocks['b'] = {a:1}; (the last one wins). Other lines are returned apart. */
+function dashticz_log_parse_config($text)
+{
+    $keyed = array();
+    $other = array();
+    foreach (preg_split('/\R/', (string) $text) as $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+        if (preg_match('/^([A-Za-z_]+(?:\[[^\]]+\])+)\s*=\s*(.*?);?$/s', $line, $m)) {
+            $keyed[str_replace('"', "'", $m[1])] = $m[2];
+        } else {
+            $other[] = $line;
+        }
+    }
+    return array($keyed, $other);
+}
+
+function dashticz_log_short_value($value)
+{
+    $value = (string) $value;
+    return strlen($value) > 60 ? substr($value, 0, 57) . '...' : $value;
+}
+
+function dashticz_log_sensitive_name($name)
+{
+    return (bool) preg_match('/pass|pwd|token|secret|key|auth|pin/i', $name);
+}
+
+/* Logs what changed in a saved file ("action" level, written always: the
+   browser log level only filters browser messages). $label names the file,
+   for example CONFIG.js. A setting or block is listed by name with the
+   properties that changed (old -> new); the value of a password, token or
+   key is never shown. At most 10 items. Everything is masked like every log
+   message. */
 function dashticz_log_file_change($label, $old, $new)
 {
-    $oldLines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $old)), 'strlen'));
-    $newLines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $new)), 'strlen'));
-    $oldCount = array_count_values($oldLines);
-    $newCount = array_count_values($newLines);
-    $removed = array();
-    $added = array();
-    foreach ($oldLines as $line) {
-        if (empty($newCount[$line])) {
-            $removed[] = $line;
-        } else {
-            $newCount[$line]--;
+    list($oldKeyed, $oldOther) = dashticz_log_parse_config($old);
+    list($newKeyed, $newOther) = dashticz_log_parse_config($new);
+    $items = array();
+    foreach ($newKeyed as $name => $value) {
+        if (!array_key_exists($name, $oldKeyed)) {
+            $items[] = $name . ' added';
+            continue;
+        }
+        $before = $oldKeyed[$name];
+        if ($before === $value) {
+            continue;
+        }
+        $isObject = $value !== '' && $value[0] === '{' && $before !== '' && $before[0] === '{';
+        if (!$isObject) {
+            $hidden = dashticz_log_sensitive_name($name);
+            $items[] = $name . ': ' . ($hidden ? 'changed (value hidden)' : dashticz_log_short_value($before) . ' -> ' . dashticz_log_short_value($value));
+            continue;
+        }
+        $oldProps = dashticz_log_split_props(substr($before, 1, -1));
+        $newProps = dashticz_log_split_props(substr($value, 1, -1));
+        $changes = array();
+        foreach ($newProps as $prop => $propValue) {
+            if (!array_key_exists($prop, $oldProps)) {
+                $changes[] = $prop . ' added' . (dashticz_log_sensitive_name($prop) ? '' : ' ' . dashticz_log_short_value($propValue));
+            } elseif ($oldProps[$prop] !== $propValue) {
+                $changes[] = dashticz_log_sensitive_name($prop)
+                    ? $prop . ' changed (value hidden)'
+                    : $prop . ' ' . dashticz_log_short_value($oldProps[$prop]) . ' -> ' . dashticz_log_short_value($propValue);
+            }
+        }
+        foreach ($oldProps as $prop => $propValue) {
+            if (!array_key_exists($prop, $newProps)) {
+                $changes[] = $prop . ' removed';
+            }
+        }
+        $items[] = $name . ': ' . ($changes ? implode(', ', $changes) : 'reformatted');
+    }
+    foreach ($oldKeyed as $name => $value) {
+        if (!array_key_exists($name, $newKeyed)) {
+            $items[] = $name . ' removed';
         }
     }
-    foreach ($newLines as $line) {
-        if (empty($oldCount[$line])) {
-            $added[] = $line;
-        } else {
-            $oldCount[$line]--;
-        }
+    // Lines that are not a setting (CSS, comments, rules): the changed lines.
+    $removed = array_values(array_diff($oldOther, $newOther));
+    $added = array_values(array_diff($newOther, $oldOther));
+    foreach (array_slice($removed, 0, 3) as $line) {
+        $items[] = '- ' . dashticz_log_short_value($line);
     }
+    foreach (array_slice($added, 0, 3) as $line) {
+        $items[] = '+ ' . dashticz_log_short_value($line);
+    }
+    // A pure reformat (the same settings, other layout) is not a change.
+    $items = array_values(array_filter($items, function ($item) {
+        return !preg_match('/: reformatted$/', $item);
+    }));
     $script = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
-    if (!$removed && !$added) {
+    if (!$items) {
         return dashticz_log_write('action', 'php', $script . ': saved ' . $label . ', no changes');
     }
-    $short = function ($lines) {
-        $out = array();
-        foreach (array_slice($lines, 0, 8) as $line) {
-            $out[] = function_exists('mb_substr') ? mb_substr($line, 0, 160, 'UTF-8') : substr($line, 0, 160);
-        }
-        $more = count($lines) - count($out);
-        return implode(' | ', $out) . ($more > 0 ? ' | ... +' . $more . ' more' : '');
-    };
-    $message = $script . ': saved ' . $label . ' (' . count($added) . ' added, ' . count($removed) . ' removed)';
-    if ($removed) {
-        $message .= ' - ' . $short($removed);
-    }
-    if ($added) {
-        $message .= ' + ' . $short($added);
-    }
+    $more = count($items) - 10;
+    $message = $script . ': saved ' . $label . ' - ' . implode(' | ', array_slice($items, 0, 10)) . ($more > 0 ? ' | ... +' . $more . ' more' : '');
     return dashticz_log_write('action', 'php', $message);
 }
