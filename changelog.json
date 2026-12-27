@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2243": "112 Meldingen and Traffic information: the Widget Config now has the display options Data (hide the messages) and Update (show the update time) next to Icon, Title and Background. Reverse is not offered because these widgets have no on/off state to reverse.",
     "4.2241": "Log: a Device Config save names the device and uses the screen labels: Saved Device Config (CONFIG.js) - device \"Woonkamer Blok\" [492]: Layout was 4, now 2.",
     "4.2240": "Log: a saved configuration is described in plain words: Saved Device Config (CONFIG.js) - block device_492: compactLayout was 4, now 2. It names the screen that saved it instead of the PHP script.",
     "4.2239": "Log: the time of every line is shown in the local time of the browser (it was UTC, one hour early in the Netherlands in winter).",

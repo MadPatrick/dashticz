@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2243 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * 112 Meldingen and Traffic information: the Widget Config now has the display options Data (hide the messages) and Update (show the update time) next to Icon, Title and Background. Reverse is not offered because these widgets have no on/off state to reverse.
+
 v4.2241 (27-12-2026)
 ----------------------
 

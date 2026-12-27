@@ -7786,6 +7786,29 @@ test('Trafficinfo road filter: only the selected roads, in their order, per-road
   assert.ok(ctx.rendered.includes('Rustig'));
 });
 
+test('Trafficinfo display options: Data hides the announcements, Update shows the update time', () => {
+  const ctx = loadTrafficInfoWithRender();
+  const part = { A4: ['<div>Melding A4</div>'] };
+  const render = (block) => {
+    ctx.DT_trafficinfo.internals._renderTrafficInfo(
+      { mountPoint: '#test', block },
+      part,
+      false,
+      []
+    );
+    return ctx.rendered;
+  };
+  assert.ok(render({ results: 5 }).includes('Melding A4'));
+  assert.ok(!render({ results: 5, hide_data: true }).includes('Melding A4'));
+  assert.ok(render({ results: 5, last_update: true }).includes('<em>'));
+  // last_update wins over the older show_lastupdate setting.
+  assert.ok(
+    !render({ results: 5, show_lastupdate: true, last_update: false }).includes(
+      '<em>'
+    )
+  );
+});
+
 test('Trafficinfo distance mode: road list ignored, total limit, RWS text escaped (#1321)', () => {
   const ctx = loadTrafficInfoWithRender();
   const me = {

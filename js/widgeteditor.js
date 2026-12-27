@@ -752,6 +752,17 @@ var DashticzWidgetEditor = (function () {
       typeof definition.last_update === 'undefined'
         ? undefined
         : !!definition.last_update;
+    if (
+      (item.id === 'alarmmeldingen' || item.id === 'trafficinfo') &&
+      typeof definition.last_update === 'undefined'
+    ) {
+      // These widgets show the update time by default (112) or not (Traffic):
+      // the older show_lastupdate setting decides.
+      options.last_update =
+        typeof definition.show_lastupdate !== 'undefined'
+          ? definition.show_lastupdate == true
+          : item.id === 'alarmmeldingen';
+    }
     options.show_title = definition.hide_title !== true;
     options.customFields = [
       {
@@ -3538,12 +3549,32 @@ var DashticzWidgetEditor = (function () {
     var blockOptionButtons = [
       ['icon', _t('icon', 'Icon'), 'fas fa-image', options.icon],
     ];
+    // 112 Meldingen and Traffic information also read hide_data (hides the
+    // messages) and last_update (shows the update time).
+    var listWidget = item.id === 'alarmmeldingen' || item.id === 'trafficinfo';
     if (item.id === 'sunrise') {
       blockOptionButtons.push([
         'hide_data',
         _t('data', 'Data'),
         'fas fa-align-left',
         options.hide_data !== true,
+      ]);
+    } else if (listWidget) {
+      blockOptionButtons.push([
+        'hide_data',
+        _t('data', 'Data'),
+        'fas fa-align-left',
+        options.hide_data !== true,
+      ]);
+    }
+    if (listWidget) {
+      blockOptionButtons.push([
+        'last_update',
+        _t('last_update', 'Update'),
+        'fas fa-clock',
+        typeof options.last_update === 'undefined'
+          ? item.id === 'alarmmeldingen'
+          : options.last_update,
       ]);
     }
     blockOptionButtons.push([
@@ -5721,6 +5752,10 @@ var DashticzWidgetEditor = (function () {
           existingBlockOptions.preservedFields || {}
         ),
       };
+      // 112 Meldingen and Traffic information have an Update button.
+      var $updateButton = $cfgModal.find('[data-block-option="last_update"]');
+      if ($updateButton.length)
+        pendingBlockOptions.last_update = $updateButton.hasClass('active');
       var customKeys = {};
       $cfgModal.find('.we-custom-field-row').each(function () {
         if (!valid) return;

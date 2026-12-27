@@ -973,6 +973,7 @@
       "calendar_duplicate_name": "Calendar names must be unique.",
       "calendar_needs_source": "Add at least one calendar.",
       "rss_feed": "RSS feed",
+      "last_update": "Update",
       "alarm_fontsize": "Font size (px)",
       "alarm_fontsize_help": "Font size of the alerts in pixels (8-60). Leave empty for the default size.",
       "basic_clock": "Basic clock",
