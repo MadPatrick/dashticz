@@ -1,4 +1,4 @@
 {
-    "version": "4.2245",
-    "last_changes": "Parcel Tracker: a moving background while a package is on its way, chosen in the Widget Config: a delivery van in an evening street, as a line drawing, or in a landscape. The transparency of the background and of the van can be set separately. After delivery the tile shows a package with a check mark for the rest of the day."
+    "version": "4.2246",
+    "last_changes": "Garbage widget layout 2: three new moving backgrounds in the Widget Config, next to None and the silhouette of a truck: an evening street, a garbage truck that empties the bin, and a line drawing. The bins have the color of the waste type. The transparency of the background and of the truck with the bins can be set separately."
 }

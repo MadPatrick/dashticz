@@ -450,6 +450,9 @@ var DashticzWidgetEditor = (function () {
       pickuptime: true,
       background: true,
       bgspeed: true,
+      scene: true,
+      scene_transparency: true,
+      truck_transparency: true,
       hideicon: true,
       icon_use_colors: true,
       use_colors: true,
@@ -540,15 +543,16 @@ var DashticzWidgetEditor = (function () {
     switchtime: 'garbage_switchtime',
     daysahead: 'garbage_daysahead',
     pickuptime: 'garbage_pickuptime',
-    background: 'garbage_background',
     bgspeed: 'garbage_bgspeed',
+    scene: 'garbage_scene',
+    scene_transparency: 'garbage_scene_transparency',
+    truck_transparency: 'garbage_truck_transparency',
     hideicon: 'garbage_hideicon',
     icon_use_colors: 'garbage_icon_use_colors',
     use_colors: 'garbage_use_colors',
     use_names: 'garbage_use_names',
   };
   var garbageTileSwitches = {
-    background: true,
     hideicon: true,
     icon_use_colors: true,
     use_colors: true,
@@ -573,6 +577,12 @@ var DashticzWidgetEditor = (function () {
         ? _garbageSwitch(definition[property])
         : String(definition[property]);
     });
+    // Tiles from before the choice of a scene have a switch (background).
+    if (!definition.scene && typeof definition.background !== 'undefined') {
+      cfg.garbage_scene = _garbageSwitch(definition.background)
+        ? 'truck'
+        : 'none';
+    }
   }
 
   function _isManagedWidgetProperty(item, property) {
@@ -1180,8 +1190,10 @@ var DashticzWidgetEditor = (function () {
         garbage_switchtime: _s('garbage_switchtime', '16:00'),
         garbage_daysahead: _s('garbage_daysahead', '1'),
         garbage_pickuptime: _s('garbage_pickuptime', '12:00'),
-        garbage_background: _n('garbage_background', 1),
+        garbage_scene: _n('garbage_background', 1) ? 'truck' : 'none',
         garbage_bgspeed: _s('garbage_bgspeed', '100'),
+        garbage_scene_transparency: '0',
+        garbage_truck_transparency: '0',
       },
       sonarr: {
         sonarr_url: _s('sonarr_url'),
@@ -4346,10 +4358,17 @@ var DashticzWidgetEditor = (function () {
       fields += '</div>';
       fields += '<div class="we-cfg-cols">';
       fields += _cfgField(
-        'garbage_background',
+        'garbage_scene',
         lg.garbage_background || 'Layout 2: moving background',
-        'checkbox',
-        gcfg.garbage_background
+        'select',
+        gcfg.garbage_scene,
+        {
+          none: lg.garbage_scene_none || 'None',
+          truck: lg.garbage_scene_truck || 'Silhouette of a truck',
+          street: lg.garbage_scene_street || 'Evening street',
+          lift: lg.garbage_scene_lift || 'Emptying the bin',
+          line: lg.garbage_scene_line || 'Line drawing',
+        }
       );
       fields += _cfgField(
         'garbage_bgspeed',
@@ -4357,6 +4376,24 @@ var DashticzWidgetEditor = (function () {
         'number',
         gcfg.garbage_bgspeed,
         { min: 20, max: 300, step: 10 }
+      );
+      fields += _cfgField(
+        'garbage_scene_transparency',
+        lg.garbage_scene_transparency ||
+          'Layout 2: background transparency (%)',
+        'number',
+        gcfg.garbage_scene_transparency,
+        { min: 0, max: 100, step: 5 },
+        lg.garbage_scene_transparency_help ||
+          '0 = fully visible, 100 = invisible.'
+      );
+      fields += _cfgField(
+        'garbage_truck_transparency',
+        lg.garbage_truck_transparency ||
+          'Layout 2: transparency of truck and bins (%)',
+        'number',
+        gcfg.garbage_truck_transparency,
+        { min: 0, max: 100, step: 5 }
       );
       fields += '</div>';
       fields += _cfgHeading(_t('ical_google', 'iCal / Google'));
@@ -5518,6 +5555,28 @@ var DashticzWidgetEditor = (function () {
     };
     $cfgModal.on('change', '#we-cfg-postnl-scene', togglePostnlScene);
     togglePostnlScene();
+
+    // Garbage: the same, and only layout 2 has a background.
+    var toggleGarbageScene = function () {
+      var isCard = $cfgModal.find('#we-cfg-garbage-layout').val() === '2';
+      var scene = $cfgModal.find('#we-cfg-garbage-scene').val();
+      var show = function (key, visible) {
+        $cfgModal
+          .find('#we-cfg-garbage-' + key)
+          .closest('.we-cfg-field')
+          .toggle(visible);
+      };
+      show('scene', isCard);
+      show('bgspeed', isCard && scene !== 'none');
+      show('scene-transparency', isCard && /^(street|lift|line)$/.test(scene));
+      show('truck-transparency', isCard && /^(street|lift|line)$/.test(scene));
+    };
+    $cfgModal.on(
+      'change',
+      '#we-cfg-garbage-layout, #we-cfg-garbage-scene',
+      toggleGarbageScene
+    );
+    toggleGarbageScene();
 
     $cfgModal.on('change', '#we-cfg-clock-type', function () {
       var type = $(this).val() || 'basicclock';

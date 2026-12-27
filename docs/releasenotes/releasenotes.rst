@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2246 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: three new moving backgrounds in the Widget Config, next to None and the silhouette of a truck: an evening street, a garbage truck that empties the bin, and a line drawing. The bins have the color of the waste type. The transparency of the background and of the truck with the bins can be set separately.
+
 v4.2245 (27-12-2026)
 ----------------------
 

@@ -458,6 +458,15 @@ foreach ($data['widgets'] as $entry) {
         if (isset($entry['bgspeed']) && is_numeric($entry['bgspeed'])) {
             $tile['bgspeed'] = max(20, min(300, (int)$entry['bgspeed']));
         }
+        if (isset($entry['scene'])
+            && in_array($entry['scene'], ['none', 'truck', 'street', 'lift', 'line'], true)) {
+            $tile['scene'] = $entry['scene'];
+        }
+        foreach (['scene_transparency', 'truck_transparency'] as $option) {
+            if (isset($entry[$option]) && is_numeric($entry[$option])) {
+                $tile[$option] = max(0, min(100, (int)$entry[$option]));
+            }
+        }
         foreach (['background', 'hideicon', 'icon_use_colors', 'use_colors', 'use_names'] as $option) {
             if (isset($entry[$option]) && is_scalar($entry[$option])) {
                 $tile[$option] = (int)(bool)$entry[$option];

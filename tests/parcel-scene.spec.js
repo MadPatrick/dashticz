@@ -107,12 +107,12 @@ test('the Parcel Tracker background is saved and follows the package', async ({
 
   await open();
   await expect(scene).toHaveClass(/postnl-scene-today/);
-  await expect(scene.locator('.postnl-surroundings')).toHaveCSS(
+  await expect(scene.locator('.dt-scene-surroundings')).toHaveCSS(
     'opacity',
     '0.6'
   );
-  await expect(scene.locator('.postnl-subject')).toHaveCSS('opacity', '0.8');
-  await expect(scene.locator('.postnl-layer-near')).toHaveCount(1);
+  await expect(scene.locator('.dt-scene-subject')).toHaveCSS('opacity', '0.8');
+  await expect(scene.locator('.dt-scene-layer-near')).toHaveCount(1);
   // As high as the inside of the tile.
   const inside = await page
     .locator('.postnl-block')

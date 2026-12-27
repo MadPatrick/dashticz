@@ -8941,6 +8941,10 @@ function loadPostnlModule(settings) {
     context
   );
   vm.runInContext(
+    fs.readFileSync(path.join(root, 'js/scene.js'), 'utf8'),
+    context
+  );
+  vm.runInContext(
     fs.readFileSync(path.join(root, 'js/components/postnl.js'), 'utf8'),
     context
   );
@@ -9022,14 +9026,14 @@ test('Parcel Tracker delivery scene follows the packages and its settings', () =
     for (const when of ['today', 'underway', 'delivered']) {
       const html = postnl.sceneHtml(name, when, 'x');
       assert.doesNotMatch(html, /undefined|NaN/);
-      assert.equal(html.includes('postnl-wheel'), when !== 'delivered');
+      assert.equal(html.includes('dt-scene-wheel'), when !== 'delivered');
     }
   }
   settings.postnl_scene_transparency = '60';
   settings.postnl_van_transparency = 25;
   const html = postnl.sceneHtml('street', 'today', 'x');
-  assert.match(html, /postnl-surroundings" style="opacity:0\.4"/);
-  assert.match(html, /viewBox="0 0 158 100" style="opacity:0\.75"/);
+  assert.match(html, /dt-scene-surroundings" style="opacity:0\.4"/);
+  assert.match(html, /viewBox="0 0 158 100" style="[^"]*opacity:0\.75"/);
 });
 
 test('Weather Info rain status follows the domoticz_weatherinfo plugin', () => {
