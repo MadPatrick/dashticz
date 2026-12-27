@@ -1,4 +1,4 @@
 {
-    "version": "4.2238",
-    "last_changes": "Log: the device-editor comment lines and the block move after a save are no longer logged as changes, so a Device Config save shows only the changed property (blocks['device_492']: compactLayout 4 -> 2)."
+    "version": "4.2239",
+    "last_changes": "Log: the time of every line is shown in the local time of the browser (it was UTC, one hour early in the Netherlands in winter)."
 }

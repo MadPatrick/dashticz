@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2239 (27-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Log: the time of every line is shown in the local time of the browser (it was UTC, one hour early in the Netherlands in winter).
+
 v4.2238 (27-12-2026)
 ----------------------
 

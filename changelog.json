@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2239": "Log: the time of every line is shown in the local time of the browser (it was UTC, one hour early in the Netherlands in winter).",
     "4.2238": "Log: the device-editor comment lines and the block move after a save are no longer logged as changes, so a Device Config save shows only the changed property (blocks['device_492']: compactLayout 4 -> 2).",
     "4.2237": "Log: a saved configuration now lists each changed setting or block by name with the old and new value (for example blocks['device_492']: width 3 -> 4); passwords, tokens and keys are hidden. Reading data from Domoticz (getdevices, getscenes, ...) is only logged at level debug, so the log is no longer flooded at level action.",
     "4.2236": "Log: a widget that fetches information (a bridge or another site, also a POST such as LMS) writes one short line at level action (Fetched [name]: address, once per 5 minutes); level debug adds a detail line with method, status, duration and size. No query values, keys or tokens.",
