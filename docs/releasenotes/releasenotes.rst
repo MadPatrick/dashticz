@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2231 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * 112 Meldingen and Traffic information: a font size (px) setting in the Widget Config, stored as the block parameter fontsize.
+
 v4.2230 (27-12-2026)
 ----------------------
 

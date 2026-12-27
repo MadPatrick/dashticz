@@ -41,6 +41,8 @@ var DT_alarmmeldingen = {
     function dataAlarmInfo(me, data) {
       var alarmobject = me.block;
       var $state = $(me.mountPoint + ' .dt_state').empty();
+      var fontSize = parseInt(alarmobject.fontsize, 10);
+      $state.css('font-size', fontSize >= 8 && fontSize <= 60 ? fontSize : '');
       var filterArray = String(alarmobject.filter || '').split(/,\s*/);
 
       function safeExternalUrl(value) {

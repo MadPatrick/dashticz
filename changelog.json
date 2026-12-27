@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2231": "112 Meldingen and Traffic information: a font size (px) setting in the Widget Config, stored as the block parameter fontsize.",
     "4.2230": "Configuration dialogs stay within the screen: the footer is always visible, only the body scrolls, and there is no empty strip at the bottom. Active tiles use a slightly darker blue.",
     "4.2229": "Configuration dialogs: the label on an active (blue) icon tile is white and readable.",
     "4.2228": "Layout Editor toolbar and the Add items tiles use the same light glass look as the other configuration dialogs.",
