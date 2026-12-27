@@ -572,3 +572,115 @@
 .dt-cfg .de-add-btn .fas {
   font-size: 14px !important;
 }
+
+/* ---- SOGo tiles --------------------------------------------------------
+   Icon buttons are raised light-grey glass tiles with a dark, solid glyph;
+   the active one turns into the blue gradient of the SOGo tabs. */
+.dt-cfg {
+  --cl-tile: linear-gradient(180deg, #fafbfd, #e4e7ee);
+  --cl-tile-border: 1px solid rgba(255, 255, 255, 0.9);
+  --cl-tile-shadow: 0 2px 5px rgba(15, 23, 42, 0.18), inset 0 1px 0 #fff;
+  --cl-active: linear-gradient(180deg, #8aa6de, #5b7fcc);
+  --cl-active-shadow: 0 2px 5px rgba(79, 116, 196, 0.45);
+  --cl-icon: #1b2430;
+}
+
+.dt-cfg .de-config-option,
+.dt-cfg .de-visual-mode-button,
+.dt-cfg .we-block-option,
+.dt-cfg .de-text-align-group .btn,
+.dt-cfg .de-config-btn,
+.dt-cfg .we-config-btn,
+.dt-cfg .btn-secondary,
+.dt-cfg .btn-outline-secondary,
+.dt-cfg .btn-outline-success,
+.dt-cfg .btn-outline-primary,
+.dt-cfg .btn-outline-danger,
+.dt-cfg .btn.dt-btn-green,
+.dt-cfg .btn-danger {
+  background: var(--cl-tile) !important;
+  border: var(--cl-tile-border) !important;
+  box-shadow: var(--cl-tile-shadow) !important;
+  color: var(--cl-icon) !important;
+}
+
+.dt-cfg .de-config-option i,
+.dt-cfg .de-visual-mode-button i,
+.dt-cfg .we-block-option i,
+.dt-cfg .de-config-btn .fas,
+.dt-cfg .we-config-btn .fas,
+.dt-cfg .de-text-align-group .btn i {
+  color: var(--cl-icon);
+}
+
+/* Active / selected: the blue tab gradient with a white glyph. */
+.dt-cfg .de-config-option.active,
+.dt-cfg .de-visual-mode-button.active,
+.dt-cfg .we-block-option.active,
+.dt-cfg .de-seg-btn.active,
+.dt-cfg .btn-check:checked + .btn,
+.dt-cfg .btn-check:active + .btn,
+.dt-cfg .de-text-align-group .btn.active {
+  background: var(--cl-active) !important;
+  border-color: var(--cl-accent) !important;
+  box-shadow: var(--cl-active-shadow) !important;
+  color: #fff !important;
+}
+
+.dt-cfg .de-config-option.active i,
+.dt-cfg .de-visual-mode-button.active i,
+.dt-cfg .we-block-option.active i,
+.dt-cfg .btn-check:checked + .btn i {
+  color: #fff;
+}
+
+/* Add / remove keep their accent colour on the tile. */
+.dt-cfg .btn-outline-success,
+.dt-cfg .btn-outline-primary,
+.dt-cfg .btn.dt-btn-green {
+  color: var(--cl-accent) !important;
+}
+
+.dt-cfg .btn-outline-danger,
+.dt-cfg .btn-danger {
+  color: #c53a3a !important;
+}
+
+.dt-cfg .btn-outline-success:hover,
+.dt-cfg .btn-outline-primary:hover,
+.dt-cfg .btn.dt-btn-green:hover {
+  background: var(--cl-active) !important;
+  color: #fff !important;
+}
+
+.dt-cfg .btn-outline-danger:hover,
+.dt-cfg .btn-danger:hover {
+  background: linear-gradient(180deg, #ee6b6b, #d64545) !important;
+  color: #fff !important;
+}
+
+/* Main action: the same blue gradient as the active tiles. */
+.dt-cfg .btn-success,
+.dt-cfg .btn-primary,
+.dt-cfg .btn-save {
+  background: var(--cl-active) !important;
+  box-shadow: var(--cl-active-shadow);
+}
+
+/* Dialog and category icons: dark glyph in a raised tile. */
+.dt-cfg .modal-title > .fas,
+.dt-cfg .modal-title > .fab,
+.dt-cfg .modal-title > img {
+  color: var(--cl-icon);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-tile-shadow);
+  border: var(--cl-tile-border);
+}
+
+.dt-cfg .settings-tile i,
+.dt-cfg .de-config-btn .fas,
+.dt-cfg .we-config-btn .fas,
+.dt-cfg .we-widget-card .we-config-btn,
+.dt-cfg .we-widget-icon {
+  color: var(--cl-icon);
+}

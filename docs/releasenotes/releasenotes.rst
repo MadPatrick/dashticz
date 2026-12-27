@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2227 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Configuration dialogs: icon buttons are raised light glass tiles with a dark solid glyph; the active one uses the blue gradient (SOGo look).
+
 v4.2226 (27-12-2026)
 ----------------------
 
