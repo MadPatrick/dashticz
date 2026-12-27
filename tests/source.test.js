@@ -6207,7 +6207,7 @@ test('Cluster rows can be Switch or Temperature, never mixed', () => {
     /me\.mode =\s*me\.block\.mode === 'temperature' \|\| me\.block\.mode === 'other'\s*\? me\.block\.mode\s*: 'switch';/
   );
   assert.match(cluster, /function temperatureRowHtml\(/);
-  assert.match(cluster, /device\.Temp\.toFixed\(1\) \+ _TEMP_SYMBOL/);
+  assert.match(cluster, /value\.toFixed\(1\) \+ _TEMP_SYMBOL/);
   assert.match(cluster, /if \(me\.mode !== 'switch'\) return;/);
 
   // Other ("Overige") rows show the device's own Data value, for every

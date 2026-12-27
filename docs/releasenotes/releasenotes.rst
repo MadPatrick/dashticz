@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2247 (27-12-2026)
+----------------------
+
+* **Bug fixes**
+
+  * Setpoint devices (Dashticz issue 1442): in a multi-device block the setpoint now opens its own graph on click, and a setpoint device can be added to a temperature cluster and shows its set value.
+
 v4.2246 (27-12-2026)
 ----------------------
 
