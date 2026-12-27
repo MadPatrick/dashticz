@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2226": "Configuration dialogs: one uniform, compact glass look for Settings, Device Config, Widget Config and all Add dialogs (css/config-layout.css): labels above fields, rounded fields, blue switches, checkboxes and icon buttons, and soft blue/red add/remove buttons.",
     "4.2225": "Compact Selector Switch: a new picture of the roller shutter: a window with a view and a translucent sun screen in front of it. Layout 4 has the same cloth instead of slats.",
     "4.2224": "Compact Selector Switch layouts 2, 3 and 4: a roller shutter without a chosen icon shows a picture that follows its position, instead of a question mark.",
     "4.2223": "Merged the dependency updates of master (4.2222) into the artifact branch.",

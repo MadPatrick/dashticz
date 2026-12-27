@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2226 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Configuration dialogs: one uniform, compact glass look for Settings, Device Config, Widget Config and all Add dialogs (css/config-layout.css): labels above fields, rounded fields, blue switches, checkboxes and icon buttons, and soft blue/red add/remove buttons.
+
 v4.2225 (27-12-2026)
 ----------------------
 
