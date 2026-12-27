@@ -12,6 +12,7 @@ var Debug = (function () {
   var serverTimer = null;
   var serverFailedAt = 0;
   var widgetSeen = {};
+  var detailSeen = {};
   var forceNext = false; // the next server log line skips the duplicate check
 
   return {
@@ -214,8 +215,8 @@ var Debug = (function () {
     return parts[0] + (type ? '?type=' + type[2] : '');
   }
 
-  // Address of a data request without query values and without long path
-  // segments (those can be a key or token).
+  // Address without query values and without long path segments (those can
+  // be a key or token), and without user:password@.
   function fetchUrl(url) {
     return String(url || '')
       .split(/[?#]/)[0]
@@ -223,14 +224,76 @@ var Debug = (function () {
       .replace(/\/[A-Za-z0-9_-]{20,}(?=\/|$)/g, '/***');
   }
 
-  // A widget that fetches data: a bridge (vendor/dashticz/*) or another
-  // site. Domoticz API calls (every refresh), local files and the log itself
-  // are left out. Level debug; the same address is written once per 5 minutes.
-  function isDataFetch(url) {
+  // A widget that fetches information: a bridge (vendor/dashticz/*) or
+  // another site. Domoticz API calls (every refresh), local files, the log
+  // itself and saving a configuration (js/*.php) are not a fetch. Returns
+  // {who, where} or null. cors.php?<address> is shown as that address.
+  function describeFetch(url) {
     url = String(url || '');
-    if (isLogRequest(url) || /info\.php\?get=csrf/.test(url)) return false;
-    if (/json\.htm|\/json\.htm/.test(url)) return false;
-    return /^https?:\/\//i.test(url) || /vendor\/dashticz\//.test(url);
+    if (isLogRequest(url) || /info\.php\?get=csrf/.test(url)) return null;
+    if (/json\.htm/.test(url)) return null;
+    var bridge = /vendor\/dashticz\/([a-z0-9_-]+)\/[^?]*/i.exec(url);
+    if (/vendor\/dashticz\/cors\.php\?/.test(url)) {
+      var target = url.replace(/^[^?]*\?/, '');
+      try {
+        target = decodeURIComponent(target.replace(/^url=/, ''));
+      } catch (e) {
+        return null;
+      }
+      return /^https?:\/\//i.test(target)
+        ? { who: hostOf(target), where: fetchUrl(target) + ' (via cors.php)' }
+        : null;
+    }
+    if (bridge) {
+      return {
+        who: bridge[1],
+        where: 'vendor/dashticz/' + bridge[1] + '/',
+      };
+    }
+    if (/^https?:\/\//i.test(url) && !sameHost(url)) {
+      return { who: hostOf(url), where: fetchUrl(url) };
+    }
+    return null;
+  }
+
+  function hostOf(url) {
+    var m = /^https?:\/\/(?:[^/@]*@)?([^/:?#]+)/i.exec(url);
+    return m ? m[1] : url;
+  }
+
+  function sameHost(url) {
+    return hostOf(url) === window.location.hostname;
+  }
+
+  // Widgets that fetch information. Level action: one short line per address
+  // (once per 5 minutes). Level debug: also a detail line (method, status,
+  // duration, size), once per address per minute.
+  function logFetch(xhr, options) {
+    var info = describeFetch(options.url);
+    if (!info) return;
+    log(Debug.ACTION, 'Fetched [' + info.who + ']: ' + info.where);
+    var now = Date.now();
+    if (detailSeen[info.where] && now - detailSeen[info.where] < 60000) return;
+    detailSeen[info.where] = now;
+    if (Object.keys(detailSeen).length > 200) detailSeen = {};
+    var ms = options._dtStart ? now - options._dtStart : '?';
+    var size = (xhr.responseText || '').length;
+    log(
+      Debug.INFO,
+      'Fetch detail [' +
+        info.who +
+        ']: ' +
+        info.where +
+        ' ' +
+        String(options.type || 'GET').toUpperCase() +
+        ' ' +
+        xhr.status +
+        ' ' +
+        ms +
+        ' ms, ' +
+        size +
+        ' bytes'
+    );
   }
 
   // console.error goes to the log as an error, console.warn as a debug line.
@@ -307,17 +370,11 @@ var Debug = (function () {
         );
       }
     });
-    // Widgets that fetch information (debug level).
+    $(document).ajaxSend(function (event, xhr, options) {
+      options._dtStart = Date.now();
+    });
     $(document).ajaxSuccess(function (event, xhr, options) {
-      if (
-        String(options.type).toUpperCase() !== 'GET' ||
-        !isDataFetch(options.url)
-      )
-        return;
-      log(
-        Debug.INFO,
-        'Fetched: ' + fetchUrl(options.url) + ' (' + xhr.status + ')'
-      );
+      logFetch(xhr, options);
     });
     // Saving settings, layout, devices, configurations: every POST to js/*.php.
     $(document).ajaxSuccess(function (event, xhr, options) {

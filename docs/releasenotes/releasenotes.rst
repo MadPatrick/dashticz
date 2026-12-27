@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2236 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Log: a widget that fetches information (a bridge or another site, also a POST such as LMS) writes one short line at level action (Fetched [name]: address, once per 5 minutes); level debug adds a detail line with method, status, duration and size. No query values, keys or tokens.
+
 v4.2235 (27-12-2026)
 ----------------------
 

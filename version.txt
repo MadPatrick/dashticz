@@ -1,4 +1,4 @@
 {
-    "version": "4.2235",
-    "last_changes": "Log: widgets that fetch information (a bridge or another site) are written to the log at level debug, once per address per 5 minutes, without query values, keys or tokens."
+    "version": "4.2236",
+    "last_changes": "Log: a widget that fetches information (a bridge or another site, also a POST such as LMS) writes one short line at level action (Fetched [name]: address, once per 5 minutes); level debug adds a detail line with method, status, duration and size. No query values, keys or tokens."
 }
