@@ -121,7 +121,7 @@ var Debug = (function () {
       .replace(/\/\/[^/@\s:]+:[^/@\s]+@/g, '//***@')
       .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer ***')
       .replace(
-        /((?:pass(?:word|wd)?|pwd|pw|token|secret|api[_-]?key|apikey|authorization|auth|key|pin(?:code)?)["']?\s*[:=]\s*["']?)[^&\s"',}]+/gi,
+        /((?:pass(?:word|wd)?|pwd|pw|token|secret|api[_-]?key|apikey|authorization|auth|key|pin(?:code)?)["']?\]?\s*[:=]\s*["']?)[^&\s"',}]+/gi,
         '$1***'
       );
   }

@@ -44,7 +44,7 @@ function dashticz_log_mask($text)
     $text = preg_replace('#//[^/@\s:]+:[^/@\s]+@#', '//***@', $text);
     $text = preg_replace('/Bearer\s+[A-Za-z0-9._~+\/=-]+/i', 'Bearer ***', $text);
     $text = preg_replace(
-        '/((?:pass(?:word|wd)?|pwd|pw|token|secret|api[_-]?key|apikey|authorization|auth|key|pin(?:code)?)["\']?\s*[:=]\s*["\']?)[^&\s"\',}]+/i',
+        '/((?:pass(?:word|wd)?|pwd|pw|token|secret|api[_-]?key|apikey|authorization|auth|key|pin(?:code)?)["\']?\]?\s*[:=]\s*["\']?)[^&\s"\',}]+/i',
         '$1***',
         $text
     );
@@ -183,4 +183,52 @@ function dashticz_log_clear()
     for ($i = 1; $i <= DASHTICZ_LOG_KEEP; $i++) {
         @unlink($file . '.' . $i);
     }
+}
+
+/* Logs which lines of a saved file changed ("action" level, written always:
+   the browser log level only filters browser messages). $label names the
+   file, for example CONFIG.js. Only changed lines are listed (at most 8 per
+   side, 160 characters each) and masked like every log message. */
+function dashticz_log_file_change($label, $old, $new)
+{
+    $oldLines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $old)), 'strlen'));
+    $newLines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $new)), 'strlen'));
+    $oldCount = array_count_values($oldLines);
+    $newCount = array_count_values($newLines);
+    $removed = array();
+    $added = array();
+    foreach ($oldLines as $line) {
+        if (empty($newCount[$line])) {
+            $removed[] = $line;
+        } else {
+            $newCount[$line]--;
+        }
+    }
+    foreach ($newLines as $line) {
+        if (empty($oldCount[$line])) {
+            $added[] = $line;
+        } else {
+            $oldCount[$line]--;
+        }
+    }
+    $script = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+    if (!$removed && !$added) {
+        return dashticz_log_write('action', 'php', $script . ': saved ' . $label . ', no changes');
+    }
+    $short = function ($lines) {
+        $out = array();
+        foreach (array_slice($lines, 0, 8) as $line) {
+            $out[] = function_exists('mb_substr') ? mb_substr($line, 0, 160, 'UTF-8') : substr($line, 0, 160);
+        }
+        $more = count($lines) - count($out);
+        return implode(' | ', $out) . ($more > 0 ? ' | ... +' . $more . ' more' : '');
+    };
+    $message = $script . ': saved ' . $label . ' (' . count($added) . ' added, ' . count($removed) . ' removed)';
+    if ($removed) {
+        $message .= ' - ' . $short($removed);
+    }
+    if ($added) {
+        $message .= ' + ' . $short($added);
+    }
+    return dashticz_log_write('action', 'php', $message);
 }

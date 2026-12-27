@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2234 (27-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Log: every save of a configuration screen (Settings, Device Config, Widget Config, Layout Editor, custom CSS, Device Rules) is written to the log with the lines that changed. Passwords, tokens and keys stay masked.
+
 v4.2233 (27-12-2026)
 ----------------------
 

@@ -78,6 +78,16 @@ function configwriter_css_name($cfgFile)
     return 'custom' . preg_replace('/\.js$/i', '', preg_replace('/^CONFIG/i', '', $cfgFile)) . '.css';
 }
 
+/* Writes the changed lines of a saved file to the Dashticz log. */
+function configwriter_log_change($label, $old, $new)
+{
+    if (!is_file(__DIR__ . '/../vendor/dashticz/log.php')) {
+        return;
+    }
+    require_once __DIR__ . '/../vendor/dashticz/log.php';
+    dashticz_log_file_change($label, $old, $new);
+}
+
 function configwriter_write_config($configPath, $customDir, $config)
 {
     if (!isset($GLOBALS['dashticz_configwriter_locks'][$configPath])) {
@@ -109,12 +119,14 @@ function configwriter_write_config($configPath, $customDir, $config)
         }
     }
 
+    $oldConfig = file_exists($configPath) ? (string) @file_get_contents($configPath) : '';
     if (!dashticz_atomic_write_file($configPath, rtrim($config) . "\n")) {
         return configwriter_write_result(
             $configPath,
             'Unable to write CONFIG.js.'
         );
     }
+    configwriter_log_change(basename($configPath), $oldConfig, $config);
 
     return configwriter_write_result($configPath, null);
 }

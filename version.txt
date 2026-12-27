@@ -1,4 +1,4 @@
 {
-    "version": "4.2233",
-    "last_changes": "112 Meldingen and Traffic information: the font size is now saved by the Widget Config and applied to the messages."
+    "version": "4.2234",
+    "last_changes": "Log: every save of a configuration screen (Settings, Device Config, Widget Config, Layout Editor, custom CSS, Device Rules) is written to the log with the lines that changed. Passwords, tokens and keys stay masked."
 }
