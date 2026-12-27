@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2244 (27-12-2026)
+----------------------
+
+* **Bug fixes**
+
+  * Traffic information: the font size setting now also applies to the road number (it stayed at 12px).
+
 v4.2243 (27-12-2026)
 ----------------------
 

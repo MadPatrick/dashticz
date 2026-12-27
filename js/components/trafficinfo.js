@@ -293,7 +293,12 @@ var DT_trafficinfo = (function () {
     if (hideData) html = '';
     var fontSize = parseInt(trafficobject.fontsize, 10);
     if (!hideData && fontSize >= 8 && fontSize <= 60)
-      html = '<div style="font-size:' + fontSize + 'px">' + html + '</div>';
+      html =
+        '<div class="dt-traffic-sized" style="font-size:' +
+        fontSize +
+        'px">' +
+        html +
+        '</div>';
     $(me.mountPoint + ' .dt_state').html(html);
 
     if (noData && me.block.showempty && !hideData) {

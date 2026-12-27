@@ -1,4 +1,4 @@
 {
-    "version": "4.2243",
-    "last_changes": "112 Meldingen and Traffic information: the Widget Config now has the display options Data (hide the messages) and Update (show the update time) next to Icon, Title and Background. Reverse is not offered because these widgets have no on/off state to reverse."
+    "version": "4.2244",
+    "last_changes": "Traffic information: the font size setting now also applies to the road number (it stayed at 12px)."
 }
