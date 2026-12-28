@@ -1,4 +1,4 @@
 {
-    "version": "4.2257",
-    "last_changes": "Weather Info: after sunset the sun becomes a crescent moon with stars that drift slowly by; with an overcast sky the stars stand still behind the drifting clouds; now and then one star sparkles. Day and night of a chosen station follow the position of the sun."
+    "version": "4.2259",
+    "last_changes": "Garbage widget layout 2: the bins in the moving background are 40% larger on the days without the garbage truck."
 }
