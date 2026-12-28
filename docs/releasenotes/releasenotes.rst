@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2254 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: three more suns for the moving background (many sparks, ring of rays and soft beams on the horizon), chosen in Device Config, and the settings of the weather tile are grouped under headings (location, text, display, moving background, refresh).
+
 v4.2253 (28-12-2026)
 ----------------------
 
