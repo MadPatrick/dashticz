@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2255 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the sun in the moving background fades smoothly to black at the right edge of the tile.
+
 v4.2254 (28-12-2026)
 ----------------------
 

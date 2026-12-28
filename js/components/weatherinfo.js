@@ -391,9 +391,22 @@ var DT_weatherinfo = (function () {
     var style = scene && scene.sunStyle;
     if (style && SUN_STYLES[style]) {
       SUN_STYLES[style](ctx, w, h, time);
-      return;
+    } else {
+      drawClassicSun(ctx, w, h, time);
     }
-    drawClassicSun(ctx, w, h, time);
+    fadeRightEdge(ctx, w, h);
+  }
+
+  // The light fades smoothly to black at the right edge of the tile.
+  function fadeRightEdge(ctx, w, h) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = gradient(ctx, w * 0.9, 0, w, 0, [
+      'rgba(0,0,0,0)',
+      'rgba(0,0,0,1)',
+    ]);
+    ctx.fillRect(w * 0.9, 0, w * 0.1 + 1, h);
+    ctx.restore();
   }
 
   // The sun style 'classic': the sun with thin rays and sparks of light.
