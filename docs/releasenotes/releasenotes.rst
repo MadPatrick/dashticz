@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2259 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the bins in the moving background are 40% larger on the days without the garbage truck.
+
 v4.2258 (28-12-2026)
 ----------------------
 
