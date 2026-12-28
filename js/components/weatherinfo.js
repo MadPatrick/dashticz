@@ -667,9 +667,9 @@ var DT_weatherinfo = (function () {
       ctx.arc(at[0], at[1], 1.4 * p.z, 0, TAU);
       ctx.fill();
     });
-    // One star at a time sparkles for about two seconds, every eight.
-    var round = Math.floor(time / 8000);
-    var phase = (time % 8000) / 2000;
+    // One star at a time sparkles for about two seconds, every four.
+    var round = Math.floor(time / 4000);
+    var phase = (time % 4000) / 2000;
     if (phase < 1) {
       var star = PARTICLES[(round * 7 + 3) % STAR_COUNT];
       var spot = starPosition(star, w, h, time, drift);

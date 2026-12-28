@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2258 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the sparkling star at night now appears twice as often (every four seconds instead of every eight).
+
 v4.2257 (28-12-2026)
 ----------------------
 
