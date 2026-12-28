@@ -9563,7 +9563,7 @@ test('Glass clock: texts per locale, and known wherever a clock type is listed',
 test('a saved Weather Info station is kept when the settings are read again', () => {
   const source = fs.readFileSync(path.join(root, 'js/deviceeditor.js'), 'utf8');
   const match = source.match(
-    /function _settingOption\(setting, value\) \{[\s\S]*?\n  \}\n/
+    /function _settingOption\(setting, value\) \{[\s\S]*?\n\s{2}\}\n/
   );
   assert.ok(match, '_settingOption not found');
   const option = vm.runInNewContext('(' + match[0].trim() + ')');
