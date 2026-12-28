@@ -1,4 +1,4 @@
 {
-    "version": "4.2260",
-    "last_changes": "Weather Info: a partly cloudy day shows a soft half sun at the top edge behind the clouds, above the middle of the tile."
+    "version": "4.2261",
+    "last_changes": "Weather Info: the half sun on a partly cloudy day is 10% less transparent."
 }

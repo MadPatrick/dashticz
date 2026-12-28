@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2261 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the half sun on a partly cloudy day is 10% less transparent.
+
 v4.2260 (28-12-2026)
 ----------------------
 
