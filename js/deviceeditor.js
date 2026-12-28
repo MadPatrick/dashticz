@@ -8323,6 +8323,11 @@ var DashticzDeviceEditor = (function () {
 
   // A select value if it is one of its options, else the default.
   function _settingOption(setting, value) {
+    // A list that is downloaded (the weather stations) keeps any saved name.
+    if (setting.dynamic) {
+      var name = typeof value === 'string' ? value.trim().slice(0, 80) : '';
+      return name !== '' ? name : setting.def;
+    }
     var allowed = setting.options({}).map(function (option) {
       return option[0];
     });
@@ -10042,6 +10047,7 @@ var DashticzDeviceEditor = (function () {
         key: 'station',
         type: 'select',
         def: '',
+        dynamic: true,
         full: 1,
         options: function (t) {
           return [['', (t && t.weatherinfo_block_station_auto) || '']].concat(

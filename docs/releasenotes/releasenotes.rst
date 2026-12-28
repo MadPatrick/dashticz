@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2256 (28-12-2026)
+----------------------
+
+* **Fixes**
+
+  * Weather Info: the chosen weather station is kept after saving and reopening the settings (a saved station was reset because it was not in the station list yet).
+
 v4.2255 (28-12-2026)
 ----------------------
 
