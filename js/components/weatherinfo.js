@@ -398,13 +398,13 @@ var DT_weatherinfo = (function () {
   }
 
   // Partly cloudy by day: a soft half sun over the top edge, above the middle
-  // of the tile, behind the clouds. 5% more transparent than the first
+  // of the tile, behind the clouds. 30% more transparent than the first
   // design.
   function drawTopSun(ctx, w, h, time) {
     var x = w * 0.56;
     var pulse = 0.85 + 0.15 * Math.sin(time / 1800);
-    softDot(ctx, x, -h * 0.1, h * 1.5, '255,190,100', 0.285 * pulse);
-    softDot(ctx, x, -h * 0.05, h * 0.55, '255,225,160', 0.6175 * pulse);
+    softDot(ctx, x, -h * 0.1, h * 1.5, '255,190,100', 0.21 * pulse);
+    softDot(ctx, x, -h * 0.05, h * 0.55, '255,225,160', 0.455 * pulse);
     fadeRightEdge(ctx, w, h);
   }
 
