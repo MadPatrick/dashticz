@@ -1,4 +1,4 @@
 {
-    "version": "4.2263",
-    "last_changes": "Weather Info: the stars at night sparkle more often (two stars take turns, each every three seconds)."
+    "version": "4.2264",
+    "last_changes": "Weather Info: at night a few random stars sparkle, each on its own rhythm."
 }

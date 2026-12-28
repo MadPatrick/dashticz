@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2264 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: at night a few random stars sparkle, each on its own rhythm.
+
 v4.2263 (28-12-2026)
 ----------------------
 
