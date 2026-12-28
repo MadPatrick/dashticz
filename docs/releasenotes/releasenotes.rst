@@ -1,12 +1,19 @@
 Release Notes
 =============
 
-v4.2250 (28-12-2026)
+v4.2252 (28-12-2026)
 ----------------------
 
 * **Fixes**
 
   * Weather Info: the weather icon in the line of text is centered vertically in that line.
+
+v4.2251 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info tile: the weather description and icon now come from Open-Meteo, a weather model for your exact location, instead of the nearest Buienradar station. Temperature, wind and the rain forecast stay with Buienradar. When Open-Meteo cannot be reached, the description of the station is used.
 
 v4.2249 (27-12-2026)
 ----------------------
