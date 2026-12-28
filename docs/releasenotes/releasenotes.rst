@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2263 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the stars at night sparkle more often (two stars take turns, each every three seconds).
+
 v4.2262 (28-12-2026)
 ----------------------
 

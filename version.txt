@@ -1,4 +1,4 @@
 {
-    "version": "4.2262",
-    "last_changes": "Weather Info: the half sun on a partly cloudy day is more transparent (70% of the first design)."
+    "version": "4.2263",
+    "last_changes": "Weather Info: the stars at night sparkle more often (two stars take turns, each every three seconds)."
 }

@@ -678,11 +678,14 @@ var DT_weatherinfo = (function () {
       ctx.arc(at[0], at[1], 1.4 * p.z, 0, TAU);
       ctx.fill();
     });
-    // One star at a time sparkles for about two seconds, every four.
-    var round = Math.floor(time / 4000);
-    var phase = (time % 4000) / 2000;
-    if (phase < 1) {
-      var star = PARTICLES[(round * 7 + 3) % STAR_COUNT];
+    // Two stars sparkle in turn, each for about two seconds every three
+    // seconds, so often one and sometimes two stars sparkle at the same time.
+    [0, 1].forEach(function (track) {
+      var shifted = time + track * 1500;
+      var round = Math.floor(shifted / 3000);
+      var phase = (shifted % 3000) / 2000;
+      if (phase >= 1) return;
+      var star = PARTICLES[(round * 7 + 3 + track * 11) % STAR_COUNT];
       var spot = starPosition(star, w, h, time, drift);
       var level = Math.sin(Math.PI * phase);
       var size = 6 + 9 * level;
@@ -702,7 +705,7 @@ var DT_weatherinfo = (function () {
       ctx.moveTo(spot[0], spot[1] - size);
       ctx.lineTo(spot[0], spot[1] + size);
       ctx.stroke();
-    }
+    });
   }
 
   function drawMoon(ctx, w, h, time, scene) {
