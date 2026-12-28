@@ -1,4 +1,4 @@
 {
-    "version": "4.2259",
-    "last_changes": "Garbage widget layout 2: the bins in the moving background are 40% larger on the days without the garbage truck."
+    "version": "4.2260",
+    "last_changes": "Weather Info: a partly cloudy day shows a soft half sun at the top edge behind the clouds, above the middle of the tile."
 }

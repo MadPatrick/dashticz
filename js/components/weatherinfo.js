@@ -397,6 +397,17 @@ var DT_weatherinfo = (function () {
     fadeRightEdge(ctx, w, h);
   }
 
+  // Partly cloudy by day: a soft half sun over the top edge, above the middle
+  // of the tile, behind the clouds. 15% more transparent than the first
+  // design.
+  function drawTopSun(ctx, w, h, time) {
+    var x = w * 0.56;
+    var pulse = 0.85 + 0.15 * Math.sin(time / 1800);
+    softDot(ctx, x, -h * 0.1, h * 1.5, '255,190,100', 0.255 * pulse);
+    softDot(ctx, x, -h * 0.05, h * 0.55, '255,225,160', 0.5525 * pulse);
+    fadeRightEdge(ctx, w, h);
+  }
+
   // The light fades smoothly to black at the right edge of the tile.
   function fadeRightEdge(ctx, w, h) {
     ctx.save();
@@ -786,7 +797,7 @@ var DT_weatherinfo = (function () {
     var images = getClouds();
     var overcast = scene.shape === 'cloud';
     if (!scene.icon && scene.shape === 'sun_cloud') {
-      drawSun(ctx, w, h, time, scene);
+      drawTopSun(ctx, w, h, time);
     }
     if (!scene.icon && scene.shape === 'moon_cloud') {
       drawMoon(ctx, w, h, time, scene);

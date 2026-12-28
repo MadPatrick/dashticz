@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2260 (28-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: a partly cloudy day shows a soft half sun at the top edge behind the clouds, above the middle of the tile.
+
 v4.2259 (28-12-2026)
 ----------------------
 

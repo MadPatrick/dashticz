@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2260": "Weather Info: a partly cloudy day shows a soft half sun at the top edge behind the clouds, above the middle of the tile.",
     "4.2259": "Garbage widget layout 2: the bins in the moving background are 40% larger on the days without the garbage truck.",
     "4.2258": "Weather Info: the sparkling star at night now appears twice as often (every four seconds instead of every eight).",
     "4.2257": "Weather Info: after sunset the sun becomes a crescent moon with stars that drift slowly by; with an overcast sky the stars stand still behind the drifting clouds; now and then one star sparkles. Day and night of a chosen station follow the position of the sun.",
