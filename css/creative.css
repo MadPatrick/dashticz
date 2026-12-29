@@ -8783,6 +8783,10 @@ canvas {
   left: auto;
   transform: translateY(-50%);
 }
+/* The bright houses by day stay in the background. */
+.trash-scene-day .dt-scene-layer-near {
+  opacity: 0.25;
+}
 .trash-scene-still .dt-scene-layer,
 .trash-scene-still .dt-scene-wheel {
   animation-play-state: paused;
