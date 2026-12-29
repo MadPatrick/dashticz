@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2268 (29-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the first houses at the left of the street are more visible, by day and at night.
+
 v4.2267 (29-12-2026)
 ----------------------
 
