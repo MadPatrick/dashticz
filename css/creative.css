@@ -8766,9 +8766,10 @@ canvas {
   --scene-height: 90px;
   --scene-fade: linear-gradient(
     90deg,
-    rgb(0 0 0 / 40%),
-    rgb(0 0 0 / 55%) 40%,
-    #000 62%
+    transparent 4%,
+    rgb(0 0 0 / 12%) 20%,
+    rgb(0 0 0 / 45%) 40%,
+    #000 65%
   );
 }
 /* The arrow and the check mark stand right of the bins. */
