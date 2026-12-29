@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2267 (29-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget layout 2: the houses in the street by day are 50% transparent instead of 75%.
+
 v4.2266 (29-12-2026)
 ----------------------
 

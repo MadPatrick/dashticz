@@ -1,4 +1,4 @@
 {
-    "version": "4.2266",
-    "last_changes": "Garbage widget layout 2: the houses in the street by day are 75% transparent, so they stay in the background."
+    "version": "4.2267",
+    "last_changes": "Garbage widget layout 2: the houses in the street by day are 50% transparent instead of 75%."
 }

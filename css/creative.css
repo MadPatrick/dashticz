@@ -8785,7 +8785,7 @@ canvas {
 }
 /* The bright houses by day stay in the background. */
 .trash-scene-day .dt-scene-layer-near {
-  opacity: 0.25;
+  opacity: 0.5;
 }
 .trash-scene-still .dt-scene-layer,
 .trash-scene-still .dt-scene-wheel {
