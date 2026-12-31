@@ -1,6 +1,14 @@
 Release Notes
 =============
 
+v4.2270 (31-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Garbage widget: new company ``utrecht``. Utrecht stops with MijnAfvalwijzer at the end of 2026; its new waste app runs on Burgerportaal, which the garbage bridge now reads.
+  * Garbage widget: ``reinis`` works with only ``zipcode`` and ``housenumber``. The garbage bridge starts the anonymous Reinis session itself; a configured ``garbage_icalurl`` is still used.
+
 v4.2269 (29-12-2026)
 ----------------------
 

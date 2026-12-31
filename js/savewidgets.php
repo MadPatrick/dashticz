@@ -155,7 +155,7 @@ $allowedGarbageCompanies = [
     'dar','deafvalapp','edg','gad','gemeenteberkelland','goes','googlecalendar',
     'groningen','hvc','ical','katwijk','maashorst','meerlanden','mijnafvalwijzer',
     'omrin','purmerend','rd4','recycleapp','reinis','rmn','rova','sudwestfryslan','suez',
-    'twentemilieu','uden','veldhoven','venlo','venray','vianen','waalre','waardlanden',
+    'twentemilieu','uden','utrecht','veldhoven','venlo','venray','vianen','waalre','waardlanden',
 ];
 
 $allowedCalendarLanguages = [

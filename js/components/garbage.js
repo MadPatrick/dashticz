@@ -221,6 +221,11 @@ var DT_garbage = (function () {
     });
   }
 
+  function getReinisData(me) {
+    if (me.block.icalurl) return getIcalData(me, me.block.icalurl);
+    return getGeneralData(me, 'reinis');
+  }
+
   function getWasteApiData(me, companyCode) {
     return $.post('https://wasteapi.2go-mobile.com/api/FetchAdress', {
       companyCode: companyCode,
@@ -1400,12 +1405,11 @@ SENSOR_LOCATIONS_TO_URL = {
         param: me.block.icalurl,
       },
       reinis: {
-        //Reinis moved to a new platform; the old Opzet API no longer exists.
-        //Use the public iCal subscription link from reinis.nl/kalender
-        //(Toevoegen aan agenda > Link kopiëren) as garbage_icalurl. The
-        //server-side calendar bridge fetches it, so CORS is not an issue.
-        handler: getIcalData,
-        param: me.block.icalurl,
+        //Reinis moved to a new platform (Scoop). The garbage bridge starts
+        //the anonymous session itself, so zipcode and housenumber are
+        //enough. A configured garbage_icalurl (reinis.nl/kalender >
+        //Toevoegen aan agenda > Link kopiëren) is still used when set.
+        handler: getReinisData,
       },
       afvalalert: {
         handler: getAfvalAlertData,
@@ -1596,6 +1600,14 @@ SENSOR_LOCATIONS_TO_URL = {
       suez: {
         handler: getGarbageData,
         param: 'https://inzamelwijzer.prezero.nl',
+      },
+      utrecht: {
+        //The new Utrecht waste app runs on Burgerportaal.
+        handler: getGeneralData,
+        param: {
+          service: 'burgerportaal',
+          subservice: 'utrecht',
+        },
       },
       twentemilieu: {
         handler: getWasteApiData,
