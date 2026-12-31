@@ -390,7 +390,7 @@ var DT_weatherinfo = (function () {
   function drawSun(ctx, w, h, time, scene) {
     var style = scene && scene.sunStyle;
     if (style && SUN_STYLES[style]) {
-      SUN_STYLES[style](ctx, w, h, time);
+      SUN_STYLES[style](ctx, w, h, time, scene);
     } else {
       drawClassicSun(ctx, w, h, time);
     }
@@ -651,7 +651,81 @@ var DT_weatherinfo = (function () {
     ctx.globalAlpha = 1;
   }
 
+  // The sun style 'arc': the sun follows an arc over the tile, from the left at
+  // sunrise to the right at sunset, so its place shows the time of the day.
+  function drawSunArc(ctx, w, h, time, scene) {
+    var now = Date.now() / 1000;
+    var rise = scene && scene.sunrise;
+    var set = scene && scene.sunset;
+    if (!rise || !set || set <= rise) {
+      // Without the times: 06:00 to 18:00 local time.
+      var day = new Date();
+      day.setHours(6, 0, 0, 0);
+      rise = day.getTime() / 1000;
+      set = rise + 12 * 3600;
+    }
+    var f = Math.max(0, Math.min(1, (now - rise) / (set - rise)));
+    var left = w * 0.14;
+    var right = w * 0.86;
+    var base = h * 0.9;
+    var lift = h * 0.78;
+    function arcX(t) {
+      return left + (right - left) * t;
+    }
+    function arcY(t) {
+      return base - lift * Math.sin(Math.PI * t);
+    }
+    // The arc itself: a thin dotted line, fading out at both ends.
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 6]);
+    for (var n = 0; n < 40; n++) {
+      var t0 = n / 40;
+      var t1 = (n + 1) / 40;
+      ctx.strokeStyle =
+        'rgba(255,205,130,' + 0.4 * Math.sin((Math.PI * (t0 + t1)) / 2) + ')';
+      ctx.beginPath();
+      ctx.moveTo(arcX(t0), arcY(t0));
+      ctx.lineTo(arcX(t1), arcY(t1));
+      ctx.stroke();
+    }
+    ctx.restore();
+    // The sun on the arc, with a few thin rays that turn very slowly.
+    var x = arcX(f);
+    var y = arcY(f);
+    var radius = Math.min(h * 0.11, w * 0.035);
+    var pulse = 0.5 + 0.5 * Math.sin(time / 1300);
+    softDot(ctx, x, y, radius * 5, '255,190,100', 0.22 + 0.06 * pulse);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(time / 9000);
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 0.9;
+    for (var k = 0; k < 16; k++) {
+      ctx.rotate(TAU / 16);
+      ctx.strokeStyle = gradient(
+        ctx,
+        radius * 1.5,
+        0,
+        radius * (k % 2 ? 2.4 : 3.3),
+        0,
+        ['rgba(255,205,120,0.3)', 'rgba(255,180,90,0)']
+      );
+      ctx.beginPath();
+      ctx.moveTo(radius * 1.5, 0);
+      ctx.lineTo(radius * (k % 2 ? 2.4 : 3.3), 0);
+      ctx.stroke();
+    }
+    ctx.restore();
+    softDot(ctx, x, y, radius * 1.6, '255,225,160', 0.6);
+    ctx.fillStyle = 'rgba(255,214,130,0.95)';
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fill();
+  }
+
   var SUN_STYLES = {
+    arc: drawSunArc,
     sparks: drawSunSparks,
     crown: drawSunCrown,
     beams: drawSunBeams,
@@ -810,7 +884,7 @@ var DT_weatherinfo = (function () {
     if (scene.night && overcast) drawStars(ctx, w, h, time, false);
     var size = h * (overcast ? 2.1 : 1.7);
     var count = overcast
-      ? Math.max(6, Math.round((w / size) * 3))
+      ? Math.max(8, Math.round((w / size) * 4))
       : Math.max(3, Math.round((w / size) * 1.1));
     for (var n = 0; n < count; n++) {
       var p = PARTICLES[n];
@@ -820,7 +894,7 @@ var DT_weatherinfo = (function () {
       var x =
         mod(((n + p.x * 0.5) / count) * span + scene.way * speed, span) - size;
       var y = h * (0.02 + 0.42 * p.y) - width * 0.16;
-      ctx.globalAlpha = (overcast ? 0.4 : 0.34) * (0.55 + 0.45 * p.z);
+      ctx.globalAlpha = (overcast ? 0.44 : 0.34) * (0.55 + 0.45 * p.z);
       ctx.drawImage(images[n % 2], x, y, width, width / 2);
     }
     ctx.globalAlpha = 1;
@@ -1039,6 +1113,8 @@ var DT_weatherinfo = (function () {
       wind: Math.max(0, Number(res.weather.windBft) || 0),
       sunStyle: sunStyle(block),
       night: res.weather.isDay === false,
+      sunrise: Number(res.weather.sunrise) || 0,
+      sunset: Number(res.weather.sunset) || 0,
       mm: rain ? rain.mmNow : 0,
       rain: null,
     };
@@ -1057,7 +1133,7 @@ var DT_weatherinfo = (function () {
     return scene.draw || scene.rain ? scene : null;
   }
 
-  // The style of the sun in the background: classic, sparks, crown or beams.
+  // The style of the sun in the background: classic, arc, sparks, crown or beams.
   function sunStyle(block) {
     var style = String(block.wisun || '');
     return SUN_STYLES[style] ? style : '';

@@ -776,6 +776,7 @@
       "weatherinfo_block_section_update": "Refresh",
       "weatherinfo_block_sun": "Sun in the background",
       "weatherinfo_block_sun_classic": "Sun with thin rays and sparks",
+      "weatherinfo_block_sun_arc": "Sun on an arc, following the time of day",
       "weatherinfo_block_sun_sparks": "Sun with many sparks",
       "weatherinfo_block_sun_crown": "Sun on the horizon with a ring of rays",
       "weatherinfo_block_sun_beams": "Sun on the horizon with soft beams",

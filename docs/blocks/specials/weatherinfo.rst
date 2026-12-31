@@ -69,7 +69,8 @@ from the default. The first column shows the matching option of the plugin.
   * - wisun
     - The sun in the background of a tile without the weather icon (layout
       ``'card'`` with ``wibackground``). Empty (default): the sun with thin
-      rays and sparks. ``'sparks'``: the sun with many sparks. ``'crown'``: the
+      rays and sparks. ``'arc'``: the sun on an arc, from the left at sunrise to the
+      right at sunset, so its place shows the time. ``'sparks'``: the sun with many sparks. ``'crown'``: the
       sun on the horizon with a slowly turning ring of rays. ``'beams'``: the
       sun on the horizon with soft, slowly swaying beams, weaker to the right
   * - wipollminutes
