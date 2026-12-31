@@ -1,5 +1,6 @@
 {
   "changelog": {
+    "4.2272": "Weather Info: the sun on the arc, with its rays, is twice as large.",
     "4.2271": "Weather Info: new sun style 'Sun on an arc' (its place on the arc shows the time between sunrise and sunset); an overcast sky shows more clouds.",
     "4.2270": "Garbage widget: new company utrecht (the new Utrecht waste app, via Burgerportaal), and reinis now works with only zipcode and housenumber; garbage_icalurl is no longer needed.",
     "4.2269": "Garbage widget layout 2: the street fades in from the left edge, so the first houses are hidden and the next ones become visible gradually, by day and at night.",

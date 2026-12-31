@@ -1,4 +1,4 @@
 {
-    "version": "4.2271",
-    "last_changes": "Weather Info: new sun style 'Sun on an arc' (its place on the arc shows the time between sunrise and sunset); an overcast sky shows more clouds."
+    "version": "4.2272",
+    "last_changes": "Weather Info: the sun on the arc, with its rays, is twice as large."
 }

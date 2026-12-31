@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2272 (31-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: the sun on the arc, with its rays, is twice as large.
+
 v4.2271 (31-12-2026)
 ----------------------
 
