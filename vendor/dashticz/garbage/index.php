@@ -1,6 +1,7 @@
 <?php
 
 require_once(__DIR__ . '/../security.php');
+require_once(__DIR__ . '/providers.php');
 
 dashticz_require_same_origin();
 header('Content-Type: application/json');
@@ -320,6 +321,16 @@ function getCalendar() {
 			}
 			
 			//$return = json_decode($return,true);
+			break;
+		case 'burgerportaal':
+			// Burgerportaal (the new Utrecht waste app, also Assen, Breda, ...).
+			// The organisation is given in 'sub'.
+			$allDates = getBurgerportaalDates($sub, $_GET);
+			break;
+		case 'reinis':
+			// Reinis (Scoop): starts the anonymous session itself, so only
+			// zipcode and house number are needed.
+			$allDates = getReinisDates($_GET);
 			break;
 		case 'omrin':
 			$url='https://www.omrin.nl/bij-mij-thuis/afval-regelen/afvalkalender';
