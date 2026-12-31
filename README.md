@@ -10,7 +10,7 @@ Node.js or a local build.
 
 ## Screenshots
 
-<img width="632" height="459" alt="Dashticz dashboard example" src="https://github.com/user-attachments/assets/b4aee392-f753-4d44-b428-694f166fb57c" />
+<img width="559" height="411" alt="image" src="https://github.com/user-attachments/assets/91abfb86-f895-4ceb-93f7-289a85b12872" />
 
 ## Installation
 
