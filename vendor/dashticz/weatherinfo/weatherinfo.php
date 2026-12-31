@@ -231,7 +231,20 @@ function dashticz_weatherinfo_is_day($lat, $lon, $time = null)
     return $time >= $info['sunrise'] && $time < $info['sunset'];
 }
 
+/* The weather with today's sunrise and sunset (unix time) at the position, for
+ * the sun that follows its arc. Left out in polar day or night. */
 function dashticz_weatherinfo_current($lat, $lon, $station = '')
+{
+    $weather = dashticz_weatherinfo_current_weather($lat, $lon, $station);
+    $info = date_sun_info(time(), (float) $lat, (float) $lon);
+    if (is_array($info) && isset($info['sunrise'], $info['sunset']) && !is_bool($info['sunrise']) && !is_bool($info['sunset'])) {
+        $weather['sunrise'] = (int) $info['sunrise'];
+        $weather['sunset'] = (int) $info['sunset'];
+    }
+    return $weather;
+}
+
+function dashticz_weatherinfo_current_weather($lat, $lon, $station = '')
 {
     $weather = dashticz_weatherinfo_pick(dashticz_weatherinfo_stations(), $lat, $lon, DASHTICZ_WEATHERINFO_MAX_KM, $station);
     if (!empty($weather['selected'])) {

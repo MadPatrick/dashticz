@@ -10135,6 +10135,7 @@ var DashticzDeviceEditor = (function () {
         options: function (t) {
           return [
             ['', t.weatherinfo_block_sun_classic],
+            ['arc', t.weatherinfo_block_sun_arc],
             ['sparks', t.weatherinfo_block_sun_sparks],
             ['crown', t.weatherinfo_block_sun_crown],
             ['beams', t.weatherinfo_block_sun_beams],

@@ -909,6 +909,7 @@
       "weatherinfo_block_section_update": "Aktualisierung",
       "weatherinfo_block_sun": "Sonne im Hintergrund",
       "weatherinfo_block_sun_classic": "Sonne mit dünnen Strahlen und Funken",
+      "weatherinfo_block_sun_arc": "Sonne auf einem Bogen, nach der Tageszeit",
       "weatherinfo_block_sun_sparks": "Sonne mit vielen Funken",
       "weatherinfo_block_sun_crown": "Sonne am Horizont mit Strahlenkranz",
       "weatherinfo_block_sun_beams": "Sonne am Horizont mit weichen Strahlenbündeln",

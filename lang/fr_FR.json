@@ -776,6 +776,7 @@
       "weatherinfo_block_section_update": "Actualisation",
       "weatherinfo_block_sun": "Soleil en arrière-plan",
       "weatherinfo_block_sun_classic": "Soleil avec rayons fins et étincelles",
+      "weatherinfo_block_sun_arc": "Soleil sur un arc, selon l'heure de la journée",
       "weatherinfo_block_sun_sparks": "Soleil avec beaucoup d'étincelles",
       "weatherinfo_block_sun_crown": "Soleil à l'horizon avec une couronne de rayons",
       "weatherinfo_block_sun_beams": "Soleil à l'horizon avec des faisceaux doux",

@@ -1,6 +1,13 @@
 Release Notes
 =============
 
+v4.2271 (31-12-2026)
+----------------------
+
+* **Enhancements**
+
+  * Weather Info: new sun style 'Sun on an arc' (its place on the arc shows the time between sunrise and sunset); an overcast sky shows more clouds.
+
 v4.2270 (31-12-2026)
 ----------------------
 
