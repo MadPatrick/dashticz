@@ -667,8 +667,8 @@ var DT_weatherinfo = (function () {
     var f = Math.max(0, Math.min(1, (now - rise) / (set - rise)));
     var left = w * 0.14;
     var right = w * 0.86;
-    var base = h * 0.9;
-    var lift = h * 0.78;
+    var base = h * 0.8;
+    var lift = h * 0.58;
     function arcX(t) {
       return left + (right - left) * t;
     }
@@ -693,7 +693,7 @@ var DT_weatherinfo = (function () {
     // The sun on the arc, with a few thin rays that turn very slowly.
     var x = arcX(f);
     var y = arcY(f);
-    var radius = Math.min(h * 0.11, w * 0.035);
+    var radius = Math.min(h * 0.22, w * 0.07);
     var pulse = 0.5 + 0.5 * Math.sin(time / 1300);
     softDot(ctx, x, y, radius * 5, '255,190,100', 0.22 + 0.06 * pulse);
     ctx.save();
